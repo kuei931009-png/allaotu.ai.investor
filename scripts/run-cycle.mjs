@@ -167,12 +167,16 @@ for (const f of files) {
   let list;
   try { list = decisionsFromFile(f); } catch (e) { log(`  ! 無法讀取 ${f}：${e.message}`); continue; }
   for (const d of list) {
-    const decidedAt = d.slot ? slotToIso(d.slot) : d.decidedAt || d.decision_at || null;
+    let decidedAt = d.slot ? slotToIso(d.slot) : d.decidedAt || d.decision_at || null;
+    // ChatGPT 實際產生決策的時間若晚於排程時段（排程延遲），以較晚者為準，避免用「決策前已公布」的收盤價成交
+    const generatedAt = d.generatedAt ? (slotToIso(d.generatedAt) || d.generatedAt) : null;
+    if (decidedAt && generatedAt && /(?:Z|[+-]\d\d:\d\d)$/.test(generatedAt) && ms(generatedAt) > ms(decidedAt)) decidedAt = tpe(ms(generatedAt));
     if (!decidedAt || !/(?:Z|[+-]\d\d:\d\d)$/.test(decidedAt) || !Number.isFinite(ms(decidedAt))) { log(`  ! 略過（缺少時段 slot，例如 "2026-12-02 03:00"）：${d._file}`); continue; }
     if (!d.summary) { log(`  ! 略過 ${d.slot || decidedAt}：缺少 summary（判斷摘要）`); continue; }
     if (ms(decidedAt) < ms(startIso) || ms(decidedAt) > NOW_MS + 60000) { log(`  ! 略過 ${d.slot || decidedAt}：時段不在實驗期間或晚於現在`); continue; }
     const market = String(d.market || 'GLOBAL').toUpperCase();
-    const id = d.id || `D-${tpe(ms(decidedAt)).slice(0, 16).replace(/[-:T]/g, '')}-${market}`;
+    const slotIso = d.slot ? slotToIso(d.slot) : decidedAt; // 去重以 slot + market 為準
+    const id = d.id || `D-${tpe(ms(slotIso)).slice(0, 16).replace(/[-:T]/g, '')}-${market}`;
     if (events.some((e) => e.id === id) || pendingDecisions.some((x) => x.id === id)) continue; // 已登錄，重複貼上時直接略過
     if (ms(decidedAt) <= lastDecisionMs) { log(`  ! 略過 ${d.slot || decidedAt}：早於已登錄的最後一筆決策（${tpe(lastDecisionMs).slice(0, 16)}），請依時間順序登錄`); continue; }
     pendingDecisions.push({ ...d, id, market, decidedAt });
@@ -202,7 +206,7 @@ for (const d of pendingDecisions) {
   const action = d.action || (!rawOrders.length ? 'no_trade' : rawOrders.every((o) => String(o.side).toLowerCase() === 'buy') ? 'buy' : rawOrders.every((o) => String(o.side).toLowerCase() === 'sell') ? 'sell' : 'rebalance');
   const source = d.source || (d.model && !d.chatgptLink ? `GitHub Models（${d.model}）` : 'ChatGPT App');
   add({ id: d.id, type: 'DECISION', at: recordedAt(), decision_at: T, slot: d.slot || null, scheduled_at: d.scheduledAt || null, started_at: d.startedAt || null,
-    title: d.title || (d.market === 'US' ? '美股盤中檢查' : d.market === 'TW' ? '台股收盤前檢查' : '投資組合檢查'), action, market: d.market,
+    generated_at: d.generatedAt || null, title: d.title || (d.market === 'US' ? '美股盤中檢查' : d.market === 'TW' ? '台股收盤前檢查' : '投資組合檢查'), action, market: d.market,
     symbols: d.symbols || [...new Set(rawOrders.map((o) => String(o.symbol).toUpperCase()))], summary: d.summary,
     details: d.details, observations: d.observations, risks: d.risks, nextSteps: d.nextSteps, confidence: d.confidence ?? null,
     source, model: d.model || null, chatgpt_link: /^https:\/\//.test(d.chatgptLink || '') ? d.chatgptLink : null, input_file: d._file });
