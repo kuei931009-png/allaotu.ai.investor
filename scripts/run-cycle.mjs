@@ -63,11 +63,17 @@ const memo = (key, fn) => { if (!cache.has(key)) cache.set(key, fn()); return ca
 const closesFor = (inst) => { const i = instrumentOf(inst); return memo(`c:${i.currency}:${i.symbol}`, () =>
   dailyCloses(i, { now: NOW_MS, log }).then((rows) => rows.filter((r) => ms(r.close_at) <= NOW_MS))
     .catch((e) => { log(`  ! ${i.symbol} 報價讀取失敗：${e.message}`); return []; })); };
-// 每日資產曲線與基準：需要較長歷史，用 Yahoo（一次取兩年）；失敗再改用證交所
+// 每日資產曲線與基準：較早的歷史用 Yahoo（一次取兩年），最近兩個月以官方收盤（證交所）覆蓋。
+// Yahoo 的長期日線常缺最新一天的台股收盤，只用 Yahoo 會把基準報酬算成 0。
 const historyFor = (inst) => { const i = instrumentOf(inst); return memo(`h:${i.currency}:${i.symbol}`, async () => {
+  let yahoo = [];
   const tickers = i.currency === 'TWD' ? [`${i.symbol}.TW`, `${i.symbol}.TWO`] : [i.symbol];
-  for (const t of tickers) { try { const { rows } = await yahooDailyCloses(t, { now: NOW_MS }); if (rows.length) return rows; } catch { /* 下一個 */ } }
-  return dailyCloses(i, { now: NOW_MS, since: portfolio.createdAt }).catch(() => []);
+  for (const t of tickers) { try { const { rows } = await yahooDailyCloses(t, { now: NOW_MS }); if (rows.length) { yahoo = rows; break; } } catch { /* 下一個 */ } }
+  const official = await closesFor(i);
+  const byDate = new Map(yahoo.map((r) => [r.date, r]));
+  for (const r of official) byDate.set(r.date, r); // 同一天以官方收盤為準
+  const merged = [...byDate.values()].sort((a, b) => ms(a.close_at) - ms(b.close_at));
+  return merged.length ? merged : dailyCloses(i, { now: NOW_MS, since: portfolio.createdAt }).catch(() => []);
 }); };
 const fxRows = () => memo('fx', () => usdTwdCloses({ now: NOW_MS }));
 async function fxAt(iso) {

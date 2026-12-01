@@ -32,6 +32,13 @@ const fmt = (n, d = 4) => num(n).toLocaleString('en-US', { maximumFractionDigits
 const tone = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '');
 const safe = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const wan = (v) => +(v / 10000).toFixed(2) + '萬';
+/* 文字中的網址改為可點擊的短連結（只顯示網站名稱） */
+const linkify = (text) => safe(text).replace(/https?:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]+/g, (raw) => {
+  const url = raw.replace(/[.,;:)\]]+$/, ''), tail = raw.slice(url.length);
+  let host = '連結';
+  try { host = new URL(url.replace(/&amp;/g, '&')).hostname.replace(/^www\./, ''); } catch { /* 保留預設 */ }
+  return `<a class="src-link" href="${url}" target="_blank" rel="noopener noreferrer">${host} ↗</a>${tail}`;
+});
 const icon = (name, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
 /* data-k 綁定：同一個值可同時出現在側邊欄、總覽卡等多處 */
@@ -554,7 +561,7 @@ function renderTrades(p, d) {
 function section(title, x, full = false) {
   const list = asList(x).filter(Boolean);
   if (!list.length) return '';
-  const body = list.length === 1 ? `<p>${safe(list[0])}</p>` : `<ul>${list.map((s) => `<li>${safe(s)}</li>`).join('')}</ul>`;
+  const body = list.length === 1 ? `<p>${linkify(list[0])}</p>` : `<ul>${list.map((s) => `<li>${linkify(s)}</li>`).join('')}</ul>`;
   return `<div class="j-section${full ? ' full' : ''}"><h4>${title}</h4>${body}</div>`;
 }
 
