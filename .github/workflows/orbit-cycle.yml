@@ -87,5 +87,6 @@ jobs:
     needs: cycle
     uses: ./.github/workflows/pages.yml
     permissions:
+      contents: read   # 被呼叫的 pages.yml 需要讀取程式碼；少了這行 GitHub 會拒絕啟動（startup_failure）
       pages: write
       id-token: write
