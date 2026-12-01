@@ -11,7 +11,8 @@ name: ORBIT cycle
 on:
   push:
     branches: [main]
-    paths: ['inbox/**.json']
+    # inbox 有新決策，或處理程式／流程本身更新時都執行一次（可重複執行，已登錄的決策不會重複）
+    paths: ['inbox/**.json', 'scripts/**', 'lib/**', '.github/workflows/orbit-cycle.yml']
   schedule:
     - cron: '30 21 * * 1-5'  # 台北 05:30（週二至週六）→ 美股收盤後結算
     - cron: '0 7 * * 1-5'    # 台北 15:00（週一至週五）→ 台股收盤後結算
