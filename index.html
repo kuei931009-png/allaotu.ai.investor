@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1019">
+  <meta name="description" content="GPT-6 AI 自主模擬投資實驗：完整揭露虛擬持倉、交易、績效和 AI 決策紀錄。">
+  <title>ORBIT / GPT-6 自主模擬投資實驗</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">◉</div><div><span class="brand-name">ORBIT / 01</span><small>AI CAPITAL LAB</small></div></div>
+      <div class="sidebar-section-label">INDEX / MODULES</div>
+      <nav class="navigation" aria-label="網站分頁">
+        <button data-page="overview" class="nav-link active"><span class="nav-icon">▦</span>總覽<span class="nav-kicker">01</span></button>
+        <button data-page="holdings" class="nav-link"><span class="nav-icon">◫</span>持倉明細<span class="nav-kicker">02</span></button>
+        <button data-page="trades" class="nav-link"><span class="nav-icon">⇄</span>交易紀錄<span class="nav-kicker">03</span></button>
+        <button data-page="journal" class="nav-link"><span class="nav-icon">✳</span>AI 決策日誌<span class="nav-kicker">04</span></button>
+        <button data-page="rules" class="nav-link"><span class="nav-icon">☷</span>實驗規則<span class="nav-kicker">05</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="lab-note"><span class="mini-glyph">✦</span><div><strong>獨立紙上帳戶</strong><p>不連接真實券商，不涉及任何真實買賣。</p></div></div>
+        <div class="sidebar-foot">ORBIT / DEC 2026 — DEC 2027</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span class="crumb-muted">ORBIT / DECISION SYSTEM</span><span class="crumb-arrow">/</span><strong id="currentPageLabel">總覽</strong></div>
+        <div class="top-actions"><span class="time-label" id="currentTwTime"></span><button class="refresh-btn" id="refreshBtn" title="重新讀取資料">↻ <span>更新資料</span></button><span class="avatar">G6</span></div>
+      </header>
+      <div class="content">
+        <div id="statusBanner" class="status-banner" hidden role="status"></div>
+        <section id="page-overview" class="page-panel active">
+          <div class="page-intro"><div><div class="eyebrow">EXPERIMENT / 001 <span class="eyebrow-line"></span> GLOBAL MARKET</div><h1>自主投資<span class="light-title">，持續進化。</span></h1><p>一個 AI，一筆 10 萬元虛擬資本。每次決策，都留下可驗證的痕跡。</p></div><span class="outlined-status"><span class="pulse"></span><span id="systemState">等待首次交易</span></span></div>
+          <div class="hero-card">
+            <div class="hero-top"><span class="eyebrow">TOTAL PORTFOLIO VALUE <span class="hero-twd">· TWD</span></span><span class="hero-tag">PAPER FUND · 001</span></div>
+            <div class="hero-numbers"><div><div id="equityValue" class="big-value" aria-live="polite">NT$100,000</div><div id="equityChange" class="hero-change neutral"><span>—</span><span>自 2026.12.01 起算</span></div></div><div class="hero-decor" aria-hidden="true"><span class="hero-orbit orbit-a"></span><span class="hero-orbit orbit-b"></span><span class="hero-orbit orbit-c"></span><span class="hero-orbit center-dot"></span></div></div>
+            <div class="hero-footer"><span>STARTING CAPITAL <b>NT$100,000</b></span><span>EXPERIMENT ENDS <b>2027.12.01</b></span><span>RISK LEVEL <b>NO LEVERAGE</b></span></div>
+          </div>
+          <div class="kpi-grid">
+            <article class="kpi-card"><span class="kpi-label">可用現金</span><strong id="cashValue">NT$100,000</strong><div class="kpi-meta" id="cashRatio">佔資產 100.0%</div><span class="kpi-symbol">◉</span></article>
+            <article class="kpi-card"><span class="kpi-label">持倉市值</span><strong id="investedValue">NT$0</strong><div class="kpi-meta" id="holdingsCount">目前 0 個標的</div><span class="kpi-symbol">▥</span></article>
+            <article class="kpi-card"><span class="kpi-label">累計已實現損益</span><strong id="realizedValue">NT$0</strong><div class="kpi-meta">扣除已記錄交易成本</div><span class="kpi-symbol">↗</span></article>
+            <article class="kpi-card"><span class="kpi-label">累計未實現損益</span><strong id="unrealizedValue">NT$0</strong><div class="kpi-meta">依最新可取得報價</div><span class="kpi-symbol">◈</span></article>
+          </div>
+          <div class="two-col chart-section">
+            <article class="panel chart-card"><div class="panel-header"><div><span class="panel-eyebrow">PERFORMANCE</span><h2>資產成長曲線</h2></div><div class="range-buttons" role="group" aria-label="績效圖表時間範圍"><button data-range="7" class="active">7D</button><button data-range="30">1M</button><button data-range="180">6M</button><button data-range="365">1Y</button><button data-range="all">ALL</button></div></div><div class="chart-frame" id="performanceChart" role="img" aria-label="模擬帳戶總資產折線圖"></div><div class="panel-foot"><span><i class="legend-dot green"></i> ORBIT / 01</span><span id="chartFoot">起始日資料</span></div></article>
+            <article class="panel allocation-card"><div class="panel-header"><div><span class="panel-eyebrow">ALLOCATION</span><h2>資產配置</h2></div><span class="tiny-pill">TWD</span></div><div class="allocation-content"><div id="allocationRing" class="donut" role="img" aria-label="資產配置圓環"><div class="donut-center"><small>INVESTED</small><strong id="allocationPct">0%</strong></div></div><div class="allocation-legend" id="allocationLegend"><div><span><i class="legend-dot muted"></i>現金</span><strong>100%</strong></div></div></div><p class="allocation-footnote">實際持倉配置；未成交的研究計畫不列入。</p></article>
+          </div>
+          <div class="two-col bottom-section">
+            <article class="panel"><div class="panel-header"><div><span class="panel-eyebrow">TARGET TRACKER</span><h2>半年挑戰</h2></div><span class="deadline">2027.06.01</span></div><div class="target-wrap"><div class="target-row"><div><span class="target-title">基本目標</span><span class="target-sub">總資產 NT$110,000</span></div><strong>+10%</strong></div><div class="progress-track"><div class="progress-bar teal" id="goal10Bar"></div></div><div class="progress-caption" id="goal10Text">距離目標 NT$10,000</div><div class="target-row second"><div><span class="target-title">挑戰目標</span><span class="target-sub">總資產 NT$150,000</span></div><strong class="gold-text">+50%</strong></div><div class="progress-track"><div class="progress-bar gold" id="goal50Bar"></div></div><div class="progress-caption" id="goal50Text">距離目標 NT$50,000</div></div></article>
+            <article class="panel"><div class="panel-header"><div><span class="panel-eyebrow">AUTO REVIEW</span><h2>自主檢查排程</h2></div><span class="tiny-pill" id="timezoneBadge">ASIA/TAIPEI</span></div><div class="review-list"><div class="review-item"><span class="review-icon">☾</span><div><strong>03:00 <span>美國市場</span></strong><p>美股盤中策略檢查</p></div><span class="review-state">每日</span></div><div class="review-item"><span class="review-icon">☼</span><div><strong>13:10 <span>台灣市場</span></strong><p>台股近收盤策略檢查</p></div><span class="review-state">每日</span></div></div><div class="review-meta"><span>上次紀錄</span><strong id="lastRun">尚未執行</strong></div><div class="review-meta"><span>下次預定</span><strong id="nextRun">2026/12/02 03:00</strong></div></article>
+          </div>
+          <article class="panel recent-panel"><div class="panel-header"><div><span class="panel-eyebrow">LATEST ACTIVITY</span><h2>最新交易與決策</h2></div><button class="text-link" data-go="trades">完整紀錄 ↗</button></div><div id="recentActivity" class="activity-area"></div></article>
+        </section>
+        <section id="page-holdings" class="page-panel"><div class="subpage-intro"><span class="eyebrow">PORTFOLIO / HOLDINGS</span><h1>持倉<span class="light-title">明細</span></h1><p>依最新已核實價格估值；報價時間與交易來源需留在總帳。</p></div><div class="subpage-summary" id="holdingsSummary"></div><article class="panel data-panel"><div class="panel-header"><div><span class="panel-eyebrow">OPEN POSITIONS</span><h2>現有部位</h2></div><span class="tiny-pill" id="holdingsCountPill">0 POSITIONS</span></div><div class="table-wrap"><table><thead><tr><th>標的</th><th>市場</th><th class="num">數量</th><th class="num">成本／股</th><th class="num">最新報價</th><th class="num">市值（TWD）</th><th class="num">未實現損益</th></tr></thead><tbody id="holdingsBody"></tbody></table></div></article></section>
+        <section id="page-trades" class="page-panel"><div class="subpage-intro"><span class="eyebrow">PORTFOLIO / TRANSACTIONS</span><h1>交易<span class="light-title">紀錄</span></h1><p>每筆模擬買賣都有時間、數量、價格、手續費與決策原因。</p></div><article class="panel data-panel"><div class="panel-header"><div><span class="panel-eyebrow">AUDIT TRAIL</span><h2>所有模擬交易</h2></div><div class="filter-buttons"><button data-filter="all" class="active">全部</button><button data-filter="buy">買進</button><button data-filter="sell">賣出</button></div></div><div class="table-wrap"><table><thead><tr><th>模擬時間</th><th>標的</th><th>買／賣</th><th class="num">數量</th><th class="num">價格</th><th class="num">手續費 (TWD)</th><th>決策依據</th></tr></thead><tbody id="tradesBody"></tbody></table></div></article></section>
+        <section id="page-journal" class="page-panel"><div class="subpage-intro"><span class="eyebrow">PORTFOLIO / INTELLIGENCE</span><h1>AI 決策<span class="light-title">日誌</span></h1><p>買入、賣出和選擇不交易，都應留下判斷依據。</p></div><div id="journalList" class="journal-list"></div></section>
+        <section id="page-rules" class="page-panel"><div class="subpage-intro"><span class="eyebrow">EXPERIMENT / METHODOLOGY</span><h1>實驗<span class="light-title">規則</span></h1><p>清楚定義資金、紀錄、風控和績效驗收，防止事後美化結果。</p></div><div class="rule-grid"><article class="panel rule-card"><span>01 / CAPITAL</span><h3>虛擬資本</h3><p>初始 NT$100,000，獨立於使用者任何真實投資與其他模擬帳戶。禁止存入額外虛擬本金偽裝成績效。</p></article><article class="panel rule-card"><span>02 / RISK</span><h3>風險限制</h3><p>原則不使用融資、放空、期貨或選擇權；不允許負現金。單一標的原則不超過 30% 權益。</p></article><article class="panel rule-card"><span>03 / EXECUTION</span><h3>交易紀律</h3><p>不得倒填當日最低價或最高價。決策當下必須有可信報價與交易時間，並計入交易費、稅與換匯成本。</p></article><article class="panel rule-card"><span>04 / REPORTING</span><h3>完整記錄</h3><p>買賣、持有與無法取得有效報價，都要保留時間戳與原因。已實現與未實現損益分開呈現。</p></article><article class="panel rule-card"><span>05 / BENCHMARK</span><h3>績效比較</h3><p>在可取得同期間價格時，與 0050、全球股票 ETF 買入持有績效比較，並追蹤最大回撤。</p></article><article class="panel rule-card"><span>06 / DATES</span><h3>定期驗收</h3><p>2026/12/08 一週、2027/01/01 一個月、2027/06/01 半年、2027/12/01 一年；所有報酬均為模擬。</p></article></div></section>
+        <footer class="site-footer"><span>© 2026–2027 ORBIT / AI CAPITAL LAB</span><span id="dataNote">模擬交易｜非投資建議｜資料未經即時成交驗證</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

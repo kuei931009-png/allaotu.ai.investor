@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "experiment": "GPT-6 自主模擬投資實驗",
+  "createdAt": "2026-12-01",
+  "currency": "TWD",
+  "startingCapitalTwd": 100000,
+  "cashTwd": 100000,
+  "equityTwd": 100000,
+  "realizedPnlTwd": 0,
+  "unrealizedPnlTwd": 0,
+  "status": "awaiting_first_trade",
+  "lastRunAt": null,
+  "lastDataUpdateAt": null,
+  "nextReviewAt": "2026-12-02T03:00:00+08:00",
+  "holdings": [],
+  "trades": [],
+  "journal": [],
+  "benchmarks": [],
+  "snapshots": [
+    {"date": "2026-12-01", "equityTwd": 100000}
+  ]
+}
