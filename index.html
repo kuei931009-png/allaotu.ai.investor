@@ -303,7 +303,7 @@
         <div id="dataStatus" class="tiles"></div>
         <div id="runNotes" class="status-banner run-notes" hidden></div>
         <article class="card"><header class="card-head"><h2>行情與匯率來源</h2></header><div id="sourceList" class="source-list"></div></article>
-        <article class="card"><header class="card-head"><h2>資料發布流程</h2></header><div class="market-content"><ol class="flow-list"><li>AI 排程產生決策事件</li><li>以決策後第一個官方收盤價結算模擬成交，並檢查風控</li><li>追加唯一 ID 的帳本事件並重算現金與持倉</li><li>產生快照、核對總資產，再發布 portfolio.json</li><li>網站重新讀取並顯示時間與來源</li></ol><p class="data-caption">收盤價與匯率已自動抓取（證交所、Yahoo Finance）。ChatGPT 的決策檔交給 <code>scripts/run-cycle.mjs</code> 後，會自動結算、估值、驗證並發布。</p></div></article>
+        <article class="card"><header class="card-head"><h2>資料發布流程</h2></header><div class="market-content"><ol class="flow-list"><li>ChatGPT 排程產生決策 JSON，使用者登錄到 inbox/（半自動）</li><li>以決策後第一個官方收盤價結算模擬成交，並檢查風控</li><li>追加唯一 ID 的帳本事件並重算現金與持倉</li><li>產生快照、核對總資產，再發布 portfolio.json</li><li>網站重新讀取並顯示時間與來源</li></ol><p class="data-caption"><b>半自動決策同步</b>：ChatGPT 排程產生決策 JSON → 使用者複製並登錄到 GitHub <code>inbox/</code> → 系統自動驗證、以官方收盤價結算、更新帳本與網站。收盤價與匯率由證交所、Yahoo Finance 自動抓取。系統只處理 ChatGPT 真正產生的決策，不會替它補單或猜測交易。</p></div></article>
       </section>
 
       <!-- ========== 實驗規則 ========== -->

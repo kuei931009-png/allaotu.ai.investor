@@ -407,7 +407,7 @@ function renderPerformance(p, d) {
 function renderDataCenter(p) {
   const sources = p.dataSources || [];
   const connected = sources.filter((s) => s.status === 'connected').length;
-  $('dataStatus').innerHTML = `<div><span>已連線來源</span><strong class="num">${connected} / ${sources.length}</strong></div><div><span>帳戶資料發布</span><strong>${safe(p.lastDataUpdateAt ? dateTime(p.lastDataUpdateAt) : '尚未更新')}</strong></div><div><span>收盤價來源</span><strong>證交所＋Yahoo</strong></div><div><span>交易帳本</span><strong>${safe(p.ledgerVersion || '尚未匯入')}</strong></div>`;
+  $('dataStatus').innerHTML = `<div><span>已連線來源</span><strong class="num">${connected} / ${sources.length}</strong></div><div><span>帳戶資料發布</span><strong>${safe(p.lastDataUpdateAt ? dateTime(p.lastDataUpdateAt) : '尚未更新')}</strong></div><div><span>決策同步</span><strong>半自動（手動登錄）</strong></div><div><span>交易帳本</span><strong>${safe(p.ledgerVersion || '尚未匯入')}</strong></div>`;
   const notes = p.lastRunNotes || [];
   $('runNotes').hidden = !notes.length;
   $('runNotes').innerHTML = notes.length ? `<strong>最近一次處理的提示</strong><ul>${notes.map((n) => `<li>${safe(n)}</li>`).join('')}</ul>` : '';
