@@ -1,0 +1,85 @@
+# ORBIT 自動處理（全部免費）
+#
+# 決策來源：使用者手機 ChatGPT App（台北 03:00 美股、12:50 台股）。
+# 登錄方式（擇一）：
+#   1. GitHub 網頁 → inbox 資料夾 → Add file → 貼上 ChatGPT 的 JSON → Commit（推送後自動處理）
+#   2. Actions → ORBIT cycle → Run workflow → 在 decision 欄位貼上 JSON
+# 決策時間以 JSON 中的 slot（時段）為準，與登錄時間無關；可一次補登多個時段，但須依時間順序。
+# 另有每日收盤後結算：台北 05:30（美股）、15:00（台股）。
+name: ORBIT cycle
+
+on:
+  push:
+    branches: [main]
+    paths: ['inbox/**.json']
+  schedule:
+    - cron: '30 21 * * 1-5'  # 台北 05:30（週二至週六）→ 美股收盤後結算
+    - cron: '0 7 * * 1-5'    # 台北 15:00（週一至週五）→ 台股收盤後結算
+  workflow_dispatch:
+    inputs:
+      decision:
+        description: '貼上 ChatGPT 決策 JSON（單一時段或 {"decisions":[...]} 多個時段）；留空則只結算與更新估值'
+        required: false
+      gpt:
+        description: '（備援）改由 GitHub Models 的 GPT 自動決策'
+        type: choice
+        options: ['不使用', 'US', 'TW']
+        default: '不使用'
+
+permissions:
+  contents: write
+  models: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: orbit-cycle
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 保存表單貼上的決策
+        if: ${{ inputs.decision != '' && inputs.decision != null }}
+        env:
+          DECISION: ${{ inputs.decision }}
+        run: |
+          mkdir -p inbox
+          FILE="inbox/$(TZ=Asia/Taipei date +%Y%m%d-%H%M%S)-form.json"
+          printf '%s' "$DECISION" > "$FILE"
+          node -e "JSON.parse(require('fs').readFileSync('$FILE','utf8'))" || { echo "::error::貼上的內容不是有效的 JSON"; exit 1; }
+          echo "已保存 $FILE"
+
+      - name: （備援）GitHub Models GPT 決策
+        if: ${{ inputs.gpt == 'US' || inputs.gpt == 'TW' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORBIT_MODEL: ${{ vars.ORBIT_MODEL }}
+        run: node scripts/ask-gpt.mjs --slot ${{ inputs.gpt }}
+
+      - name: 依時間順序處理決策、收盤價結算、重算資產、發布、驗證
+        run: node scripts/run-cycle.mjs --inbox --write
+
+      - name: 推送更新
+        run: |
+          git config user.name "orbit-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data inbox
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -m "ORBIT 更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          git pull --rebase
+          git push
+
+  deploy:
+    needs: cycle
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      pages: write
+      id-token: write

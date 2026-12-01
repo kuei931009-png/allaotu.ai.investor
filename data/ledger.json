@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "ORBIT-01",
+  "startingCapitalTwd": 100000,
+  "events": [
+    {
+      "id": "RULE-2.0.0",
+      "type": "RULE_CHANGE",
+      "at": "2026-12-01T15:04:41.513+08:00",
+      "effectiveAt": "2026-12-01T15:04:41.513+08:00",
+      "version": "2.0.0",
+      "maxPositionPct": 30,
+      "minCashPct": 5,
+      "feeSchedule": "台股手續費 0.1425%（最低 NT$20）、證交稅 0.3%（ETF 0.1%）；美股零手續費；台幣換美元加計 0.1% 換匯成本",
+      "fillPolicy": "以決策（委託建立）之後的第一個官方收盤價成交：市價單直接成交；限價單於該收盤價達到限價時成交，否則當日失效。不使用盤中價、最高最低價或事後挑選價格。",
+      "fillPolicyCode": "NEXT_CLOSE",
+      "fees": {
+        "TWD": {
+          "rate": 0.001425,
+          "min": 20,
+          "sellTax": 0.003,
+          "etfSellTax": 0.001
+        },
+        "USD": {
+          "rate": 0,
+          "min": 0
+        },
+        "fxSpread": 0.001
+      },
+      "quantity": {
+        "TWD": {
+          "step": 1
+        },
+        "USD": {
+          "step": 0.0001
+        }
+      },
+      "note": "改為「決策後第一個收盤價」成交；設定手續費、稅與最低現金。取代需要盤中買賣盤的舊規則（免費資料無法提供，會使實驗無法成交）。"
+    }
+  ]
+}

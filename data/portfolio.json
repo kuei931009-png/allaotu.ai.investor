@@ -5,18 +5,191 @@
   "currency": "TWD",
   "startingCapitalTwd": 100000,
   "cashTwd": 100000,
+  "investedTwd": 0,
   "equityTwd": 100000,
+  "cumulativePnlTwd": 0,
+  "returnPct": 0,
+  "todayChangeTwd": null,
+  "maxDrawdownPct": 0,
   "realizedPnlTwd": 0,
   "unrealizedPnlTwd": 0,
+  "totalFeesTwd": 0,
+  "totalFxCostTwd": 0,
+  "marketPnlTwd": {},
+  "currencyExposure": [
+    {
+      "currency": "TWD",
+      "valueTwd": 100000,
+      "pct": 100
+    }
+  ],
+  "receivablesTwd": 0,
+  "payablesTwd": 0,
   "status": "awaiting_first_trade",
   "lastRunAt": null,
-  "lastDataUpdateAt": null,
+  "lastDataUpdateAt": "2026-12-01T15:04:41.513+08:00",
   "nextReviewAt": "2026-12-02T03:00:00+08:00",
   "holdings": [],
   "trades": [],
+  "orders": [],
   "journal": [],
-  "benchmarks": [],
+  "rules": {
+    "version": "2.0.0",
+    "effectiveAt": "2026-12-01T15:04:41.513+08:00",
+    "maxPositionPct": 30,
+    "minCashPct": 5,
+    "feeSchedule": "台股手續費 0.1425%（最低 NT$20）、證交稅 0.3%（ETF 0.1%）；美股零手續費；台幣換美元加計 0.1% 換匯成本",
+    "fillPolicy": "以決策（委託建立）之後的第一個官方收盤價成交：市價單直接成交；限價單於該收盤價達到限價時成交，否則當日失效。不使用盤中價、最高最低價或事後挑選價格。",
+    "fillPolicyCode": "NEXT_CLOSE",
+    "fees": {
+      "TWD": {
+        "rate": 0.001425,
+        "min": 20,
+        "sellTax": 0.003,
+        "etfSellTax": 0.001
+      },
+      "USD": {
+        "rate": 0,
+        "min": 0
+      },
+      "fxSpread": 0.001
+    }
+  },
+  "rulesHistory": [
+    {
+      "version": "1.0.0",
+      "effectiveAt": "2026-12-01T00:00:00+08:00",
+      "maxPositionPct": 30,
+      "minCashPct": null,
+      "feeSchedule": "尚未設定，首次交易前必須確定",
+      "fillPolicy": "只接受委託建立後的可核實買賣盤與數量",
+      "note": "初始紙上模擬規則"
+    },
+    {
+      "version": "2.0.0",
+      "effectiveAt": "2026-12-01T15:04:41.513+08:00",
+      "maxPositionPct": 30,
+      "minCashPct": 5,
+      "feeSchedule": "台股手續費 0.1425%（最低 NT$20）、證交稅 0.3%（ETF 0.1%）；美股零手續費；台幣換美元加計 0.1% 換匯成本",
+      "fillPolicy": "以決策（委託建立）之後的第一個官方收盤價成交：市價單直接成交；限價單於該收盤價達到限價時成交，否則當日失效。不使用盤中價、最高最低價或事後挑選價格。",
+      "fillPolicyCode": "NEXT_CLOSE",
+      "fees": {
+        "TWD": {
+          "rate": 0.001425,
+          "min": 20,
+          "sellTax": 0.003,
+          "etfSellTax": 0.001
+        },
+        "USD": {
+          "rate": 0,
+          "min": 0
+        },
+        "fxSpread": 0.001
+      },
+      "note": "改為「決策後第一個收盤價」成交；設定手續費、稅與最低現金。取代需要盤中買賣盤的舊規則（免費資料無法提供，會使實驗無法成交）。"
+    }
+  ],
+  "dataSources": [
+    {
+      "market": "TW",
+      "name": "臺灣證券交易所 STOCK_DAY",
+      "url": "https://www.twse.com.tw/",
+      "status": "connected",
+      "delay_status": "close",
+      "last_updated_at": "2026-12-01T15:04:41.513+08:00",
+      "license_status": "官方公開資料；僅用於非商業研究展示"
+    },
+    {
+      "market": "US",
+      "name": "Yahoo Finance 日線",
+      "url": "https://finance.yahoo.com/",
+      "status": "connected",
+      "delay_status": "close",
+      "last_updated_at": "2026-12-01T15:04:41.513+08:00",
+      "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
+    },
+    {
+      "market": "GOLD",
+      "name": "黃金 ETF：美股 Yahoo Finance 日線／台股 臺灣證券交易所 STOCK_DAY",
+      "url": "https://finance.yahoo.com/",
+      "status": "connected",
+      "delay_status": "close",
+      "last_updated_at": "2026-12-01T15:04:41.513+08:00",
+      "license_status": "同上"
+    },
+    {
+      "market": "FX",
+      "name": "USD/TWD 參考匯率（Yahoo TWD=X）",
+      "url": "https://finance.yahoo.com/quote/TWD=X/",
+      "status": "connected",
+      "delay_status": "reference",
+      "last_updated_at": "2026-12-01T15:04:41.513+08:00",
+      "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "0050",
+      "returnPct": 1.032,
+      "asOf": "2026-12-01T13:30:00+08:00",
+      "provider": "臺灣證券交易所 STOCK_DAY",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json",
+      "base_date": "2026-11-30",
+      "base_price": 96.9,
+      "note": "實驗開始前最後收盤買入持有，原幣價格報酬"
+    },
+    {
+      "name": "VT",
+      "returnPct": 0.4927,
+      "asOf": "2026-11-30T16:00:00-05:00",
+      "provider": "Yahoo Finance 日線",
+      "source_url": "https://finance.yahoo.com/quote/VT/history",
+      "base_date": "2026-11-27",
+      "base_price": 150.179993,
+      "note": "實驗開始前最後收盤買入持有，原幣價格報酬"
+    }
+  ],
+  "benchmarkSnapshots": [
+    {
+      "name": "0050",
+      "date": "2026-12-01",
+      "equityTwd": 101031.99,
+      "asOf": "2026-12-01T13:30:00+08:00",
+      "provider": "臺灣證券交易所 STOCK_DAY",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+    },
+    {
+      "name": "VT",
+      "date": "2026-12-01",
+      "equityTwd": 100492.75,
+      "asOf": "2026-11-30T16:00:00-05:00",
+      "provider": "Yahoo Finance 日線",
+      "source_url": "https://finance.yahoo.com/quote/VT/history"
+    }
+  ],
+  "drawdownSnapshots": [
+    {
+      "date": "2026-12-01",
+      "drawdownPct": 0
+    }
+  ],
+  "cashRatioSnapshots": [
+    {
+      "date": "2026-12-01",
+      "cashPct": 100
+    }
+  ],
   "snapshots": [
-    {"date": "2026-12-01", "equityTwd": 100000}
-  ]
+    {
+      "date": "2026-12-01",
+      "equityTwd": 100000,
+      "asOf": "2026-12-01T15:04:41.513+08:00"
+    }
+  ],
+  "periodReturns": {
+    "day": null,
+    "week": null,
+    "month": null
+  },
+  "ledgerVersion": "events:1"
 }

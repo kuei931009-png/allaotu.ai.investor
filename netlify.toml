@@ -1,4 +1,5 @@
 [build]
+  command = "node scripts/validate-data.mjs"
   publish = "."
 
 [[headers]]

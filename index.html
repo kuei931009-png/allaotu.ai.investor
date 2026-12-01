@@ -29,6 +29,9 @@
       <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7 15 4-5 3 3 5-6"/></symbol>
+      <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
       <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
     </defs>
   </svg>
@@ -42,9 +45,12 @@
       </a>
       <nav class="side-nav" aria-label="網站分頁">
         <a href="#overview" data-page="overview" class="nav-item" title="總覽"><svg class="ico"><use href="#i-overview"/></svg><span>總覽</span></a>
+        <a href="#markets" data-page="markets" class="nav-item" title="市場分類"><svg class="ico"><use href="#i-globe"/></svg><span>市場分類</span></a>
         <a href="#holdings" data-page="holdings" class="nav-item" title="持股明細"><svg class="ico"><use href="#i-holdings"/></svg><span>持股明細</span></a>
         <a href="#trades" data-page="trades" class="nav-item" title="交易紀錄"><svg class="ico"><use href="#i-trades"/></svg><span>交易紀錄</span></a>
         <a href="#journal" data-page="journal" class="nav-item" title="AI 決策日誌"><svg class="ico"><use href="#i-journal"/></svg><span>AI 決策日誌</span></a>
+        <a href="#performance" data-page="performance" class="nav-item" title="績效分析"><svg class="ico"><use href="#i-chart"/></svg><span>績效分析</span></a>
+        <a href="#data" data-page="data" class="nav-item" title="資料中心"><svg class="ico"><use href="#i-data"/></svg><span>資料中心</span></a>
         <a href="#rules" data-page="rules" class="nav-item" title="實驗規則"><svg class="ico"><use href="#i-rules"/></svg><span>實驗規則</span></a>
       </nav>
 
@@ -58,7 +64,7 @@
           <p class="side-title">AI 檢查排程 <small>台北時間</small></p>
           <ul class="sched">
             <li><b class="num">03:00</b><span>美股盤中</span></li>
-            <li><b class="num">13:10</b><span>台股收盤前</span></li>
+            <li><b class="num">12:50</b><span>台股收盤前</span></li>
           </ul>
           <div class="side-row side-small"><span>上次</span><span data-k="lastRunShort">尚未執行</span></div>
           <div class="side-row side-small"><span>下次</span><span data-k="nextRun">—</span></div>
@@ -89,7 +95,8 @@
         </div>
       </header>
 
-      <div id="statusBanner" class="status-banner" hidden role="status"></div>
+      <div id="statusBanner" class="status-banner" role="status">正在讀取模擬帳戶資料…</div>
+      <nav class="mobile-subnav" aria-label="其他分析頁面"><a href="#performance">績效分析</a><a href="#data">資料中心</a><a href="#rules">風控規則</a></nav>
 
       <!-- ========== 總覽 ========== -->
       <section id="page-overview" class="page" data-title="總覽">
@@ -99,21 +106,23 @@
             <div class="hero-head">
               <div>
                 <p class="label">總資產 <span class="unit">TWD</span></p>
-                <div class="hero-value num" data-k="equity" aria-live="polite">NT$100,000</div>
+                <div class="hero-value num" data-k="equity" aria-live="polite">—</div>
                 <p class="hero-change" id="equityChange"><span class="delta">—</span></p>
               </div>
               <div class="seg range-seg" role="group" aria-label="圖表時間範圍">
                 <button type="button" data-range="7">1週</button>
                 <button type="button" data-range="30">1月</button>
                 <button type="button" data-range="90">3月</button>
+                <button type="button" data-range="180">6月</button>
                 <button type="button" data-range="365">1年</button>
                 <button type="button" data-range="all" class="active">全部</button>
               </div>
             </div>
-            <div class="chart" id="performanceChart" role="img" aria-label="模擬帳戶總資產走勢圖"></div>
+            <div class="chart" id="performanceChart" role="img" tabindex="0" aria-label="模擬帳戶總資產走勢圖；使用左右方向鍵檢視快照"></div>
             <div class="hero-foot">
               <span><i class="dot dot-accent"></i>總資產</span>
               <span><i class="dot dot-dash"></i>初始本金 NT$100,000</span>
+              <span id="chartBenchmarkLegend" hidden><i class="dot dot-benchmark"></i><span data-k="benchmarkName">基準</span></span>
               <span class="hero-foot-right" data-k="chartFoot">—</span>
             </div>
           </article>
@@ -122,18 +131,18 @@
           <article class="card a-metrics">
             <header class="card-head"><h2>帳戶概況</h2></header>
             <div class="metrics">
-              <div class="metric"><span>累計報酬率</span><strong class="num" data-k="returnPct">0.00%</strong></div>
-              <div class="metric"><span>最大回撤</span><strong class="num" data-k="maxDrawdown">0.00%</strong></div>
-              <div class="metric"><span>可用現金</span><strong class="num" data-k="cash">NT$100,000</strong><small data-k="cashRatio">佔 100%</small></div>
-              <div class="metric"><span>持股市值</span><strong class="num" data-k="invested">NT$0</strong><small data-k="holdingsCount">0 檔</small></div>
-              <div class="metric"><span>已實現損益</span><strong class="num" data-k="realized">NT$0</strong></div>
-              <div class="metric"><span>未實現損益</span><strong class="num" data-k="unrealized">NT$0</strong></div>
+              <div class="metric"><span>累計報酬率</span><strong class="num" data-k="returnPct">—</strong></div>
+              <div class="metric"><span>最大回撤</span><strong class="num" data-k="maxDrawdown">—</strong></div>
+              <div class="metric"><span>可用現金</span><strong class="num" data-k="cash">—</strong><small data-k="cashRatio">—</small></div>
+              <div class="metric"><span>持股市值</span><strong class="num" data-k="invested">—</strong><small data-k="holdingsCount">—</small></div>
+              <div class="metric"><span>已實現損益</span><strong class="num" data-k="realized">—</strong></div>
+              <div class="metric"><span>未實現損益</span><strong class="num" data-k="unrealized">—</strong></div>
             </div>
           </article>
 
           <!-- 對照基準 + 目標 -->
           <article class="card a-bench">
-            <header class="card-head"><h2>績效對照</h2><span class="chip">同期報酬</span></header>
+            <header class="card-head"><h2>績效對照</h2><span class="chip">買入持有基準</span></header>
             <div class="bench" id="benchList"></div>
             <div class="goals">
               <div class="goal">
@@ -180,6 +189,15 @@
             </div>
           </article>
 
+          <article class="card a-integrity">
+            <header class="card-head"><h2>交易與資料狀態</h2><a class="text-link" href="#data">查看證據與來源</a></header>
+            <div class="integrity-grid">
+              <div><span>待驗證／待成交</span><strong class="num" data-k="pendingCount">0</strong></div>
+              <div><span>今日／最近資產變化</span><strong class="num" data-k="latestChange">—</strong></div>
+              <div><span>下一次檢查</span><strong class="num" data-k="nextRun">—</strong></div>
+            </div>
+          </article>
+
           <!-- 實驗進度（側邊欄收合時顯示） -->
           <article class="card a-exp">
             <header class="card-head"><h2>實驗進度</h2><span class="chip" data-k="dayCounter">第 1 天</span></header>
@@ -188,7 +206,7 @@
               <div class="side-row side-small"><span data-k="startDate">2026.12.01</span><span data-k="daysLeft">剩 365 天</span><span data-k="endDate">2027.12.01</span></div>
               <ul class="sched sched-inline">
                 <li><b class="num">03:00</b><span>美股盤中檢查</span></li>
-                <li><b class="num">13:10</b><span>台股收盤前檢查</span></li>
+                <li><b class="num">12:50</b><span>台股收盤前檢查</span></li>
               </ul>
               <div class="side-row side-small"><span>上次執行</span><span data-k="lastRunShort">尚未執行</span></div>
               <div class="side-row side-small"><span>下次預定</span><span data-k="nextRun">—</span></div>
@@ -197,10 +215,25 @@
         </div>
       </section>
 
+      <!-- ========== 市場分類 ========== -->
+      <section id="page-markets" class="page" data-title="市場分類" hidden>
+        <p class="page-lede">台灣、美國、黃金與全球市場分開觀察。黃金 ETF 與現貨、期貨不混算；目前不交易衍生商品。</p>
+        <div class="market-tabs seg" role="group" aria-label="切換市場">
+          <button type="button" data-market="TW" class="active">台灣市場</button><button type="button" data-market="US">美國市場</button><button type="button" data-market="GOLD">黃金</button><button type="button" data-market="GLOBAL">全球／其他</button>
+        </div>
+        <div class="market-grid">
+          <article class="card"><header class="card-head"><h2 id="marketTitle">台灣市場</h2><span class="chip" id="marketConnection">未連線</span></header><div class="market-content" id="marketOverview"></div></article>
+          <article class="card"><header class="card-head"><h2>目前部位</h2></header><div id="marketHoldings" class="rows"></div></article>
+          <article class="card"><header class="card-head"><h2>AI 市場觀點</h2></header><div id="marketDecision" class="market-content"></div></article>
+          <article class="card"><header class="card-head"><h2>最近交易與委託</h2></header><div id="marketTrades" class="rows"></div></article>
+        </div>
+      </section>
+
       <!-- ========== 持股明細 ========== -->
       <section id="page-holdings" class="page" data-title="持股明細" hidden>
-        <p class="page-lede">以最新取得的報價估值。每檔標的的成本、權重與損益都可追溯到交易紀錄。</p>
+        <p class="page-lede">顯示已發布帳本與可核實估值。缺少報價或成本時標示「—」，不由瀏覽器補算持股。</p>
         <div class="tiles" id="holdingsSummary"></div>
+        <div class="list-controls"><label>搜尋標的 <input id="holdingSearch" type="search" placeholder="代號或名稱"></label><label>市場 <select id="holdingMarket"><option value="all">全部市場</option><option value="TW">台灣</option><option value="US">美國</option><option value="GOLD">黃金</option><option value="GLOBAL">其他</option></select></label><label>排序 <select id="holdingSort"><option value="value">市值</option><option value="symbol">代號</option><option value="pnl">損益</option></select></label></div>
         <article class="card">
           <header class="card-head"><h2>權重分布</h2><span class="chip" data-k="holdingsCountPill">0 檔</span></header>
           <div class="stack-bar" data-k="stackBar"></div>
@@ -210,7 +243,7 @@
           <header class="card-head"><h2>目前部位</h2></header>
           <div class="table-wrap desktop-only">
             <table class="data-table">
-              <thead><tr><th>標的</th><th>市場</th><th class="r">數量</th><th class="r">平均成本</th><th class="r">最新價</th><th class="r">市值 (TWD)</th><th class="r">權重</th><th class="r">未實現損益</th><th class="r">報酬率</th></tr></thead>
+              <thead><tr><th>標的／交易所</th><th>市場／類別</th><th class="r">數量</th><th class="r">平均成本</th><th class="r">最新價／時間</th><th class="r">市值 (TWD)</th><th class="r">權重</th><th class="r">未實現損益</th><th class="r">報酬率</th><th>AI 評估</th></tr></thead>
               <tbody id="holdingsBody"></tbody>
             </table>
           </div>
@@ -220,7 +253,7 @@
 
       <!-- ========== 交易紀錄 ========== -->
       <section id="page-trades" class="page" data-title="交易紀錄" hidden>
-        <p class="page-lede">每筆模擬買賣的時間、數量、價格、手續費與決策理由，全部公開。</p>
+        <p class="page-lede">研究、委託與成交分開記錄；未成交的委託不會顯示成交易成果。</p>
         <div class="tiles" id="tradesSummary"></div>
         <article class="card">
           <header class="card-head">
@@ -233,7 +266,7 @@
           </header>
           <div class="table-wrap desktop-only">
             <table class="data-table">
-              <thead><tr><th>時間</th><th>標的</th><th>方向</th><th class="r">數量</th><th class="r">成交價</th><th class="r">成交金額</th><th class="r">手續費 (TWD)</th><th class="wide">決策理由</th></tr></thead>
+              <thead><tr><th>決策／成交時間</th><th>標的</th><th>方向／狀態</th><th class="r">預定／成交量</th><th class="r">限價／成交價</th><th class="r">成交金額</th><th class="r">費用 (TWD)</th><th class="wide">證據鏈與理由</th></tr></thead>
               <tbody id="tradesBody"></tbody>
             </table>
           </div>
@@ -250,17 +283,41 @@
         </div>
       </section>
 
+      <!-- ========== 績效分析 ========== -->
+      <section id="page-performance" class="page" data-title="績效分析" hidden>
+        <p class="page-lede">績效僅根據已發布的資產快照與交易紀錄；單一起始快照不代表歷史曲線。</p>
+        <div id="performanceSummary" class="tiles"></div>
+        <article class="card performance-panel">
+          <header class="card-head"><h2>資產淨值與基準</h2><span class="chip" id="performanceRangeNote">全部</span></header>
+          <div class="seg perf-ranges" role="group" aria-label="績效時間範圍"><button data-range="7" type="button">1週</button><button data-range="30" type="button">1月</button><button data-range="90" type="button">3月</button><button data-range="180" type="button">6月</button><button data-range="365" type="button">1年</button><button data-range="all" type="button" class="active">全部</button></div>
+          <div class="chart detail-chart" id="performanceChartDetail" role="img" tabindex="0" aria-label="已保存資產快照的走勢圖；使用左右方向鍵檢視快照"></div>
+          <div id="detailBenchmarkLegend" class="chart-legend" hidden></div>
+          <p class="data-caption" id="performanceSource">—</p>
+        </article>
+        <div class="market-grid performance-lower"><article class="card"><header class="card-head"><h2>區間績效與回撤</h2></header><div id="periodPerformance" class="market-content"></div></article><article class="card"><header class="card-head"><h2>費用與幣別曝險</h2></header><div id="performanceCosts" class="market-content"></div></article></div>
+      </section>
+
+      <!-- ========== 資料中心 ========== -->
+      <section id="page-data" class="page" data-title="資料中心" hidden>
+        <p class="page-lede">價格、匯率與成交證據的來源和時間逐項揭露。未設定供應商等於未連線。</p>
+        <div id="dataStatus" class="tiles"></div>
+        <div id="runNotes" class="status-banner run-notes" hidden></div>
+        <article class="card"><header class="card-head"><h2>行情與匯率來源</h2></header><div id="sourceList" class="source-list"></div></article>
+        <article class="card"><header class="card-head"><h2>資料發布流程</h2></header><div class="market-content"><ol class="flow-list"><li>AI 排程產生決策事件</li><li>以決策後第一個官方收盤價結算模擬成交，並檢查風控</li><li>追加唯一 ID 的帳本事件並重算現金與持倉</li><li>產生快照、核對總資產，再發布 portfolio.json</li><li>網站重新讀取並顯示時間與來源</li></ol><p class="data-caption">收盤價與匯率已自動抓取（證交所、Yahoo Finance）。ChatGPT 的決策檔交給 <code>scripts/run-cycle.mjs</code> 後，會自動結算、估值、驗證並發布。</p></div></article>
+      </section>
+
       <!-- ========== 實驗規則 ========== -->
       <section id="page-rules" class="page" data-title="實驗規則" hidden>
         <p class="page-lede">事先定義資金、紀錄、風控和驗收方式，避免事後美化結果。</p>
         <div class="rules">
           <article class="card rule"><span class="rule-no">01 · 資金</span><h3>虛擬資本</h3><p>初始 NT$100,000，獨立於任何真實投資或其他模擬帳戶。不得追加虛擬本金來美化績效。</p></article>
-          <article class="card rule"><span class="rule-no">02 · 風險</span><h3>風險限制</h3><p>原則上不使用融資、放空、期貨或選擇權；現金不得為負。單一標的原則上不超過總資產 30%。</p></article>
-          <article class="card rule"><span class="rule-no">03 · 執行</span><h3>交易紀律</h3><p>不得事後挑選當日最低或最高價成交。決策當下必須有可信報價與時間，並計入手續費、稅與換匯成本。</p></article>
+          <article class="card rule"><span class="rule-no">02 · 風險</span><h3>風險限制</h3><p>禁止融資、融券、放空、期貨、選擇權及槓桿部位；現金不得為負。單一標的上限與最低現金比例依下方版本化規則執行。</p></article>
+          <article class="card rule"><span class="rule-no">03 · 執行</span><h3>交易紀律</h3><p>以決策後的第一個官方收盤價成交，決策當下還不知道這個價格，因此無法事後挑選價格；限價未達到則委託失效。計入手續費、稅與換匯成本。</p></article>
           <article class="card rule"><span class="rule-no">04 · 紀錄</span><h3>完整記錄</h3><p>買進、賣出、持有，以及無法取得有效報價的情況，都要保留時間與原因。已實現與未實現損益分開呈現。</p></article>
           <article class="card rule"><span class="rule-no">05 · 比較</span><h3>績效比較</h3><p>可取得同期價格時，與 0050、全球股票 ETF 的買入持有績效比較，並追蹤最大回撤。</p></article>
           <article class="card rule"><span class="rule-no">06 · 驗收</span><h3>定期驗收</h3><p>2026/12/08 一週、2027/01/01 一個月、2027/06/01 半年、2027/12/01 一年。所有報酬均為模擬。</p></article>
         </div>
+        <article class="card rules-version"><header class="card-head"><h2>規則版本與交易假設</h2></header><div id="rulesVersion" class="market-content"></div></article>
       </section>
 
       <footer class="site-footer">
@@ -272,10 +329,10 @@
     <!-- ===== 手機版底部分頁列 ===== -->
     <nav class="tabbar" aria-label="網站分頁">
       <a href="#overview" data-page="overview" class="tab-item"><svg class="ico"><use href="#i-overview"/></svg><span>總覽</span></a>
+      <a href="#markets" data-page="markets" class="tab-item"><svg class="ico"><use href="#i-globe"/></svg><span>市場</span></a>
       <a href="#holdings" data-page="holdings" class="tab-item"><svg class="ico"><use href="#i-holdings"/></svg><span>持股</span></a>
       <a href="#trades" data-page="trades" class="tab-item"><svg class="ico"><use href="#i-trades"/></svg><span>交易</span></a>
       <a href="#journal" data-page="journal" class="tab-item"><svg class="ico"><use href="#i-journal"/></svg><span>日誌</span></a>
-      <a href="#rules" data-page="rules" class="tab-item"><svg class="ico"><use href="#i-rules"/></svg><span>規則</span></a>
     </nav>
   </div>
 
