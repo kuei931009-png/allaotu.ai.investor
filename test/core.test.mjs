@@ -116,3 +116,20 @@ test('default rules are usable: fees and minimum cash are defined before the fir
   assert.ok(Number.isFinite(DEFAULT_RULES.minCashPct));
   assert.ok(DEFAULT_RULES.feeSchedule && !/尚未設定/.test(DEFAULT_RULES.feeSchedule));
 });
+
+test('ledger history is append-only and processed inbox files are immutable', async () => {
+  const { assertAppendOnly, assertInboxImmutable } = await import('../lib/history.mjs');
+  const a = { id: 'R1', type: 'RULE_CHANGE', fees: { TWD: { rate: 0.001425, min: 20 } } };
+  const b = { id: 'D1', type: 'DECISION', summary: 'x' };
+  const old = { startingCapitalTwd: 100000, events: [a, b] };
+  assert.equal(assertAppendOnly(old, { startingCapitalTwd: 100000, events: [a, b, { id: 'D2' }] }).added, 1);
+  // 鍵的順序不同不算修改
+  assert.equal(assertAppendOnly(old, { startingCapitalTwd: 100000, events: [{ fees: { TWD: { min: 20, rate: 0.001425 } }, type: 'RULE_CHANGE', id: 'R1' }, b] }).added, 0);
+  assert.throws(() => assertAppendOnly(old, { startingCapitalTwd: 100000, events: [a] }), /被刪除/);
+  assert.throws(() => assertAppendOnly(old, { startingCapitalTwd: 100000, events: [a, { ...b, summary: '改過' }] }), /被修改/);
+  assert.throws(() => assertAppendOnly(old, { startingCapitalTwd: 100000, events: [{ ...a, fees: { TWD: { rate: 0.001, min: 20 } } }, b] }), /被修改/); // 巢狀欄位也要檢查
+  assert.throws(() => assertAppendOnly(old, { startingCapitalTwd: 999999, events: [a, b] }), /起始資金/);
+  const processed = new Set(['inbox/2026-12-02_0300_US.json']);
+  assert.doesNotThrow(() => assertInboxImmutable([{ status: 'A', path: 'inbox/2026-12-03_0300_US.json' }], processed));
+  assert.throws(() => assertInboxImmutable([{ status: 'M', path: 'inbox/2026-12-02_0300_US.json' }], processed), /原始決策檔/);
+});

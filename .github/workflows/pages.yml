@@ -26,9 +26,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main   # 排程剛推送的最新資料
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: 歷史檢查（帳本只能追加）
+        if: ${{ github.event_name == 'push' }}
+        run: node scripts/check-history.mjs ${{ github.event.before }}
       - name: 驗證資料（有誤則不上線）
         run: node scripts/validate-data.mjs && node --test test/core.test.mjs
       - uses: actions/configure-pages@v5

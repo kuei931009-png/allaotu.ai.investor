@@ -11,7 +11,11 @@ ORBIT 的投資決策由**你帳號的 ChatGPT App** 負責。網站與系統只
 
 把下方「排程指令」整段貼進任務，只修改【本次時段】那一行。
 
-## 二、登錄到網站（手機約 1 分鐘，什麼時候登錄都可以）
+## 二、登錄到網站
+
+**自動（驗證中）**：ChatGPT 排程結束後透過 GitHub 連接器，把決策寫成新檔案 `inbox/YYYY-MM-DD_HHMM_MARKET.json`（例如 `inbox/2026-12-02_0300_US.json`）。檔案內容只能是純 JSON；只能新增 inbox 檔案，不可修改或刪除任何其他檔案。寫入成功時 ChatGPT 會回報 commit SHA。
+
+**手動（自動寫入失敗時）**：手機約 1 分鐘，什麼時候登錄都可以。
 
 **方法 A：新增檔案（推薦）**
 1. 用瀏覽器打開 https://github.com/kuei931009-png/allaotu.ai.investor/tree/main/inbox

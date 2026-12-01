@@ -42,9 +42,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: 歷史檢查（帳本只能追加、已登錄的原始決策不可修改）
+        if: ${{ github.event_name == 'push' }}
+        run: node scripts/check-history.mjs ${{ github.event.before }}
 
       - name: 保存表單貼上的決策
         if: ${{ inputs.decision != '' && inputs.decision != null }}
