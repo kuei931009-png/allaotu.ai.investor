@@ -491,7 +491,7 @@ const tradeStatus = (t) => ({ PROPOSED: '提案', PENDING: '待成交', FILLED_S
 const evidenceLink = (url) => /^https:\/\/[^\s]+$/i.test(url || '') ? `<a href="${safe(url)}" target="_blank" rel="noopener noreferrer">來源連結 ↗</a>` : '來源網址未提供';
 function tradeEvidence(t) {
   const values = [['交易 ID', t.id], ['決策 ID', t.decision_id], ['排程', dateTime(t.scheduled_at)], ['實際啟動', dateTime(t.started_at)],
-    ['研究報價', dateTime(t.quote_timestamp)], ['完成決策', dateTime(t.decision_at)], ['建立委託', dateTime(t.order_created_at)], ['模擬成交', dateTime(t.filled_at)],
+    ['研究參考價', dateTime(t.quote_timestamp)], ['決策時段', dateTime(t.decision_at)], ['建立委託', dateTime(t.order_created_at)], ['官方收盤（成交價）', dateTime(t.filled_at)], ['成交確認', t.filled_at ? dateTime(t.at) : null],
     ['報價供應商', t.provider], ['報價時間', dateTime(t.fill_quote_timestamp)], ['成交證據 ID', t.evidence_id],
     ['交易後原幣現金', has(t.cash_after_currency) ? `${fmt(t.cash_after_currency)} ${t.currency || ''}` : null],
     ['交易後 TWD 現金', has(t.cash_after_twd) ? nt(t.cash_after_twd) : null], ['交易後持倉', t.position_after_quantity],
