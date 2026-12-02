@@ -11,9 +11,11 @@ const cfg = window.AI_PORTFOLIO_CONFIG || {};
 const $ = (id) => document.getElementById(id);
 const TZ = 'Asia/Taipei';
 const DAY = 86400000;
-const PALETTE = ['#d5fe5d', '#a895ff', '#7cc8ff', '#e9b872', '#ff9fb8', '#5fe0c0', '#c7a6ff', '#f2e27a'];
-const CASH_COLOR = '#5a6a72';
-const PAGES = ['overview', 'markets', 'holdings', 'trades', 'journal', 'performance', 'data', 'rules'];
+// 顏色跟著深淺色主題（styles.css 的 --s1～--s6、--cash）
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const PALETTE = new Proxy([], { get: (_, k) => (k === 'length' ? 6 : /^\d+$/.test(k) ? cssVar(`--s${(Number(k) % 6) + 1}`) : undefined) });
+const CASH = () => cssVar('--cash');
+const PAGES = ['overview', 'holdings', 'trades', 'journal', 'search', 'performance', 'data', 'rules'];
 const mobileMQ = window.matchMedia('(max-width: 899px)');
 
 const state = { p: null, d: null, raw: '', range: 'all', filter: 'all', market: 'TW', page: '', journalId: null };
@@ -175,7 +177,7 @@ function renderOverview(p, d) {
 
   renderBench(p, d);
   renderAllocation(d);
-  renderRecentTrades(d);
+  renderRecentTrades(d, p);
   renderLatestDecision(d);
   renderTopPositions(d);
   renderChart();
@@ -195,7 +197,7 @@ function renderBench(p, d) {
 function renderAllocation(d) {
   if (d.cash === null || d.invested === null || d.holdings.some((h) => h.value === null) || Math.abs(d.equity - d.cash - d.invested) > 0.01) {
     bind('allocationPct', '—'); bindHTML('allocLegend', '<li>配置資料不足</li>'); bindHTML('stackBar', '');
-    bindStyle('donut', 'background', `conic-gradient(${CASH_COLOR} 0 100%)`); return;
+    bindStyle('donut', 'background', `conic-gradient(${CASH()} 0 100%)`); return;
   }
   const groups = [
     { market: 'TW', name: '台灣市場', color: PALETTE[0] },
@@ -204,12 +206,12 @@ function renderAllocation(d) {
     { market: 'GLOBAL', name: '全球與其他', color: PALETTE[3] },
   ];
   const items = [...groups.map((g) => ({ ...g, value: d.holdings.filter((h) => h.market === g.market).reduce((sum, h) => sum + h.value, 0) })).filter((g) => g.value > 0),
-    { name: '現金', value: d.cash, color: CASH_COLOR }];
+    { name: '現金', value: d.cash, color: CASH() }];
   const total = d.invested + d.cash;
   const share = (v) => (total ? (100 * v) / total : 0);
   let acc = 0;
   const segs = items.map((it) => { const a = acc; acc += share(it.value); return `${it.color} ${a}% ${acc}%`; });
-  bindStyle('donut', 'background', total ? `conic-gradient(${segs.join(',')})` : `conic-gradient(${CASH_COLOR} 0 100%)`);
+  bindStyle('donut', 'background', total ? `conic-gradient(${segs.join(',')})` : `conic-gradient(${CASH()} 0 100%)`);
   bind('allocationPct', pct(share(d.invested), 1));
   bindHTML('allocLegend', items.map((it) =>
     `<li><button type="button" class="alloc-item" data-alloc-name="${safe(it.name)}" data-alloc-pct="${pct(share(it.value), 1)}" aria-label="${safe(it.name)}，佔總資產 ${pct(share(it.value), 1)}"><i class="swatch" style="background:${it.color}"></i><span class="name">${safe(it.name)}</span><span class="pct num">${pct(share(it.value), 1)}</span></button></li>`).join(''));
@@ -217,14 +219,21 @@ function renderAllocation(d) {
     `<i style="width:${share(it.value)}%;background:${it.color}" title="${safe(it.name)} ${pct(share(it.value), 1)}"></i>`).join(''));
 }
 
-function renderRecentTrades(d) {
-  const filled = d.trades.filter((t) => t.status === 'FILLED_SIMULATED' || t.status === 'PARTIALLY_FILLED');
-  $('recentTrades').innerHTML = filled.length ? filled.slice(0, 5).map((t) => `
+function renderRecentTrades(d, p) {
+  const filled = d.trades.filter((t) => t.status === 'FILLED_SIMULATED' || t.status === 'PARTIALLY_FILLED').map((t) => ({ t, kind: 'fill', at: tradeTime(t) }));
+  const pending = (p?.orders || []).filter((o) => ['PROPOSED', 'PENDING'].includes(o.status)).map((t) => ({ t, kind: 'order', at: t.decision_at }));
+  const rows = [...pending, ...filled].sort((a, b) => ts(b.at) - ts(a.at)).slice(0, 5);
+  $('recentTrades').innerHTML = rows.length ? rows.map(({ t, kind }) => kind === 'fill' ? `
     <div class="row row-trade">
       ${actionTag(sideOf(t))}
       <div class="row-main"><strong>${safe(t.symbol || '—')}</strong> <small>${safe(t.name || '')}${t.name ? ' · ' : ''}${fmt(t.filled_quantity ?? t.quantity)} 股 @ ${fmt(t.fill_price ?? t.price)} ${safe(t.currency || '')}</small></div>
       <div class="row-end"><small>${safe(relTime(tradeTime(t)))}</small></div>
-    </div>`).join('') : empty('還沒有任何模擬交易。<br>AI 第一次下單後會出現在這裡。', 'trades');
+    </div>` : `
+    <div class="row row-trade">
+      <span class="tag tag-skip">待成交</span>
+      <div class="row-main"><strong>${safe(t.symbol || '—')}</strong> <small>${safe(sideOf(t) === 'sell' ? '賣出' : '買進')} ${fmt(t.planned_quantity)} 股・${t.order_type === 'LIMIT' ? `限價 ${fmt(t.limit_price)}` : '市價'}・等待收盤價判定</small></div>
+      <div class="row-end"><small>${safe(relTime(t.decision_at))}</small></div>
+    </div>`).join('') : empty('還沒有任何模擬交易或委託。<br>AI 第一次下單後會出現在這裡。', 'trades');
 }
 
 function renderLatestDecision(d) {
@@ -318,17 +327,17 @@ function renderChartIn(el) {
     : `<text class="axis" x="${pts[0][0]}" y="${H - 5}" text-anchor="middle">${safe(dateOnly(rows[0].date))}</text>`;
 
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
-    <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d5fe5d" stop-opacity=".22"/><stop offset="1" stop-color="#d5fe5d" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="area-stop-a"/><stop offset="1" class="area-stop-b"/></linearGradient></defs>
     ${grid}
     <line class="base" x1="${L}" x2="${W - R}" y1="${y(d.start)}" y2="${y(d.start)}"/>
     ${area ? `<path d="${area}" fill="url(#areaFill)"/>` : ''}
     ${benchPaths}
     ${pts.length > 1 ? `<path class="line" d="${line}"/>` : ''}
-    ${pts.length <= 40 ? pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="${pts.length === 1 ? 5 : 3}" fill="#d5fe5d"/>`).join('') : ''}
+    ${pts.length <= 40 ? pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="${pts.length === 1 ? 5 : 3}" class="pt"/>`).join('') : ''}
     ${markers}
     ${xLabels}
     <line class="cross" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/>
-    <circle class="hover-dot" r="5" fill="#d5fe5d" stroke="#111718" stroke-width="2" visibility="hidden"/>
+    <circle class="hover-dot" r="5" visibility="hidden"/>
   </svg><div class="chart-tip"></div>`;
   bind('chartFoot', rows.length === 1 ? '目前只有起始日資料' : `${rows.length} 筆每日快照`);
   $('chartBenchmarkLegend').hidden = !bench.length;
@@ -374,22 +383,6 @@ function renderChartIn(el) {
 
 /* ---------- 市場、績效與資料來源：只讀已發布資料 ---------- */
 const MARKET_NAMES = { TW: '台灣市場', US: '美國市場', GOLD: '黃金', GLOBAL: '全球與其他市場' };
-function renderMarkets(p, d) {
-  const market = state.market;
-  $('marketTitle').textContent = MARKET_NAMES[market];
-  document.querySelectorAll('[data-market]').forEach((b) => b.classList.toggle('active', b.dataset.market === market));
-  const source = (p.dataSources || []).find((s) => s.market === market);
-  $('marketConnection').textContent = source?.status === 'connected' ? '已連線' : '未連線';
-  const marketView = (p.marketViews || {})[market];
-  const verifiedView = marketView?.source_url && /^https:\/\//.test(marketView.source_url) && Number.isFinite(Date.parse(marketView.asOf)) && Date.parse(marketView.asOf) <= Date.now();
-  $('marketOverview').innerHTML = `<div class="market-facts"><div><span>指數／市場概況</span><strong>${safe(verifiedView ? marketView.overview || '資料不足' : '資料不足')}</strong></div><div><span>資料時間</span><strong>${safe(verifiedView ? dateTime(marketView.asOf) : '尚無資料')}</strong></div><div><span>市場狀態</span><strong>${safe(verifiedView ? marketView.marketStatus || '未提供' : '未提供')}</strong></div></div><p class="data-caption">${market === 'GOLD' ? '本區只顯示已明確標示商品類型與報價來源的黃金曝險標的。' : '沒有來源與時間的市場敘述會顯示為資料不足。'}${verifiedView ? ` ${evidenceLink(marketView.source_url)}` : ''}</p>`;
-  const holdings = d.holdings.filter((h) => h.market === market);
-  $('marketHoldings').innerHTML = holdings.length ? holdings.map((h) => `<div class="row"><div class="row-main"><strong>${safe(h.symbol || '—')}</strong><small>${safe(h.name || '')} · ${safe(h.assetClass || '類別未提供')}</small></div><div class="row-end"><strong>${ntMaybe(h.value)}</strong><small>${safe(h.quoteTimestamp ? dateTime(h.quoteTimestamp) : '報價時間未提供')}${h.quoteStale ? ' · 可能過期' : ''}</small></div></div>`).join('') : empty('目前沒有此市場的持倉。', 'holdings');
-  const decision = d.journal.find((j) => j.market === market);
-  $('marketDecision').innerHTML = decision ? `<a class="market-decision" href="#journal/${encodeURIComponent(decision._id)}">${actionTag(decision.action)}<strong>${safe(decision.title || '市場檢查')}</strong><p>${safe(decision.summary || '資料不足')}</p><small>${safe(dateTime(decision.time || decision.date))}</small></a>` : empty('尚無此市場的 AI 檢查紀錄；策略觀點目前為「資料不足」。');
-  const records = [...d.trades, ...(p.orders || [])].filter((t) => t.market === market).slice(0, 3);
-  $('marketTrades').innerHTML = records.length ? records.map((t) => `<div class="row row-trade">${actionTag(sideOf(t))}<div class="row-main"><strong>${safe(t.symbol || '—')}</strong><small>${safe(tradeStatus(t))}</small></div><div class="row-end"><small>${safe(shortDT(tradeTime(t)))}</small></div></div>`).join('') : empty('目前沒有此市場的交易或待處理委託。', 'trades');
-}
 
 function renderPerformance(p, d) {
   $('performanceSummary').innerHTML = `<div><span>目前總資產</span><strong class="num">${nt(d.equity)}</strong></div><div><span>累計報酬</span><strong class="num ${tone(d.ret)}">${d.ret === null ? '—' : pctSigned(d.ret)}</strong></div><div><span>最大回撤</span><strong class="num ${tone(d.mdd)}">${ddText(d.mdd)}</strong></div><div><span>快照數</span><strong class="num">${d.snaps.length}</strong></div>`;
@@ -401,7 +394,7 @@ function renderPerformance(p, d) {
   if (drawdown.length > 1) {
     const low = Math.min(-0.01, ...drawdown.map((s) => num(s.drawdownPct)));
     const path = drawdown.map((s, i) => `${i ? 'L' : 'M'}${(i * 360 / (drawdown.length - 1)).toFixed(1)},${(8 + 72 * (0 - num(s.drawdownPct)) / (0 - low)).toFixed(1)}`).join('');
-    $('periodPerformance').innerHTML += `<div class="mini-chart" role="img" aria-label="已保存快照的回撤曲線"><svg viewBox="0 0 360 90"><line x1="0" x2="360" y1="8" y2="8" stroke="#66766c" stroke-dasharray="4 4"/><path d="${path}"/></svg></div>`;
+    $('periodPerformance').innerHTML += `<div class="mini-chart" role="img" aria-label="已保存快照的回撤曲線"><svg viewBox="0 0 360 90"><line x1="0" x2="360" y1="8" y2="8" stroke="currentColor" style="color:var(--faint)" stroke-dasharray="4 4"/><path d="${path}"/></svg></div>`;
   }
   const exposure = (p.currencyExposure || []).map((x) => `${safe(x.currency)} ${has(x.pct) ? pct(x.pct, 1) : '—'}`).join(' · ');
   const cashRatios = p.cashRatioSnapshots || [];
@@ -653,13 +646,13 @@ function route() {
 
   if (state.d) {
     if (page === 'journal') renderJournal(state.d);
-    if (page === 'markets') renderMarkets(state.p, state.d);
     if (page === 'performance') renderPerformance(state.p, state.d);
     if (page === 'data') renderDataCenter(state.p);
     if (page === 'overview') renderChart();
   }
   if (page !== 'journal') setSheet(false);
   if (changed) window.scrollTo(0, 0);
+  document.dispatchEvent(new CustomEvent('orbit:page', { detail: { page } }));
 }
 
 /* ====================================================================
@@ -675,7 +668,7 @@ function toast(t) {
 function renderAll() {
   const p = state.p, d = (state.d = derive(p));
   const failed = [];
-  [['總覽', () => renderOverview(p, d)], ['市場', () => renderMarkets(p, d)], ['持股', () => renderHoldings(p, d)], ['交易', () => renderTrades(p, d)], ['日誌', () => renderJournal(d)], ['績效', () => renderPerformance(p, d)], ['資料', () => renderDataCenter(p)], ['規則', () => renderRules(p)]]
+  [['總覽', () => renderOverview(p, d)], ['持股', () => renderHoldings(p, d)], ['交易', () => renderTrades(p, d)], ['日誌', () => renderJournal(d)], ['績效', () => renderPerformance(p, d)], ['資料', () => renderDataCenter(p)], ['規則', () => renderRules(p)]]
     .forEach(([name, fn]) => { try { fn(); } catch (e) { failed.push(name); console.error(`[ORBIT] ${name}區塊渲染失敗`, e); } });
   state.renderFailed = failed.length > 0;
   if (failed.length) {
@@ -737,14 +730,23 @@ function init() {
     document.querySelectorAll('[data-filter]').forEach((x) => x.classList.toggle('active', x === b));
     if (state.d) renderTrades(state.p, state.d);
   }));
-  document.querySelectorAll('[data-market]').forEach((b) => b.addEventListener('click', () => {
-    state.market = b.dataset.market;
-    if (state.d) renderMarkets(state.p, state.d);
-  }));
   ['holdingSearch', 'holdingMarket', 'holdingSort'].forEach((id) => {
     $(id)?.addEventListener(id === 'holdingSearch' ? 'input' : 'change', () => { if (state.d) renderHoldings(state.p, state.d); });
   });
   document.querySelectorAll('.js-refresh').forEach((b) => b.addEventListener('click', () => loadData(true)));
+  const applyTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('.js-theme use').forEach((u) => u.setAttribute('href', theme === 'dark' ? '#i-sun' : '#i-moon'));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#14181b' : '#f3f5f2');
+    if (state.p) renderAll(); // 圖表與配色依新主題重畫
+    document.dispatchEvent(new CustomEvent('orbit:theme', { detail: { theme } }));
+  };
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  document.querySelectorAll('.js-theme').forEach((b) => b.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('orbit-theme', next); } catch { /* 無痕模式等情況不保存 */ }
+    applyTheme(next);
+  }));
   const showAllocation = (target, reset = false) => {
     const item = target.closest?.('.alloc-item'); if (!item || !state.d) return;
     const label = document.querySelector('.donut-hole small');
