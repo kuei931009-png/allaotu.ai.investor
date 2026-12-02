@@ -25,7 +25,7 @@
 5. 會讓「GPT 每天能決策、成交並顯示在網站」無法運作的規則，可以修改，但必須保留第 1、2 條的誠信底線，並在 README 記錄原因。
 
 ## 自動化流程（GitHub Actions，全部免費）
-`inbox/*.json` 推送或 Actions 表單 → `.github/workflows/orbit-cycle.yml` 執行 `run-cycle.mjs --inbox --write`：依 `slot` 時間順序登錄決策、以收盤價結算、重算每日資產曲線、發布、驗證（失敗自動還原）→ 推送 → `pages.yml` 驗證後發布到 GitHub Pages。台北 05:30、15:00 另有收盤後結算。`scripts/ask-gpt.mjs`（GitHub Models）僅為備援。
+`inbox/*.json` 推送或 Actions 表單 → `.github/workflows/orbit-cycle.yml` 執行 `run-cycle.mjs --inbox --write`：依 `slot` 時間順序登錄決策、以收盤價結算、重算每日資產曲線、發布、驗證（失敗自動還原）→ 推送 → `pages.yml` 驗證後發布到 GitHub Pages。台北 05:30、15:00 另有收盤後結算。`scripts/ask-gpt.mjs`（GitHub Models）僅為備援。`.github/workflows/market-snapshot.yml` 在台北 02:25／02:40／12:25／12:40 更新 `data/market-snapshot.json`（證交所盤中即時＋Yahoo），只供 ChatGPT 參考，不影響帳本與成交。
 
 ## 修改後必跑
 ```sh

@@ -1,0 +1,327 @@
+{
+  "generatedAt": "2026-12-02T05:36:54.341Z",
+  "generatedAtTaipei": "2026-12-02 13:36:54",
+  "purpose": "供 ChatGPT 決策參考的行情快照。不是成交價：模擬成交一律以決策時間（slot 與 generatedAt 較晚者）之後的第一個官方收盤價結算。",
+  "sessionLegend": {
+    "intraday": "盤中最新成交價（尚未收盤）",
+    "closed": "最近一次收盤或停止交易時的價格"
+  },
+  "failed": [],
+  "items": [
+    {
+      "symbol": "0050",
+      "name": "元大台灣50",
+      "group": "核心",
+      "unit": null,
+      "currency": "TWD",
+      "price": 97.3,
+      "previousClose": 97.9,
+      "changePct": -0.61,
+      "priceTime": "2026-12-02T05:30:00.000Z",
+      "priceTimeLocal": "2026-12-02 13:30:00 Asia/Taipei",
+      "priceTimeTaipei": "2026-12-02 13:30:00",
+      "session": "closed",
+      "delay": "證交所盤中即時資訊，約 5 秒更新",
+      "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
+      "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
+      "lastClose": {
+        "date": "2026-12-02",
+        "price": 97.25
+      }
+    },
+    {
+      "symbol": "VTI",
+      "name": "Vanguard Total Stock Market",
+      "group": "核心",
+      "unit": null,
+      "currency": "USD",
+      "price": 364.42,
+      "previousClose": 361.08,
+      "changePct": 0.93,
+      "priceTime": "2026-12-01T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-01 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-02 05:00:00",
+      "session": "closed",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/VTI/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 364.420013
+      }
+    },
+    {
+      "symbol": "QQQM",
+      "name": "Invesco Nasdaq 100",
+      "group": "核心",
+      "unit": null,
+      "currency": "USD",
+      "price": 275.85,
+      "previousClose": 270.85,
+      "changePct": 1.85,
+      "priceTime": "2026-12-01T21:00:01.000Z",
+      "priceTimeLocal": "2026-12-01 16:00:01 America/New_York",
+      "priceTimeTaipei": "2026-12-02 05:00:01",
+      "session": "closed",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/QQQM/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 275.850006
+      }
+    },
+    {
+      "symbol": "IEMG",
+      "name": "iShares Core MSCI Emerging Markets",
+      "group": "核心",
+      "unit": null,
+      "currency": "USD",
+      "price": 73.59,
+      "previousClose": 72.75,
+      "changePct": 1.15,
+      "priceTime": "2026-12-01T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-01 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-02 05:00:00",
+      "session": "closed",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/IEMG/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 73.589996
+      }
+    },
+    {
+      "symbol": "IAU",
+      "name": "iShares Gold Trust",
+      "group": "核心",
+      "unit": null,
+      "currency": "USD",
+      "price": 67.8,
+      "previousClose": 68.12,
+      "changePct": -0.47,
+      "priceTime": "2026-12-01T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-01 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-02 05:00:00",
+      "session": "closed",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/IAU/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 67.800003
+      }
+    },
+    {
+      "symbol": "006208",
+      "name": "富邦台50",
+      "group": "觀察",
+      "unit": null,
+      "currency": "TWD",
+      "price": 219.5,
+      "previousClose": 220.3,
+      "changePct": -0.36,
+      "priceTime": "2026-12-02T05:30:00.000Z",
+      "priceTimeLocal": "2026-12-02 13:30:00 Asia/Taipei",
+      "priceTimeTaipei": "2026-12-02 13:30:00",
+      "session": "closed",
+      "delay": "證交所盤中即時資訊，約 5 秒更新",
+      "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
+      "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
+      "lastClose": {
+        "date": "2026-12-02",
+        "price": 218.949997
+      }
+    },
+    {
+      "symbol": "VT",
+      "name": "Vanguard Total World Stock",
+      "group": "觀察",
+      "unit": null,
+      "currency": "USD",
+      "price": 152.25,
+      "previousClose": 150.92,
+      "changePct": 0.88,
+      "priceTime": "2026-12-01T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-01 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-02 05:00:00",
+      "session": "closed",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/VT/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 152.25
+      }
+    },
+    {
+      "symbol": "GLD",
+      "name": "SPDR Gold Shares",
+      "group": "觀察",
+      "unit": null,
+      "currency": "USD",
+      "price": 330.62,
+      "previousClose": 332.15,
+      "changePct": -0.46,
+      "priceTime": "2026-12-01T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-01 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-02 05:00:00",
+      "session": "closed",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/GLD/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 330.619995
+      }
+    },
+    {
+      "symbol": "00635U",
+      "name": "期元大S&P黃金",
+      "group": "觀察",
+      "unit": null,
+      "currency": "TWD",
+      "price": 36.97,
+      "previousClose": 37.23,
+      "changePct": -0.7,
+      "priceTime": "2026-12-02T05:30:00.000Z",
+      "priceTimeLocal": "2026-12-02 13:30:00 Asia/Taipei",
+      "priceTimeTaipei": "2026-12-02 13:30:00",
+      "session": "closed",
+      "delay": "證交所盤中即時資訊，約 5 秒更新",
+      "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
+      "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
+      "lastClose": {
+        "date": "2026-12-02",
+        "price": 36.900002
+      }
+    },
+    {
+      "symbol": "TAIEX",
+      "name": "台灣加權指數",
+      "group": "指標",
+      "unit": null,
+      "currency": "TWD",
+      "price": 41252.01,
+      "previousClose": 41540.04,
+      "changePct": -0.69,
+      "priceTime": "2026-12-02T05:33:00.000Z",
+      "priceTimeLocal": "2026-12-02 13:33:00 Asia/Taipei",
+      "priceTimeTaipei": "2026-12-02 13:33:00",
+      "session": "closed",
+      "delay": "證交所盤中即時資訊，約 5 秒更新",
+      "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
+      "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
+      "lastClose": {
+        "date": "2026-12-02",
+        "price": 41093.519531
+      }
+    },
+    {
+      "symbol": "SPX",
+      "name": "S&P 500",
+      "group": "指標",
+      "unit": null,
+      "currency": "USD",
+      "price": 7404.2,
+      "previousClose": 7344.73,
+      "changePct": 0.81,
+      "priceTime": "2026-12-01T21:50:35.000Z",
+      "priceTimeLocal": "2026-12-01 16:50:35 America/New_York",
+      "priceTimeTaipei": "2026-12-02 05:50:35",
+      "session": "closed",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/%5EGSPC/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 7404.200195
+      }
+    },
+    {
+      "symbol": "NDX",
+      "name": "Nasdaq 100",
+      "group": "指標",
+      "unit": null,
+      "currency": "USD",
+      "price": 27523.768,
+      "previousClose": 27065.4297,
+      "changePct": 1.69,
+      "priceTime": "2026-12-01T22:15:59.000Z",
+      "priceTimeLocal": "2026-12-01 17:15:59 America/New_York",
+      "priceTimeTaipei": "2026-12-02 06:15:59",
+      "session": "closed",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/%5ENDX/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 27523.769531
+      }
+    },
+    {
+      "symbol": "VIX",
+      "name": "VIX 恐慌指數",
+      "group": "指標",
+      "unit": null,
+      "currency": "USD",
+      "price": 19.26,
+      "previousClose": 21.96,
+      "changePct": -12.3,
+      "priceTime": "2026-12-01T21:15:01.000Z",
+      "priceTimeLocal": "2026-12-01 15:15:01 America/Chicago",
+      "priceTimeTaipei": "2026-12-02 05:15:01",
+      "session": "closed",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/%5EVIX/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 19.26
+      }
+    },
+    {
+      "symbol": "US10Y",
+      "name": "美國10年期公債殖利率（%）",
+      "group": "指標",
+      "unit": "%",
+      "currency": null,
+      "price": 5.054,
+      "previousClose": 4.923,
+      "changePct": 2.66,
+      "priceTime": "2026-12-01T19:59:55.000Z",
+      "priceTimeLocal": "2026-12-01 13:59:55 America/Chicago",
+      "priceTimeTaipei": "2026-12-02 03:59:55",
+      "session": "closed",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/%5ETNX/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 5.054
+      }
+    },
+    {
+      "symbol": "USDTWD",
+      "name": "美元兌台幣",
+      "group": "匯率",
+      "unit": null,
+      "currency": "TWD",
+      "price": 32.948,
+      "previousClose": 32.8729,
+      "changePct": 0.23,
+      "priceTime": "2026-12-02T05:36:56.000Z",
+      "priceTimeLocal": "2026-12-02 05:36:56 Europe/London",
+      "priceTimeTaipei": "2026-12-02 13:36:56",
+      "session": "intraday",
+      "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
+      "source": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/quote/TWD%3DX/history",
+      "lastClose": {
+        "date": "2026-12-01",
+        "price": 32.872898
+      }
+    }
+  ]
+}

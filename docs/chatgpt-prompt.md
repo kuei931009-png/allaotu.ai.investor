@@ -11,6 +11,10 @@ ORBIT 的投資決策由**你帳號的 ChatGPT App** 負責。網站與系統只
 
 把下方「排程指令」整段貼進任務，只修改【本次時段】那一行。
 
+## 行情快照（參考資料）
+
+`data/market-snapshot.json` 每天台北 02:25、02:40、12:25、12:40 更新（證交所盤中即時資訊＋Yahoo Finance），包含 0050、VTI、QQQM、IEMG、IAU、006208、VT、GLD、00635U、加權指數、S&P 500、Nasdaq 100、VIX、美國 10 年期殖利率、美元兌台幣。每筆附來源、報價時間（當地與台北）、前一交易日收盤、漲跌幅、盤中／收盤標記與延遲說明。ChatGPT 可用 GitHub 連接器讀取；它不是成交價，快照缺失或過期時應自行判斷，不可因此空跑。
+
 ## 二、登錄到網站
 
 **自動（驗證中）**：ChatGPT 排程結束後透過 GitHub 連接器，把決策寫成新檔案 `inbox/YYYY-MM-DD_HHMM_MARKET.json`（例如 `inbox/2026-12-02_0300_US.json`）。檔案內容只能是純 JSON；只能新增 inbox 檔案，不可修改或刪除任何其他檔案。寫入成功時 ChatGPT 會回報 commit SHA。
