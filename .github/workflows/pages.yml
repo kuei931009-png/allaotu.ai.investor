@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false   # 排隊而不中途取消；中途取消會讓另一個發布找不到檔案而失敗
 
 jobs:
   deploy:
