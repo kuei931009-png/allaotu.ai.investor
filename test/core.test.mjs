@@ -111,6 +111,20 @@ test('providers: close timestamps carry the exchange time zone (DST aware) and s
   assert.deepEqual(us.rows.map((r) => r.date), ['2026-11-30']);
 });
 
+test('Yahoo daily bars are only used after the close has settled (Taiwan quotes are delayed ~20 min)', async () => {
+  const t = (iso) => Date.parse(iso) / 1000;
+  const tw = async () => ({ ok: true, json: async () => ({ chart: { result: [{ meta: { currency: 'TWD', exchangeTimezoneName: 'Asia/Taipei' },
+    timestamp: [t('2026-12-01T09:00:00+08:00'), t('2026-12-02T09:00:00+08:00')], indicators: { quote: [{ close: [97.9, 97.0], volume: [1, 1] }] } }] } }) });
+  // 13:39：收盤 9 分鐘，Yahoo 的 12/02 收盤（97.0）是延遲價，不可採用
+  assert.deepEqual((await yahooDailyCloses('0050.TW', { fetchImpl: tw, now: Date.parse('2026-12-02T13:39:00+08:00') })).rows.map((r) => r.date), ['2026-12-01']);
+  // 15:01：收盤 91 分鐘，可以採用
+  assert.deepEqual((await yahooDailyCloses('0050.TW', { fetchImpl: tw, now: Date.parse('2026-12-02T15:01:00+08:00') })).rows.map((r) => r.date), ['2026-12-01', '2026-12-02']);
+  // 美股收盤後 30 分鐘（台北 05:30 結算）仍可採用，不影響美股結算時間
+  const us = async () => ({ ok: true, json: async () => ({ chart: { result: [{ meta: { currency: 'USD', exchangeTimezoneName: 'America/New_York' },
+    timestamp: [t('2026-12-01T09:30:00-05:00')], indicators: { quote: [{ close: [152.25], volume: [1] }] } }] } }) });
+  assert.equal((await yahooDailyCloses('VT', { fetchImpl: us, now: Date.parse('2026-12-01T16:30:00-05:00') })).rows.length, 1);
+});
+
 test('default rules are usable: fees and minimum cash are defined before the first fill', () => {
   assert.equal(DEFAULT_RULES.fillPolicy, 'NEXT_CLOSE');
   assert.ok(Number.isFinite(DEFAULT_RULES.minCashPct));
