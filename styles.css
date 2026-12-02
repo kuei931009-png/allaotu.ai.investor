@@ -424,6 +424,9 @@ span.bar{display:block}
 .kline-chart{height:380px;min-height:380px;flex:none;margin:8px 12px 4px}
 .kline-legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 20px 16px;font-size:12px;color:var(--muted)}
 .dot-ma5{background:var(--amber)}.dot-ma20{background:var(--violet)}
+/* 上櫃、美股與查無代號：沒有 K 線，收起圖表區與均線圖例 */
+#stockCard.no-kline .kline-chart{height:auto;min-height:0}
+#stockCard.no-kline .ma-key{display:none}
 .chart .candle-up{fill:var(--up);stroke:var(--up)}
 .chart .candle-down{fill:var(--down);stroke:var(--down)}
 .chart .vol-up{fill:var(--up);opacity:.35}.chart .vol-down{fill:var(--down);opacity:.35}

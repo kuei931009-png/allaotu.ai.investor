@@ -210,7 +210,7 @@
       <div><span>${extra || '成交量'}</span><b>${extra ? '' : `${Math.round((row.volume || 0) / 1000).toLocaleString()} 張`}</b><small>${safe(dateLabel)}</small></div>`;
   }
 
-  const showRange = (on) => { const seg = document.querySelector('#stockCard .seg'); if (seg) seg.hidden = !on; };
+  const showRange = (on) => { const seg = document.querySelector('#stockCard .seg'); if (seg) seg.hidden = !on; $('stockCard').classList.toggle('no-kline', !on); };
   async function selectStock(rawCode) {
     const code = String(rawCode).trim().toUpperCase();
     if (!code) return;
@@ -231,7 +231,7 @@
           <div><span>漲跌幅</span><b style="color:${toneVar(item.changePct)}">${item.changePct == null ? '—' : `${sign(item.changePct)}${fmt(Math.abs(item.changePct))}%`}</b></div>
           <div><span>前一交易日收盤</span><b>${fmt(item.previousClose)}</b></div><div><span>幣別</span><b>${safe(item.currency || item.unit || '—')}</b></div>
           <div><span>報價時間（台北）</span><b>${safe(item.priceTimeTaipei || '—')}</b></div><div><span>來源</span><b>${safe(item.source)}</b></div>`;
-        $('klineChart').innerHTML = '<div class="search-msg">美股與其他市場沒有開放給瀏覽器讀取的 K 線資料，這裡顯示 ORBIT 行情快照（每天 02:25、02:40、12:25、12:40 更新）。</div>';
+        $('klineChart').innerHTML = '<div class="search-msg">美股與其他市場沒有開放給瀏覽器讀取的 K 線資料，這裡顯示 ORBIT 行情快照（每天 02:22、02:38、12:22、12:38 更新）。</div>';
         $('klineNote').textContent = '';
         return;
       }
