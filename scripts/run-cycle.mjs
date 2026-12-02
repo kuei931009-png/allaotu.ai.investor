@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { projectLedger } from '../lib/accounting.mjs';
 import { validateSimulatedFill } from '../lib/trade-validation.mjs';
 import { DEFAULT_RULES, tradeCosts, normalizeQuantity, preTradeCheck } from '../lib/rules.mjs';
+import { scheduleCheck } from '../lib/schedule.mjs';
 import { dailyCloses, yahooDailyCloses, usdTwdCloses, instrumentOf, closeAtOrBefore, firstCloseAfter, localDate, SOURCES } from '../lib/providers.mjs';
 
 const args = process.argv.slice(2);
@@ -179,13 +180,16 @@ for (const f of files) {
     if (decidedAt && generatedAt && /(?:Z|[+-]\d\d:\d\d)$/.test(generatedAt) && ms(generatedAt) > ms(decidedAt)) decidedAt = tpe(ms(generatedAt));
     if (!decidedAt || !/(?:Z|[+-]\d\d:\d\d)$/.test(decidedAt) || !Number.isFinite(ms(decidedAt))) { log(`  ! 略過（缺少時段 slot，例如 "2026-12-02 03:00"）：${d._file}`); continue; }
     if (!d.summary) { log(`  ! 略過 ${d.slot || decidedAt}：缺少 summary（判斷摘要）`); continue; }
-    if (ms(decidedAt) < ms(startIso) || ms(decidedAt) > NOW_MS + 60000) { log(`  ! 略過 ${d.slot || decidedAt}：時段不在實驗期間或晚於現在`); continue; }
+    // 排程可能提前幾分鐘觸發：slot 在 15 分鐘內、且 generatedAt 不晚於現在時接受；決策時間仍為 max(slot, generatedAt)，
+    // 委託建立於 slot，因此只會用 slot 之後的收盤價成交，不會在 slot 到達前結算。
+    const earlyOk = d.slot && ms(decidedAt) - NOW_MS <= 15 * 60000 && (!generatedAt || ms(generatedAt) <= NOW_MS + 60000);
+    if (ms(decidedAt) < ms(startIso) || (ms(decidedAt) > NOW_MS + 60000 && !earlyOk)) { log(`  ! 略過 ${d.slot || decidedAt}：時段不在實驗期間或晚於現在`); continue; }
     const market = String(d.market || 'GLOBAL').toUpperCase();
     const slotIso = d.slot ? slotToIso(d.slot) : decidedAt; // 去重以 slot + market 為準
     const id = d.id || `D-${tpe(ms(slotIso)).slice(0, 16).replace(/[-:T]/g, '')}-${market}`;
     if (events.some((e) => e.id === id) || pendingDecisions.some((x) => x.id === id)) continue; // 已登錄，重複貼上時直接略過
     if (ms(decidedAt) <= lastDecisionMs) { log(`  ! 略過 ${d.slot || decidedAt}：早於已登錄的最後一筆決策（${tpe(lastDecisionMs).slice(0, 16)}），請依時間順序登錄`); continue; }
-    pendingDecisions.push({ ...d, id, market, decidedAt });
+    pendingDecisions.push({ ...d, id, market, decidedAt, generatedIso: generatedAt && Number.isFinite(ms(generatedAt)) ? generatedAt : null });
   }
 }
 pendingDecisions.sort((a, b) => ms(a.decidedAt) - ms(b.decidedAt));
@@ -212,11 +216,11 @@ for (const d of pendingDecisions) {
   const action = d.action || (!rawOrders.length ? 'no_trade' : rawOrders.every((o) => String(o.side).toLowerCase() === 'buy') ? 'buy' : rawOrders.every((o) => String(o.side).toLowerCase() === 'sell') ? 'sell' : 'rebalance');
   const source = d.source || (d.model && !d.chatgptLink ? `GitHub Models（${d.model}）` : 'ChatGPT App');
   add({ id: d.id, type: 'DECISION', at: recordedAt(), decision_at: T, slot: d.slot || null, scheduled_at: d.scheduledAt || null, started_at: d.startedAt || null,
-    generated_at: d.generatedAt || null, title: d.title || (d.market === 'US' ? '美股盤中檢查' : d.market === 'TW' ? '台股收盤前檢查' : '投資組合檢查'), action, market: d.market,
+    generated_at: d.generatedIso ? tpe(ms(d.generatedIso)) : d.generatedAt || null, generated_at_raw: d.generatedAt || null, title: d.title || (d.market === 'US' ? '美股盤中檢查' : d.market === 'TW' ? '台股收盤前檢查' : '投資組合檢查'), action, market: d.market,
     symbols: d.symbols || [...new Set(rawOrders.map((o) => String(o.symbol).toUpperCase()))], summary: d.summary,
     details: d.details, observations: d.observations, risks: d.risks, nextSteps: d.nextSteps, confidence: d.confidence ?? null,
     source, model: d.model || null, chatgpt_link: /^https:\/\//.test(d.chatgptLink || '') ? d.chatgptLink : null, input_file: d._file });
-  aiRunAt = d.startedAt || T;
+  aiRunAt = tpe(Math.min(ms(d.startedAt || d.generatedIso || T), NOW_MS));
   log(`＋ ${tpe(ms(T)).slice(0, 16).replace('T', ' ')} ${d.market} 決策（${action}）：${d.summary}`);
 
   if (!rawOrders.length) continue;
@@ -288,7 +292,13 @@ for (let d = portfolio.createdAt; d <= today; d = localDate(tpe(ms(`${d}T12:00:0
   }
 }
 const src = (market, name, url, delay, license) => ({ market, name, url, status: 'connected', delay_status: delay, last_updated_at: NOW, license_status: license });
-const valuation = { asOf: NOW, runAt: aiRunAt, notes, quotes, benchmarks, snapshots, cashRatioSnapshots, benchmarkSnapshots,
+/* ---------- 排程缺漏偵測（只能偵測 GitHub 沒收到；無法重新觸發 ChatGPT） ---------- */
+const decisions = events.filter((e) => e.type === 'DECISION');
+const check = scheduleCheck(NOW_MS, new Set(decisions.map((e) => e.id)), Math.max(-Infinity, ...decisions.map((e) => ms(e.decision_at))));
+for (const m of check.missing.filter((x) => x.status === 'awaiting')) log(`  ! 排程缺漏：尚未收到 ${m.slot} ${m.market} 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）`);
+const scheduleSummary = { ...check, checkedAt: NOW };
+
+const valuation = { asOf: NOW, runAt: aiRunAt, notes, scheduleCheck: scheduleSummary, quotes, benchmarks, snapshots, cashRatioSnapshots, benchmarkSnapshots,
   dataSources: [
     src('TW', SOURCES.TWSE.name, SOURCES.TWSE.home, 'close', '官方公開資料；僅用於非商業研究展示'),
     src('US', SOURCES.YAHOO.name, SOURCES.YAHOO.home, 'close', '公開網站資料；非授權即時行情，僅取收盤價'),

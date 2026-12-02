@@ -301,6 +301,7 @@
       <section id="page-data" class="page" data-title="資料中心" hidden>
         <p class="page-lede">價格、匯率與成交證據的來源和時間逐項揭露。未設定供應商等於未連線。</p>
         <div id="dataStatus" class="tiles"></div>
+        <div id="scheduleCheck" class="schedule-check"></div>
         <div id="runNotes" class="status-banner run-notes" hidden></div>
         <article class="card"><header class="card-head"><h2>行情與匯率來源</h2></header><div id="sourceList" class="source-list"></div></article>
         <article class="card"><header class="card-head"><h2>資料發布流程</h2></header><div class="market-content"><ol class="flow-list"><li>ChatGPT 排程產生決策 JSON，自動寫入 inbox/（失敗時手動登錄）</li><li>以決策後第一個官方收盤價結算模擬成交，並檢查風控</li><li>追加唯一 ID 的帳本事件並重算現金與持倉</li><li>產生快照、核對總資產，再發布 portfolio.json</li><li>網站重新讀取並顯示時間與來源</li></ol><p class="data-caption"><b>決策同步（驗證中）</b>：ChatGPT 排程產生決策 JSON，透過 GitHub 連接器自動寫入 <code>inbox/</code>（排程環境的自動寫入尚在驗證，失敗時由使用者手動登錄）→ 系統自動驗證、以官方收盤價結算、更新帳本與網站。帳本只能追加，既有紀錄或已登錄的原始決策若被修改，網站不會更新。收盤價與匯率由證交所、Yahoo Finance 自動抓取。系統只處理 ChatGPT 真正產生的決策，不會替它補單或猜測交易。</p></div></article>

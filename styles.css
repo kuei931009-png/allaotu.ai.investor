@@ -365,6 +365,16 @@ span.bar{display:block}
 
 /* ---------- 其他 ---------- */
 .site-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+.schedule-check{margin-top:var(--gap);padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);font-size:13px;line-height:1.8;color:var(--text-2)}
+.schedule-check.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-text)}
+.pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 4px;padding:0;list-style:none}
+.pipeline li{padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;min-width:0}
+.pipeline li span{display:block;color:var(--muted)}
+.pipeline li b{display:block;font-weight:650;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pipeline li.done{border-color:#4f6240}.pipeline li.done b{color:var(--accent)}
+.pipeline li.wait b{color:var(--amber)}
+.pipeline-note{font-size:11px;color:var(--faint)}
+@media (max-width:599px){.pipeline{grid-template-columns:1fr 1fr}}
 .src-link{color:var(--accent);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .run-notes{margin-top:var(--gap)}.run-notes ul{margin:6px 0 0;padding-left:18px;list-style:disc}
 .status-banner{margin:0 0 16px;padding:12px 16px;border-radius:var(--radius-sm);background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-text);font-size:13px;line-height:1.7}

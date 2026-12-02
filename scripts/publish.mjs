@@ -133,6 +133,13 @@ const journal = ledger.events.filter((e) => e.type === 'DECISION').map((e) => ({
   symbols: e.symbols || [], market: e.market, summary: e.summary,
   details: e.details, observations: e.observations, risks: e.risks, nextSteps: e.nextSteps, confidence: e.confidence,
   orders: ledger.events.filter((o) => o.type === 'ORDER' && o.decision_id === e.id).map((o) => o.id),
+  pipeline: (() => {
+    // SCHEDULE_TRIGGERED 由 ChatGPT 端掌握，網站無法觀察；以下四項以帳本與原始檔為依據
+    const orderIds = ledger.events.filter((o) => o.type === 'ORDER' && o.decision_id === e.id).map((o) => o.id);
+    const closed = orderIds.filter((id) => ledger.events.some((x) => (x.type === 'FILL' && x.order_id === id) || (x.type === 'ORDER_STATUS' && x.order_id === id && ['EXPIRED', 'CANCELLED', 'REJECTED'].includes(x.status))));
+    return { decisionGenerated: e.generated_at || e.decision_at || null, githubFile: e.input_file || null, portfolioIngested: e.at,
+      orderSettled: !orderIds.length ? 'NO_ORDERS' : closed.length === orderIds.length ? 'SETTLED' : 'PENDING', ordersTotal: orderIds.length, ordersClosed: closed.length };
+  })(),
 }));
 const trades = ledger.events.filter((e) => e.type === 'FILL').map((e) => {
   const order = ledger.events.find((x) => x.id === e.order_id);
@@ -166,6 +173,7 @@ const published = {
   benchmarkSnapshots, benchmarks: valuation.benchmarks || previous.benchmarks || [],
   dataSources: valuation.dataSources || previous.dataSources,
   lastRunNotes: Array.isArray(valuation.notes) ? valuation.notes.slice(0, 20) : [],
+  scheduleCheck: valuation.scheduleCheck ?? previous.scheduleCheck ?? null,
   lastDataUpdateAt: valuation.asOf,
   lastRunAt: runAt,
   nextReviewAt: nextReviewAfter(valuation.asOf),

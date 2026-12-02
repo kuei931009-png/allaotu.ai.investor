@@ -415,6 +415,13 @@ function renderDataCenter(p) {
   const sources = p.dataSources || [];
   const connected = sources.filter((s) => s.status === 'connected').length;
   $('dataStatus').innerHTML = `<div><span>已連線來源</span><strong class="num">${connected} / ${sources.length}</strong></div><div><span>帳戶資料發布</span><strong>${safe(p.lastDataUpdateAt ? dateTime(p.lastDataUpdateAt) : '尚未更新')}</strong></div><div><span>決策同步</span><strong>ChatGPT 自動寫入（驗證中）</strong></div><div><span>交易帳本</span><strong>${safe(p.ledgerVersion || '尚未匯入')}</strong></div>`;
+  const sc = p.scheduleCheck;
+  const awaiting = (sc?.missing || []).filter((m) => m.status === 'awaiting'), missed = (sc?.missing || []).filter((m) => m.status === 'missed');
+  $('scheduleCheck').innerHTML = sc ? `<strong>排程檢查</strong>（${safe(dateTime(sc.checkedAt))}）：應有 ${sc.expected} 個時段，已收到 ${sc.recorded} 個。`
+    + (awaiting.length ? `<br>⚠️ 尚未收到：${awaiting.map((m) => `${safe(m.slot)} ${safe(m.market)}`).join('、')}（可補登）` : '')
+    + (missed.length ? `<br>未執行（已無法補登）：${missed.map((m) => `${safe(m.slot)} ${safe(m.market)}`).join('、')}` : '')
+    + (!awaiting.length && !missed.length ? ' 全部正常。' : '') : '尚未執行排程檢查。';
+  $('scheduleCheck').classList.toggle('warn', awaiting.length > 0);
   const notes = p.lastRunNotes || [];
   $('runNotes').hidden = !notes.length;
   $('runNotes').innerHTML = notes.length ? `<strong>最近一次處理的提示</strong><ul>${notes.map((n) => `<li>${safe(n)}</li>`).join('')}</ul>` : '';
@@ -598,11 +605,26 @@ function renderJournal(d) {
     <div class="j-detail-head">${actionTag(j.action)}<time>決策時段 ${safe(dateTime(j.time || j.date))}</time><h2>${safe(j.title || '自主投資檢查')}</h2></div>
     ${symbolsHTML(symbols)}
     <p class="ai-quote">${safe(j.summary || j.reason || '')}</p>
+    ${pipelineHTML(j)}
     ${meta.length ? `<div class="j-meta">${meta.map((m) => `<span>${m}</span>`).join('')}</div>` : ''}
     ${sections ? `<div class="j-sections">${sections}</div>` : ''}
     ${related.length ? `<div class="j-related"><h4>此決策的模擬成交</h4><div class="rows" style="padding:0">${related.map((t) => `
       <div class="row row-trade">${actionTag(sideOf(t))}<div class="row-main"><strong>${safe(t.symbol)}</strong> <small>${safe(tradeStatus(t))} · ${fmt(t.filled_quantity ?? t.quantity)} 股 @ ${fmt(t.fill_price ?? t.price)} ${safe(t.currency || '')}</small></div><div class="row-end"><small>${safe(shortDT(tradeTime(t)))}</small></div></div>`).join('')}</div></div>` : ''}`;
   setSheet(mobile && !!state.journalId);
+}
+
+function pipelineHTML(j) {
+  const p = j.pipeline;
+  if (!p) return '';
+  const settled = { NO_ORDERS: ['無委託', 'done'], SETTLED: [`完成 ${p.ordersClosed}/${p.ordersTotal}`, 'done'], PENDING: [`等待收盤 ${p.ordersClosed}/${p.ordersTotal}`, 'wait'] }[p.orderSettled] || ['—', 'wait'];
+  const steps = [
+    ['決策產生', p.decisionGenerated ? shortDT(p.decisionGenerated) : '—', p.decisionGenerated ? 'done' : 'wait'],
+    ['GitHub 寫入', p.githubFile ? '已收到原始檔' : '手動登錄', p.githubFile ? 'done' : 'wait'],
+    ['網站接收', p.portfolioIngested ? shortDT(p.portfolioIngested) : '—', p.portfolioIngested ? 'done' : 'wait'],
+    ['成交判定', settled[0], settled[1]],
+  ];
+  return `<ol class="pipeline" aria-label="處理進度">${steps.map(([k, v, c]) => `<li class="${c}"><span>${k}</span><b>${safe(v)}</b></li>`).join('')}</ol>
+    <p class="pipeline-note">排程是否觸發由 ChatGPT 端記錄，網站只能確認是否收到決策。</p>`;
 }
 
 function setSheet(open) {
@@ -678,7 +700,12 @@ async function loadData(manual = false) {
     $('statusBanner').hidden = true;
     if (changed) { state.raw = raw; state.p = p; renderAll(); }
     else if (state.renderFailed) $('statusBanner').hidden = false;
-    if (!state.renderFailed && p.lastDataUpdateAt && Date.now() - ts(p.lastDataUpdateAt) > DAY && p.status === 'active') {
+    const awaitingSlots = (p.scheduleCheck?.missing || []).filter((m) => m.status === 'awaiting');
+    if (!state.renderFailed && awaitingSlots.length) {
+      $('statusBanner').hidden = false;
+      $('statusBanner').textContent = `尚未收到 ChatGPT 的 ${awaitingSlots.map((m) => `${m.slot} ${m.market}`).join('、')} 決策。可能是排程未執行或寫入 GitHub 失敗；網站不會自行產生決策。`;
+    }
+    if (!state.renderFailed && !awaitingSlots.length && p.lastDataUpdateAt && Date.now() - ts(p.lastDataUpdateAt) > DAY && p.status === 'active') {
       $('statusBanner').hidden = false;
       $('statusBanner').textContent = `資料可能過期：最後估值 ${dateTime(p.lastDataUpdateAt)}。請在資料中心核對行情與來源。`;
     }

@@ -133,3 +133,21 @@ test('ledger history is append-only and processed inbox files are immutable', as
   assert.doesNotThrow(() => assertInboxImmutable([{ status: 'A', path: 'inbox/2026-12-03_0300_US.json' }], processed));
   assert.throws(() => assertInboxImmutable([{ status: 'M', path: 'inbox/2026-12-02_0300_US.json' }], processed), /原始決策檔/);
 });
+
+test('schedule check lists expected slots (US Tue-Sat 03:00, TW Mon-Fri 12:50) and flags missing ones', async () => {
+  const { expectedSlots, scheduleCheck } = await import('../lib/schedule.mjs');
+  // 2026-12-02（週三）13:20：03:00 US、12:50 TW 都已過 15 分鐘
+  const now = Date.parse('2026-12-02T13:20:00+08:00');
+  assert.deepEqual(expectedSlots(now).map((s) => s.id), ['D-202612020300-US', 'D-202612021250-TW']);
+  // 12:55 時 12:50 尚未過 15 分鐘寬限
+  assert.deepEqual(expectedSlots(Date.parse('2026-12-02T12:55:00+08:00')).map((s) => s.id), ['D-202612020300-US']);
+  // 週日（12/06）：無台股；週一（12/07）03:00 無美股
+  const wk = expectedSlots(Date.parse('2026-12-08T00:00:00+08:00')).map((s) => s.id);
+  assert.ok(wk.includes('D-202612050300-US') && !wk.includes('D-202612060300-US') && !wk.includes('D-202612070300-US'));
+  assert.ok(wk.includes('D-202612041250-TW') && !wk.includes('D-202612051250-TW') && !wk.includes('D-202612061250-TW') && wk.includes('D-202612071250-TW'));
+  // 缺漏分類：晚於最後決策 → awaiting（可補登）；早於 → missed
+  const r = scheduleCheck(Date.parse('2026-12-03T03:30:00+08:00'), new Set(['D-202612020300-US', 'D-202612021250-TW']), Date.parse('2026-12-02T13:09:00+08:00'));
+  assert.deepEqual(r.missing.map((m) => `${m.id}:${m.status}`), ['D-202612030300-US:awaiting']);
+  const r2 = scheduleCheck(Date.parse('2026-12-03T13:30:00+08:00'), new Set(['D-202612020300-US', 'D-202612031250-TW']), Date.parse('2026-12-03T12:52:00+08:00'));
+  assert.deepEqual(r2.missing.map((m) => `${m.id}:${m.status}`), ['D-202612021250-TW:missed', 'D-202612030300-US:missed']);
+});

@@ -4,6 +4,8 @@ name: Deploy site
 on:
   push:
     branches: [main]
+    # 這些變更由 ORBIT cycle 處理並發布，避免重複發布互相取消
+    paths-ignore: ['inbox/**', 'data/**', 'scripts/**', 'lib/**', '.github/workflows/orbit-cycle.yml']
   workflow_dispatch:
   workflow_call:
 
