@@ -51,6 +51,11 @@
     return listPromise;
   }
 
+  /* ---------- 上櫃股票最近收盤（GitHub 每天抓取存成本站檔案，因櫃買中心不允許瀏覽器直接讀取） ---------- */
+  let otcPromise;
+  const loadOtc = () => (otcPromise ||= fetch(`./data/tpex-quotes.json?_=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).then((j) => (j ? {
+    date: j.date, rows: new Map(j.rows.map(([code, name, open, high, low, close, change, volume]) => [code, { code, name, open, high, low, close, change, volume, date: j.date }])) } : null)).catch(() => null));
+
   /* ---------- 本站行情快照（美股 ETF 等證交所沒有的標的） ---------- */
   let snapPromise;
   const loadSnapshot = () => (snapPromise ||= fetch(`./data/market-snapshot.json?_=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
@@ -205,6 +210,7 @@
       <div><span>${extra || '成交量'}</span><b>${extra ? '' : `${Math.round((row.volume || 0) / 1000).toLocaleString()} 張`}</b><small>${safe(dateLabel)}</small></div>`;
   }
 
+  const showRange = (on) => { const seg = document.querySelector('#stockCard .seg'); if (seg) seg.hidden = !on; };
   async function selectStock(rawCode) {
     const code = String(rawCode).trim().toUpperCase();
     if (!code) return;
@@ -219,7 +225,7 @@
       const snap = await loadSnapshot();
       const item = snap?.items?.find((i) => i.symbol.toUpperCase() === code || i.name.includes(rawCode));
       if (item && item.price != null) {
-        current = null; kRows = [];
+        current = null; kRows = []; showRange(false);
         $('stockTitle').textContent = `${item.symbol}　${item.name}`;
         $('stockQuote').innerHTML = `<div class="big"><span>${item.session === 'intraday' ? '盤中' : '收盤'}</span><b style="color:${toneVar(item.changePct)}">${fmt(item.price)}</b></div>
           <div><span>漲跌幅</span><b style="color:${toneVar(item.changePct)}">${item.changePct == null ? '—' : `${sign(item.changePct)}${fmt(Math.abs(item.changePct))}%`}</b></div>
@@ -230,14 +236,23 @@
         return;
       }
     }
-    if (!info && list) {
-      current = null; kRows = [];
-      $('stockTitle').textContent = code;
-      $('stockQuote').innerHTML = '';
-      $('klineChart').innerHTML = '<div class="search-msg">查無此上市代號。上櫃股票（櫃買中心）與美股沒有開放給瀏覽器讀取的資料來源，目前無法查詢。</div>';
+    const otc = !info ? (await loadOtc())?.rows.get(code) : null;
+    if (otc) {
+      current = null; kRows = []; showRange(false);
+      $('stockTitle').textContent = `${code}　${otc.name}（上櫃）`;
+      renderQuote(otc, otc.change != null ? otc.close - otc.change : null, otc.date);
+      $('klineChart').innerHTML = '<div class="search-msg">上櫃股票提供最近一個交易日的收盤行情（每天收盤後自動更新）。櫃買中心的 K 線資料不開放瀏覽器讀取，因此沒有 K 線。</div>';
+      $('klineNote').textContent = `資料來源：證券櫃檯買賣中心・${otc.date}`;
       return;
     }
-    current = { code, name: info?.name || '' };
+    if (!info && list) {
+      current = null; kRows = []; showRange(false);
+      $('stockTitle').textContent = code;
+      $('stockQuote').innerHTML = '';
+      $('klineChart').innerHTML = '<div class="search-msg">查無此代號。目前可查詢上市股票與 ETF（含 K 線）、上櫃股票（最近收盤），以及 ORBIT 觀察中的美股 ETF。</div>';
+      return;
+    }
+    current = { code, name: info?.name || '' }; showRange(true);
     $('stockTitle').textContent = `${code}　${current.name}`;
     await drawKline(info);
   }
@@ -272,6 +287,12 @@
     const all = [...list.values()];
     const hits = [...all.filter((r) => r.code.startsWith(Q)), ...all.filter((r) => !r.code.startsWith(Q) && r.name.includes(q))].slice(0, 8)
       .map((r) => ({ code: r.code, name: r.name, note: r.close ? fmt(r.close) : '' }));
+    const otc = await loadOtc();
+    if (otc) {
+      const o = [...otc.rows.values()];
+      hits.push(...[...o.filter((r) => r.code.startsWith(Q)), ...o.filter((r) => !r.code.startsWith(Q) && r.name.includes(q))].slice(0, 6)
+        .map((r) => ({ code: r.code, name: r.name, note: `上櫃 ${fmt(r.close)}` })));
+    }
     const snap = await loadSnapshot();
     for (const i of snap?.items || []) if (!/^\d/.test(i.symbol) && i.group !== '指標' && (i.symbol.startsWith(Q) || i.name.toUpperCase().includes(Q))) hits.push({ code: i.symbol, name: i.name, note: '美股快照' });
     suggestions = hits.slice(0, 10);

@@ -1,0 +1,52 @@
+# 上櫃股票每日收盤行情（供網站股價查詢）：櫃買中心較晚更新，每天抓三次，有新資料才更新網站。
+# 只寫 data/tpex-quotes.json，與帳本、決策、成交無關。
+name: TPEx quotes
+
+on:
+  schedule:
+    - cron: '30 7 * * 1-5'   # 台北 15:30
+    - cron: '30 9 * * 1-5'   # 台北 17:30
+    - cron: '30 12 * * 1-5'  # 台北 20:30
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tpex-quotes
+  cancel-in-progress: true
+
+jobs:
+  quotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.push.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 抓取上櫃收盤行情
+        run: node scripts/tpex-quotes.mjs
+      - name: 推送（只含 data/tpex-quotes.json）
+        id: push
+        run: |
+          git config user.name "orbit-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tpex-quotes.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "上櫃行情 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase && git push && echo "changed=true" >> "$GITHUB_OUTPUT" && exit 0; sleep 5; done
+          echo "::error::推送失敗"; exit 1
+
+  deploy:
+    needs: quotes
+    if: ${{ needs.quotes.outputs.changed == 'true' }}
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

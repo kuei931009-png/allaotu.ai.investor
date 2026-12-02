@@ -175,7 +175,7 @@
 
       <!-- ========== 股價查詢（search.js，只讀取證交所公開資料，不影響帳本） ========== -->
       <section id="page-search" class="page" data-title="股價查詢" hidden>
-        <p class="page-lede">查詢上市股票與 ETF 的行情和日 K 線，資料直接來自臺灣證券交易所。只供查看，不會影響 ORBIT 的帳本與交易。</p>
+        <p class="page-lede">查詢上市、上櫃股票與 ETF 的行情，上市股票附日 K 線。只供查看，不會影響 ORBIT 的帳本與交易。</p>
         <div class="card search-box">
           <label class="search-field"><svg class="ico"><use href="#i-search"/></svg>
             <input id="stockQuery" type="search" placeholder="輸入代號或名稱，例如 2330、台積電、0050" autocomplete="off" aria-label="搜尋股票代號或名稱" aria-controls="stockSuggest">
@@ -196,7 +196,7 @@
           <div class="chart kline-chart" id="klineChart" role="img" aria-label="日 K 線"></div>
           <div class="kline-legend"><span><i class="dot dot-ma5"></i>5 日均線</span><span><i class="dot dot-ma20"></i>20 日均線</span><span id="klineNote"></span></div>
         </article>
-        <p class="data-caption search-note">資料來源：臺灣證券交易所（每日收盤、每 5 秒大盤指數）。個股盤中分時走勢、上櫃股票與美股沒有開放給瀏覽器讀取的資料來源，因此個股顯示日 K 線；ORBIT 觀察中的美股 ETF 會顯示最近一次行情快照。</p>
+        <p class="data-caption search-note">資料來源：臺灣證券交易所（每日收盤、每 5 秒大盤指數）。個股盤中分時走勢沒有開放給瀏覽器讀取的資料來源，因此個股顯示日 K 線。上櫃股票顯示最近一個交易日收盤（證券櫃檯買賣中心，每天收盤後更新，無 K 線）；ORBIT 觀察中的美股 ETF 顯示最近一次行情快照。</p>
       </section>
 
       <!-- ========== 持股明細 ========== -->
