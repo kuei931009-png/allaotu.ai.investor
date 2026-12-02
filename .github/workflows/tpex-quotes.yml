@@ -4,9 +4,9 @@ name: TPEx quotes
 
 on:
   schedule:
-    - cron: '30 7 * * 1-5'   # 台北 15:30
-    - cron: '30 9 * * 1-5'   # 台北 17:30
-    - cron: '30 12 * * 1-5'  # 台北 20:30
+    - cron: '37 7 * * 1-5'   # 台北 15:37
+    - cron: '37 9 * * 1-5'   # 台北 17:37
+    - cron: '37 12 * * 1-5'  # 台北 20:37
   workflow_dispatch:
 
 permissions:

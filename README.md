@@ -107,7 +107,7 @@ node scripts/run-cycle.mjs --write
 
 - **決策來源：使用者手機的 ChatGPT App**（台北 03:00 美股、12:50 台股排程）。指令範本與手機登錄步驟見 [docs/chatgpt-prompt.md](docs/chatgpt-prompt.md)。
 - **登錄**：把 ChatGPT 的 JSON 以新檔案放進 `inbox/`（GitHub 網頁即可）或貼到 Actions 表單。`.github/workflows/orbit-cycle.yml` 偵測到後執行 `run-cycle.mjs --inbox --write` 並推送結果。決策時間以 JSON 的 `slot` 為準，可一次補登多個時段，但須依時間順序。
-- **每日結算**：台北 05:30（美股收盤後）與 15:00（台股收盤後）自動結算未成交委託、更新估值與每日資產曲線。
+- **每日結算**：台北 05:37（美股收盤後）與 15:07（台股收盤後，16:37 備援）自動結算未成交委託、更新估值與每日資產曲線。
 - **GitHub Pages**（`.github/workflows/pages.yml`）：推送到 `main` 或處理完成後，先跑資料驗證與測試，通過才發布。網址：https://kuei931009-png.github.io/allaotu.ai.investor/
 - **備援**：Actions 表單可選 GitHub Models 的 GPT 代為決策（`scripts/ask-gpt.mjs`，免費額度、不能上網）；平常不使用。
 - 決策原文存在 `inbox/`，與帳本一起公開。網站的「資料中心」會顯示最近一次處理的提示（例如被略過的時段）。
