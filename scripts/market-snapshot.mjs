@@ -72,7 +72,13 @@ async function item(w, tw) {
   const dayClose = newDay && CLOSE_TIME[tz] ? Date.parse(zonedTime(tDate, CLOSE_TIME[tz], tz)) : null;
   const intraday = newDay && (dayClose == null || t.getTime() < dayClose);
   const price = meta.regularMarketPrice ?? last?.close ?? null;
-  const prev = newDay ? last?.close : daily?.at(-2)?.close;
+  let prev = newDay ? last?.close : daily?.at(-2)?.close;
+  // 證交所盤中暫無成交價（z 為 '-'）而改用 Yahoo 時：Yahoo 日線可能少一天，昨收仍以證交所當日資料的 y 為準
+  const twPrev = m && Number(m.y) > 0 ? Number(m.y) : null;
+  if (twPrev && newDay && m.d === tDate?.replaceAll('-', '')) {
+    prev = twPrev;
+    if (last && Math.abs(last.close - twPrev) >= 1e-6 * twPrev) last = { date: null, close: twPrev };
+  }
   if (newDay && !intraday && price != null) last = { date: tDate, close: price }; // 日線尚未收錄的最新收盤
   return { ...base, currency: w.unit === '%' ? null : meta.currency, price: round(price), previousClose: round(prev ?? null),
     changePct: price && prev ? round(100 * (price / prev - 1), 2) : null,
