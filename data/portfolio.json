@@ -26,8 +26,8 @@
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
-  "lastRunAt": "2026-12-03T03:05:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-03T10:28:27.633+08:00",
+  "lastRunAt": "2026-12-03T12:48:00.000+08:00",
+  "lastDataUpdateAt": "2026-12-03T12:48:29.455+08:00",
   "nextReviewAt": "2026-12-03T12:50:00+08:00",
   "holdings": [
     {
@@ -239,6 +239,51 @@
         "ordersTotal": 0,
         "ordersClosed": 0
       }
+    },
+    {
+      "id": "D-202612031250-TW",
+      "time": "2026-12-03T12:50:00+08:00",
+      "recordedAt": "2026-12-03T12:48:29.455+08:00",
+      "slot": "2026-12-03 12:50",
+      "source": "ChatGPT App",
+      "chatgptLink": null,
+      "title": "台股收盤前檢查",
+      "action": "no_trade",
+      "symbols": [],
+      "market": "TW",
+      "summary": "台股強勢反彈，但前日衝高回落且美股科技股偏弱，本次維持0050既有部位與現金，不追價。新版行情快照已可讀取。",
+      "details": [
+        "正式帳本現金85385元、總資產99980元、0050持有150股、已成交1筆、待成交0筆；維持現有部位。",
+        "加權指數盤中上漲2.15%，0050延遲報價上漲1.80%；前日指數曾由42655.36回落至41252.01，尚不宜將單日反彈視為突破確認。",
+        "美股VTI近持平、QQQM下跌0.54%，黃金上漲且美債殖利率仍高；保留現金供跨市場分散，不因快照修復而強制交易。"
+      ],
+      "observations": [
+        "台北12:47讀取GitHub正式帳本，更新時間2026-12-03 10:28:27；已實現損益0、未實現損益-20、最大回撤-0.02%，0050基準+0.4128%、VT基準+1.3784%（不同日期原幣報酬）。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/portfolio.json",
+        "快照2026-12-03 12:38:17，15筆、failed=[]；TAIEX 42137.02（12:38:15，證交所盤中），0050 99.05（12:18:17）、006208 223、00635U 37.54（均12:18附近，Yahoo延遲報價，非即時）。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/market-snapshot.json",
+        "VTI 364.51、QQQM 274.35、IEMG 73.07、IAU 68.80、VT 152.45、GLD 335.41美元，均台北12/03 05:00收盤參考，session=closed；SPX -0.04%、NDX -0.57%、VIX 18.38、US10Y 5.076%（03:59:54）；USD/TWD 32.968（12:38:18），Yahoo延遲不保證。美股收盤資料不可當作下一輪盤中報價。",
+        "12/02台股收跌288.03點，日內高低差1771.21點；新光證券盤後報告亦指出上檔賣壓。https://www.skis.com.tw/Report/market/台股盤後整理_20261202_重新套版.html",
+        "本次依12:47啟動時間推定12:50有效slot；同名inbox查詢404，Library歷史已有前三筆而無本次決策。實際生成12:48，生效門檻12:50。"
+      ],
+      "risks": [
+        "現金比例85.40%，若反彈延續可能落後基準。",
+        "台股權值及半導體集中風險，前日高波動可能再現。",
+        "台股ETF報價較快照落後約20分鐘，且正式帳本VT基準仍未反映最新美股收盤。"
+      ],
+      "nextSteps": [
+        "確認本次決策接收及台股官方收盤後帳本更新。",
+        "下次美股時段核對02:22及02:38新版快照、VTI及其他分散標的報價與匯率。",
+        "確認VT基準是否補上12/02美股日線，持續觀察快照延遲。"
+      ],
+      "confidence": 0.76,
+      "orders": [],
+      "pipeline": {
+        "decisionGenerated": "2026-12-03T12:48:00.000+08:00",
+        "githubFile": "inbox/2026-12-03_1250_TW.json",
+        "portfolioIngested": "2026-12-03T12:48:29.455+08:00",
+        "orderSettled": "NO_ORDERS",
+        "ordersTotal": 0,
+        "ordersClosed": 0
+      }
     }
   ],
   "rules": {
@@ -304,7 +349,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-03T10:28:27.633+08:00",
+      "last_updated_at": "2026-12-03T12:48:29.455+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -313,7 +358,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-03T10:28:27.633+08:00",
+      "last_updated_at": "2026-12-03T12:48:29.455+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -322,7 +367,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-03T10:28:27.633+08:00",
+      "last_updated_at": "2026-12-03T12:48:29.455+08:00",
       "license_status": "同上"
     },
     {
@@ -331,7 +376,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-03T10:28:27.633+08:00",
+      "last_updated_at": "2026-12-03T12:48:29.455+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -348,8 +393,8 @@
     },
     {
       "name": "VT",
-      "returnPct": 1.3784,
-      "asOf": "2026-12-01T16:00:00-05:00",
+      "returnPct": 1.5115,
+      "asOf": "2026-12-02T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history",
       "base_date": "2026-11-27",
@@ -401,8 +446,8 @@
     {
       "name": "VT",
       "date": "2026-12-03",
-      "equityTwd": 101378.35,
-      "asOf": "2026-12-01T16:00:00-05:00",
+      "equityTwd": 101511.52,
+      "asOf": "2026-12-02T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
@@ -449,7 +494,7 @@
     {
       "date": "2026-12-03",
       "equityTwd": 99980,
-      "asOf": "2026-12-03T10:28:27.633+08:00"
+      "asOf": "2026-12-03T12:48:29.455+08:00"
     }
   ],
   "periodReturns": {
@@ -457,10 +502,10 @@
     "week": null,
     "month": null
   },
-  "ledgerVersion": "events:7",
+  "ledgerVersion": "events:8",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-03T10:28:27.633+08:00",
+    "checkedAt": "2026-12-03T12:48:29.455+08:00",
     "expected": 3,
     "recorded": 3,
     "missing": []
