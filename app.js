@@ -15,7 +15,9 @@ const DAY = 86400000;
 const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const PALETTE = new Proxy([], { get: (_, k) => (k === 'length' ? 6 : /^\d+$/.test(k) ? cssVar(`--s${(Number(k) % 6) + 1}`) : undefined) });
 const CASH = () => cssVar('--cash');
-const PAGES = ['overview', 'holdings', 'trades', 'journal', 'search', 'performance', 'data', 'rules'];
+const PAGES = ['overview', 'portfolio', 'journal', 'performance', 'search', 'about'];
+// 舊網址（整併前的分頁）導向新分頁的段落
+const ALIASES = { holdings: ['portfolio', 'holdings'], trades: ['portfolio', 'trades'], data: ['about', 'data'], rules: ['about', 'rules'] };
 const mobileMQ = window.matchMedia('(max-width: 899px)');
 
 const state = { p: null, d: null, raw: '', range: 'all', filter: 'all', market: 'TW', page: '', journalId: null };
@@ -340,10 +342,11 @@ function renderChartIn(el) {
     <circle class="hover-dot" r="5" visibility="hidden"/>
   </svg><div class="chart-tip"></div>`;
   bind('chartFoot', rows.length === 1 ? '目前只有起始日資料' : `${rows.length} 筆每日快照`);
+  const benchKey = (s) => `<i class="dot dot-dash" style="border-top-color:${s.color}"></i>${safe(s.name)}`;
   $('chartBenchmarkLegend').hidden = !bench.length;
-  bind('benchmarkName', bench.map((s) => s.name).join('、'));
+  $('chartBenchmarkLegend').innerHTML = bench.map((s) => `<span class="bench-key">${benchKey(s)}</span>`).join('');
   $('detailBenchmarkLegend').hidden = !bench.length;
-  $('detailBenchmarkLegend').innerHTML = bench.length ? `對照基準：${bench.map((s) => `${safe(s.name)}（${evidenceLink(s.sourceUrl)}）`).join('、')} · 已發布的同期資產等值快照` : '';
+  $('detailBenchmarkLegend').innerHTML = bench.length ? `對照基準：${bench.map((s) => `<span class="bench-key">${benchKey(s)}（${evidenceLink(s.sourceUrl)}）</span>`).join('')} · 已發布的同期資產等值快照` : '';
 
   const svg = el.querySelector('svg'), tip = el.querySelector('.chart-tip'), cross = svg.querySelector('.cross'), dot = svg.querySelector('.hover-dot');
   let currentIndex = rows.length - 1;
@@ -385,11 +388,11 @@ function renderChartIn(el) {
 const MARKET_NAMES = { TW: '台灣市場', US: '美國市場', GOLD: '黃金', GLOBAL: '全球與其他市場' };
 
 function renderPerformance(p, d) {
-  $('performanceSummary').innerHTML = `<div><span>目前總資產</span><strong class="num">${nt(d.equity)}</strong></div><div><span>累計報酬</span><strong class="num ${tone(d.ret)}">${d.ret === null ? '—' : pctSigned(d.ret)}</strong></div><div><span>最大回撤</span><strong class="num ${tone(d.mdd)}">${ddText(d.mdd)}</strong></div><div><span>快照數</span><strong class="num">${d.snaps.length}</strong></div>`;
+  if ($('performanceSummary')) $('performanceSummary').innerHTML = `<div><span>目前總資產</span><strong class="num">${nt(d.equity)}</strong></div><div><span>累計報酬</span><strong class="num ${tone(d.ret)}">${d.ret === null ? '—' : pctSigned(d.ret)}</strong></div><div><span>最大回撤</span><strong class="num ${tone(d.mdd)}">${ddText(d.mdd)}</strong></div><div><span>快照數</span><strong class="num">${d.snaps.length}</strong></div>`;
   $('performanceRangeNote').textContent = state.range === 'all' ? '全部' : `${state.range} 天`;
   $('performanceSource').textContent = d.snaps.length === 1 ? '目前只有 1 筆每日快照，尚不能計算日、週、月區間績效或回撤曲線。' : `依 ${d.snaps.length} 筆已保存資產快照繪製；最後快照 ${dateOnly(d.snaps.at(-1).date)}。`;
   const periods = p.periodReturns || {};
-  $('periodPerformance').innerHTML = `<div class="market-facts"><div><span>今日</span><strong>${has(periods.day) ? pctSigned(periods.day) : '—'}</strong></div><div><span>每週</span><strong>${has(periods.week) ? pctSigned(periods.week) : '—'}</strong></div><div><span>每月</span><strong>${has(periods.month) ? pctSigned(periods.month) : '—'}</strong></div><div><span>回撤曲線</span><strong>${Array.isArray(p.drawdownSnapshots) && p.drawdownSnapshots.length > 1 ? '已有快照' : '資料不足'}</strong></div></div><p class="data-caption">區間報酬與回撤須由發布流程產生，不能以單一快照推估。</p>`;
+  $('periodPerformance').innerHTML = `<div class="market-facts"><div><span>今日</span><strong>${has(periods.day) ? pctSigned(periods.day) : '—'}</strong></div><div><span>每週</span><strong>${has(periods.week) ? pctSigned(periods.week) : '—'}</strong></div><div><span>每月</span><strong>${has(periods.month) ? pctSigned(periods.month) : '—'}</strong></div><div><span>最大回撤</span><strong class="${tone(d.mdd)}">${ddText(d.mdd)}</strong></div></div><p class="data-caption">區間報酬與回撤須由發布流程產生，不能以單一快照推估。</p>`;
   const drawdown = (p.drawdownSnapshots || []).filter((s) => s.date && has(s.drawdownPct));
   if (drawdown.length > 1) {
     const low = Math.min(-0.01, ...drawdown.map((s) => num(s.drawdownPct)));
@@ -407,7 +410,7 @@ function renderPerformance(p, d) {
 function renderDataCenter(p) {
   const sources = p.dataSources || [];
   const connected = sources.filter((s) => s.status === 'connected').length;
-  $('dataStatus').innerHTML = `<div><span>已連線來源</span><strong class="num">${connected} / ${sources.length}</strong></div><div><span>帳戶資料發布</span><strong>${safe(p.lastDataUpdateAt ? dateTime(p.lastDataUpdateAt) : '尚未更新')}</strong></div><div><span>決策同步</span><strong>ChatGPT 自動寫入（驗證中）</strong></div><div><span>交易帳本</span><strong>${safe(p.ledgerVersion || '尚未匯入')}</strong></div>`;
+  $('dataStatus').innerHTML = `<div><span>已連線來源</span><strong class="num">${connected} / ${sources.length}</strong></div><div><span>帳戶資料發布</span><strong>${safe(p.lastDataUpdateAt ? dateTime(p.lastDataUpdateAt) : '尚未更新')}</strong></div><div><span>決策同步</span><strong>ChatGPT 自動寫入</strong></div><div><span>交易帳本</span><strong>${safe(p.ledgerVersion || '尚未匯入')}</strong></div>`;
   const sc = p.scheduleCheck;
   const awaiting = (sc?.missing || []).filter((m) => m.status === 'awaiting'), missed = (sc?.missing || []).filter((m) => m.status === 'missed');
   $('scheduleCheck').innerHTML = sc ? `<strong>排程檢查</strong>（${safe(dateTime(sc.checkedAt))}）：應有 ${sc.expected} 個時段，已收到 ${sc.recorded} 個。`
@@ -457,7 +460,7 @@ function renderHoldings(p, d) {
   const none = d.holdings.length ? '沒有符合篩選條件的部位。' : '目前全部持有現金，尚未建立任何部位。';
 
   $('holdingsBody').innerHTML = view.length ? view.map((v) => `<tr>
-      <td><strong>${safe(v.sym)}</strong>${v.sub ? `<small>${safe(v.sub)}</small>` : ''}<small>${safe(v.h.exchange || '交易所未提供')}</small></td>
+      <td><strong>${safe(v.sym)}</strong>${v.sub ? `<small>${safe(v.sub)}</small>` : ''}${v.h.exchange ? `<small>${safe(v.h.exchange)}</small>` : ''}</td>
       <td>${safe(v.h.market || '—')}<small>${safe(v.h.assetClass || '類別未提供')}</small></td>
       <td class="r num">${fmt(v.h.qty)}</td>
       <td class="r num">${safe(v.cost)}</td>
@@ -627,13 +630,15 @@ function setSheet(open) {
 }
 
 /* ====================================================================
-   路由：#overview、#holdings、#trades、#journal、#journal/<id>、#rules
+   路由：#overview、#portfolio[/holdings|/trades]、#journal[/<id>]、#performance、#search、#about[/origin|/rules|/data]
    ==================================================================== */
 function route() {
-  const [rawPage, rawId] = location.hash.slice(1).split('/');
+  let [rawPage, rawId] = location.hash.slice(1).split('/');
+  if (ALIASES[rawPage]) [rawPage, rawId] = ALIASES[rawPage];
   const page = PAGES.includes(rawPage) ? rawPage : 'overview';
   const changed = page !== state.page;
   state.page = page;
+  document.body.dataset.page = page;
   state.journalId = page === 'journal' && rawId ? decodeURIComponent(rawId) : null;
 
   document.querySelectorAll('.page').forEach((s) => { s.hidden = s.id !== 'page-' + page; });
@@ -647,11 +652,14 @@ function route() {
   if (state.d) {
     if (page === 'journal') renderJournal(state.d);
     if (page === 'performance') renderPerformance(state.p, state.d);
-    if (page === 'data') renderDataCenter(state.p);
+    if (page === 'about') renderDataCenter(state.p);
     if (page === 'overview') renderChart();
   }
   if (page !== 'journal') setSheet(false);
-  if (changed) window.scrollTo(0, 0);
+  // 分頁內段落（#portfolio/trades、#about/rules…）：捲到該段；否則換頁時回到頂端
+  const anchor = page !== 'journal' && rawId ? document.getElementById('sec-' + rawId) : null;
+  if (anchor) requestAnimationFrame(() => anchor.scrollIntoView({ block: 'start', behavior: changed ? 'auto' : 'smooth' }));
+  else if (changed) window.scrollTo(0, 0);
   document.dispatchEvent(new CustomEvent('orbit:page', { detail: { page } }));
 }
 
@@ -700,7 +708,7 @@ async function loadData(manual = false) {
     }
     if (!state.renderFailed && !awaitingSlots.length && p.lastDataUpdateAt && Date.now() - ts(p.lastDataUpdateAt) > DAY && p.status === 'active') {
       $('statusBanner').hidden = false;
-      $('statusBanner').textContent = `資料可能過期：最後估值 ${dateTime(p.lastDataUpdateAt)}。請在資料中心核對行情與來源。`;
+      $('statusBanner').textContent = `資料可能過期：最後估值 ${dateTime(p.lastDataUpdateAt)}。請到「關於 ORBIT → 資料與排程」核對行情與來源。`;
     }
     if (manual) toast(changed ? '已載入最新資料' : '資料已是最新');
   } catch (err) {
@@ -737,7 +745,7 @@ function init() {
   const applyTheme = (theme) => {
     document.documentElement.dataset.theme = theme;
     document.querySelectorAll('.js-theme use').forEach((u) => u.setAttribute('href', theme === 'dark' ? '#i-sun' : '#i-moon'));
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#14181b' : '#f3f5f2');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#09110d' : '#f5f1e6');
     if (state.p) renderAll(); // 圖表與配色依新主題重畫
     document.dispatchEvent(new CustomEvent('orbit:theme', { detail: { theme } }));
   };

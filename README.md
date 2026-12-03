@@ -17,7 +17,7 @@ node --test test/core.test.mjs
 
 ## 頁面與資料狀態
 
-網址路由包含 `#overview`、`#markets`、`#holdings`、`#trades`、`#journal`、`#performance`、`#data`、`#rules`。單筆決策用 `#journal/<id>`。手機底部保留最常用的五個分頁，績效、資料和規則在頂部次導覽。
+網站共六個分頁：`#overview`（總覽）、`#portfolio`（投資組合：持股＋交易紀錄）、`#journal`（AI 決策日誌，單筆用 `#journal/<id>`）、`#performance`（績效分析）、`#search`（股價查詢）、`#about`（關於 ORBIT：起源、實驗規則、資料與排程）。分頁內段落可用 `#portfolio/trades`、`#about/rules`、`#about/data` 直接跳到；舊網址 `#holdings`、`#trades`、`#rules`、`#data` 會自動導向新位置。手機底部列放總覽、組合、日誌、績效、查詢，「關於 ORBIT」在頂部次導覽。
 
 目前 `portfolio.json` 只有 2026/12/01 的 **一筆起始快照**，現金 NT$100,000，沒有持倉、交易或 AI 決策。沒有市場價格或同期基準時，頁面顯示空狀態，不畫虛假的歷史曲線。收盤價與匯率已接上證交所與 Yahoo Finance（見「行情來源」）；決策由使用者的 ChatGPT App 產生，登錄到 `inbox/` 後由 GitHub Actions 自動處理並發布（見「自動化與部署」）。使用者可手動重新讀取資料，網站在前景每 60 秒檢查一次 JSON。
 
@@ -36,7 +36,7 @@ node --test test/core.test.mjs
 | 資料源 `dataSources[]` | `market`, `name`, `url`, `status`, `delay_status`, `quote_timestamp`, `last_updated_at`, `license_status`, `market_status` | 未連線、延遲、收盤、參考匯率、授權與市場狀態分開標示。 |
 | 風控 `rules` | `version`, `effectiveAt`, `maxPositionPct`, `minCashPct`, `feeSchedule`, `fillPolicy` | 規則變更需保存新的版本與生效時間。 |
 
-交易狀態只接受 `PROPOSED`、`PENDING`、`FILLED_SIMULATED`、`PARTIALLY_FILLED`、`EXPIRED`、`CANCELLED`、`REJECTED`。所有時刻使用含時區的 ISO 8601 字串。`scheduled_at` 是排程開始時間，絕非成交時間。`source_url` 必須指向可核實來源；資料中心不會把收盤資料稱為即時報價。
+交易狀態只接受 `PROPOSED`、`PENDING`、`FILLED_SIMULATED`、`PARTIALLY_FILLED`、`EXPIRED`、`CANCELLED`、`REJECTED`。所有時刻使用含時區的 ISO 8601 字串。`scheduled_at` 是排程開始時間，絕非成交時間。`source_url` 必須指向可核實來源；「資料與排程」不會把收盤資料稱為即時報價。
 
 ## 每日執行（ChatGPT 決策 → 網站）
 
@@ -110,5 +110,5 @@ node scripts/run-cycle.mjs --write
 - **每日結算**：台北 05:37（美股收盤後）與 15:07（台股收盤後，16:37 備援）自動結算未成交委託、更新估值與每日資產曲線。
 - **GitHub Pages**（`.github/workflows/pages.yml`）：推送到 `main` 或處理完成後，先跑資料驗證與測試，通過才發布。網址：https://kuei931009-png.github.io/allaotu.ai.investor/
 - **備援**：Actions 表單可選 GitHub Models 的 GPT 代為決策（`scripts/ask-gpt.mjs`，免費額度、不能上網）；平常不使用。
-- 決策原文存在 `inbox/`，與帳本一起公開。網站的「資料中心」會顯示最近一次處理的提示（例如被略過的時段）。
+- 決策原文存在 `inbox/`，與帳本一起公開。網站「關於 ORBIT → 資料與排程」會顯示最近一次處理的提示（例如被略過的時段）。
 - `netlify.toml` 保留給日後改用 Netlify。不要把 API Key 或券商憑證放進公開儲存庫。
