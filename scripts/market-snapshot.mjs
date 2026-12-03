@@ -5,7 +5,7 @@
 //   node scripts/market-snapshot.mjs          # 產生並寫入
 //   node scripts/market-snapshot.mjs --print  # 只顯示，不寫入
 import fs from 'node:fs';
-import { yahooDailyCloses, localDate } from '../lib/providers.mjs';
+import { yahooDailyCloses, localDate, zonedTime, CLOSE_TIME } from '../lib/providers.mjs';
 
 const WATCH = [
   // 核心研究標的
@@ -59,16 +59,21 @@ async function item(w, tw) {
       priceTime: t.toISOString(), priceTimeLocal: `${tpe(t)} Asia/Taipei`, priceTimeTaipei: tpe(t),
       session: t >= closeTime ? 'closed' : 'intraday', delay: '證交所盤中即時資訊，約 5 秒更新',
       source: '臺灣證券交易所 基本市況報導（mis.twse.com.tw）', sourceUrl: 'https://mis.twse.com.tw/stock/index.jsp',
-      lastClose: daily?.length ? { date: daily.at(-1).date, price: daily.at(-1).close } : null };
+      // 前一交易日收盤以證交所的 y 為準；Yahoo 日線可能晚一天，日期對不上時不填日期
+      lastClose: prev ? { date: daily?.length && Math.abs(daily.at(-1).close - prev) < 1e-6 * prev ? daily.at(-1).date : null, price: prev } : null };
   }
   if (!meta) return { ...base, error: '無法取得報價' };
   const t = meta.regularMarketTime ? new Date(meta.regularMarketTime) : null;
   const tz = meta.timeZone;
-  const last = daily?.at(-1) || null;
-  // 最新報價屬於「新的交易日」且晚於最後一根已完成日線 → 盤中；收盤後的零星更新仍視為收盤
-  const intraday = !!(t && last && t.getTime() > Date.parse(last.close_at) + 60000 && localDate(t.toISOString(), tz) > last.date);
-  const prev = intraday ? last?.close : daily?.at(-2)?.close;
+  let last = daily?.at(-1) || null;
+  // 最新報價屬於「比最後一根日線更新的交易日」：Yahoo 日線常晚一天才補上，因此用該日的收盤時刻判斷盤中或已收盤
+  const tDate = t ? localDate(t.toISOString(), tz) : null;
+  const newDay = !!(t && last && tDate > last.date);
+  const dayClose = newDay && CLOSE_TIME[tz] ? Date.parse(zonedTime(tDate, CLOSE_TIME[tz], tz)) : null;
+  const intraday = newDay && (dayClose == null || t.getTime() < dayClose);
   const price = meta.regularMarketPrice ?? last?.close ?? null;
+  const prev = newDay ? last?.close : daily?.at(-2)?.close;
+  if (newDay && !intraday && price != null) last = { date: tDate, close: price }; // 日線尚未收錄的最新收盤
   return { ...base, currency: w.unit === '%' ? null : meta.currency, price: round(price), previousClose: round(prev ?? null),
     changePct: price && prev ? round(100 * (price / prev - 1), 2) : null,
     priceTime: t ? t.toISOString() : null, priceTimeLocal: t ? `${fmt(t, tz)} ${tz}` : null, priceTimeTaipei: t ? tpe(t) : null,
