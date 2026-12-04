@@ -787,13 +787,80 @@ span.bar{display:block}
 .source-notes b{color:var(--text-2)}
 /* 手機頂部「關於」連結：已在關於頁就不顯示 */
 body[data-page="about"] .mobile-subnav{display:none}
-/* 總覽（寬螢幕）：右欄依序放交易與持股，與左側 AI 判斷等高 */
+
+/* =====================================================================
+   總覽 V2（2026-12-03）：橫幅縮小、關鍵數字併入主卡、右欄依序排列、圖表主次分明
+   ===================================================================== */
+/* ---------- 1. 品牌橫幅縮小約 20%，Logo 不變 ---------- */
+.brand-banner{min-height:176px;padding:14px clamp(18px,4vw,48px);gap:clamp(12px,3vw,36px)}
+.bb-emblem{width:clamp(150px,18vw,262px)}
+.bb-word{font-size:clamp(40px,5.2vw,70px);margin:4px 0 2px}
+
+/* ---------- 2. 主卡：總資產 → 關鍵數字列 → 走勢 ---------- */
+.a-hero{padding:26px 30px 18px}
+.hero-value{font-size:clamp(46px,5vw,68px)}
+.hero-change{font-size:16px}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi{padding:14px 18px;min-width:0}
+.kpi:first-child{padding-left:0}
+.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi span{display:block;font-size:12px;color:var(--muted);letter-spacing:.5px}
+.kpi strong{display:block;font-size:22px;font-weight:750;letter-spacing:-.3px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi small{display:block;font-size:11.5px;color:var(--faint);margin-top:2px;line-height:1.5}
+.kpi small b{font-weight:650}
+.a-hero .chart{height:250px;min-height:250px}
+
+/* ---------- 3. 版面：右欄放績效對照與最新委託，下排 AI 判斷＋持股 ---------- */
 @media (min-width:1280px){
-  .ov-grid{grid-template-areas:
-      "hero hero metrics"
-      "hero hero bench"
-      "ai   ai   trades"
-      "ai   ai   pos"}
   .a-pos .row-pos{grid-template-columns:minmax(0,1fr) auto auto}
   .a-pos .row-pos .w-bar{display:none}
+  .ov-grid{grid-template-rows:auto auto 1fr auto;grid-template-areas:
+      "hero hero bench"
+      "hero hero trades"
+      "hero hero pos"
+      "ai   ai   ai"}
 }
+@media (min-width:900px) and (max-width:1279px){
+  .ov-grid{grid-template-areas:
+      "hero   hero"
+      "bench  trades"
+      "ai     ai"
+      "pos    pos"}
+}
+@media (min-width:600px) and (max-width:899px){
+  .ov-grid{grid-template-areas:
+      "hero   hero"
+      "ai     ai"
+      "trades trades"
+      "pos    bench"}
+}
+@media (max-width:599px){
+  .ov-grid{grid-template-areas:"hero" "ai" "trades" "pos" "bench"}
+}
+
+/* ---------- 4. 卡片減少干擾：邊框更淡、只有主卡保留金色光線 ---------- */
+:root[data-theme="dark"] .ov-grid .card:not(.a-hero){border-color:rgba(234,208,154,.08)}
+:root:not([data-theme="dark"]) .ov-grid .card:not(.a-hero){border-color:rgba(138,101,25,.13)}
+.ov-grid .card:not(.a-hero)::after{display:none}
+.ov-grid .card-head h2{font-size:14px;font-weight:650;color:var(--text-2);letter-spacing:.8px}
+.ov-grid .card-head{padding:18px 22px 8px}
+
+/* ---------- 5. 圖表：資產線更明顯、基準線退後、軸文字對比提高 ---------- */
+.chart .line{stroke-width:3}
+.chart .benchmark-line{stroke-width:1.6;opacity:.72}
+.chart .axis{fill:var(--muted)}
+.chart .grid{opacity:.55}
+.chart .area-stop-a{stop-opacity:.3}
+
+/* ---------- 手機 ---------- */
+@media (max-width:899px){
+  .a-hero{padding:18px 16px 14px}
+  .kpi-strip{order:0;grid-template-columns:1fr 1fr;margin:14px 0 4px}
+  .kpi{padding:12px 12px}
+  .kpi:nth-child(odd){padding-left:0;border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .kpi strong{font-size:19px}
+  .a-hero .chart{height:150px;min-height:0}
+}
+.rows-more{display:block;padding:10px 0 6px;font-size:12.5px;color:var(--accent);font-weight:600}
+.rows-more:hover{text-decoration:underline}

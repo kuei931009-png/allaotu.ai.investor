@@ -183,6 +183,12 @@
                 <button type="button" data-range="all" class="active">全部</button>
               </div>
             </div>
+            <div class="kpi-strip">
+              <div class="kpi"><span>累計報酬率</span><strong class="num" data-k="returnPct">—</strong><small>已實現 <b class="num" data-k="realized">—</b> · 未實現 <b class="num" data-k="unrealized">—</b></small></div>
+              <div class="kpi"><span>可用現金</span><strong class="num" data-k="cash">—</strong><small data-k="cashRatio">—</small></div>
+              <div class="kpi"><span>持股市值</span><strong class="num" data-k="invested">—</strong><small data-k="holdingsCount">—</small></div>
+              <div class="kpi"><span>最大回撤</span><strong class="num" data-k="maxDrawdown">—</strong><small>自實驗開始</small></div>
+            </div>
             <div class="chart" id="performanceChart" role="img" tabindex="0" aria-label="模擬帳戶總資產走勢圖；使用左右方向鍵檢視快照"></div>
             <div class="hero-foot">
               <span><i class="dot dot-accent"></i>總資產</span>
@@ -193,17 +199,6 @@
           </article>
 
           <!-- 帳戶概況 -->
-          <article class="card a-metrics">
-            <header class="card-head"><h2>帳戶概況</h2></header>
-            <div class="metrics">
-              <div class="metric"><span>累計報酬率</span><strong class="num" data-k="returnPct">—</strong></div>
-              <div class="metric"><span>最大回撤</span><strong class="num" data-k="maxDrawdown">—</strong></div>
-              <div class="metric"><span>可用現金</span><strong class="num" data-k="cash">—</strong><small data-k="cashRatio">—</small></div>
-              <div class="metric"><span>持股市值</span><strong class="num" data-k="invested">—</strong><small data-k="holdingsCount">—</small></div>
-            </div>
-            <p class="metrics-foot">已實現 <b class="num" data-k="realized">—</b>　未實現 <b class="num" data-k="unrealized">—</b></p>
-          </article>
-
           <!-- AI 最新判斷 -->
           <article class="card a-ai">
             <header class="card-head"><h2>AI 最新判斷</h2><a class="text-link" href="#journal">決策日誌<svg class="ico ico-sm"><use href="#i-chev"/></svg></a></header>
@@ -219,7 +214,7 @@
 
           <!-- 持股部位 -->
           <article class="card a-pos">
-            <header class="card-head"><h2>持股部位</h2><a class="text-link" href="#portfolio">明細<svg class="ico ico-sm"><use href="#i-chev"/></svg></a></header>
+            <header class="card-head"><h2>持股部位</h2><a class="text-link" href="#portfolio/holdings">全部持股<svg class="ico ico-sm"><use href="#i-chev"/></svg></a></header>
             <div id="topPositions" class="rows"></div>
           </article>
 

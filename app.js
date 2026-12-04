@@ -258,13 +258,14 @@ function renderLatestDecision(d) {
 
 function renderTopPositions(d) {
   const maxW = Math.max(1, ...d.holdings.map((h) => h.weight ?? 0));
-  $('topPositions').innerHTML = d.holdings.length ? d.holdings.slice(0, 6).map((h) => `
+  const TOP = 3, more = d.holdings.length - TOP;
+  $('topPositions').innerHTML = d.holdings.length ? d.holdings.slice(0, TOP).map((h) => `
     <div class="row row-pos">
       <div class="row-main"><strong>${safe(h.symbol || h.name || '')}</strong><small>${safe(h.symbol ? h.name || h.market || '' : h.market || '')}</small></div>
       <div class="w-bar"><span class="bar"><span class="bar-fill" style="width:${(100 * (h.weight ?? 0)) / maxW}%;background:${h.color}"></span></span><span class="num">${h.weight === null ? '—' : pct(h.weight, 1)}</span></div>
       <div class="row-end"><strong class="num">${ntMaybe(h.value)}</strong></div>
       <span class="pnl num ${tone(h.pnl)}">${h.pnlPct !== null ? pctSigned(h.pnlPct) : '—'}</span>
-    </div>`).join('') : empty('目前全部持有現金，尚未建立部位。', 'holdings');
+    </div>`).join('') + (more > 0 ? `<a class="rows-more" href="#portfolio/holdings">還有 ${more} 檔，查看全部持股 ›</a>` : '') : empty('目前全部持有現金，尚未建立部位。', 'holdings');
 }
 
 /* ---------- 績效圖（電腦與手機共用，依容器尺寸繪製） ---------- */
