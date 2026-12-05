@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T01:02:16.164Z",
-  "generatedAtTaipei": "2026-12-05 09:02:16",
+  "generatedAt": "2026-12-05T01:20:33.013Z",
+  "generatedAtTaipei": "2026-12-05 09:20:33",
   "purpose": "供 ChatGPT 決策參考的行情快照。不是成交價：模擬成交一律以決策時間（slot 與 generatedAt 較晚者）之後的第一個官方收盤價結算。",
   "sessionLegend": {
     "intraday": "盤中最新成交價（尚未收盤）",
