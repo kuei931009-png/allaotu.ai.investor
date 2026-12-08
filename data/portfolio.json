@@ -9,7 +9,7 @@
   "equityTwd": 99080,
   "cumulativePnlTwd": -920,
   "returnPct": -0.92,
-  "todayChangeTwd": -52.5,
+  "todayChangeTwd": 0,
   "maxDrawdownPct": -1.1818680496683789,
   "realizedPnlTwd": 0,
   "unrealizedPnlTwd": -920,
@@ -27,7 +27,7 @@
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2026-12-08T02:57:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-08T16:16:17.400+08:00",
+  "lastDataUpdateAt": "2026-12-09T00:38:14.085+08:00",
   "nextReviewAt": "2026-12-09T03:00:00+08:00",
   "holdings": [
     {
@@ -485,7 +485,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-08T16:16:17.400+08:00",
+      "last_updated_at": "2026-12-09T00:38:14.085+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -494,7 +494,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-08T16:16:17.400+08:00",
+      "last_updated_at": "2026-12-09T00:38:14.085+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -503,7 +503,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-08T16:16:17.400+08:00",
+      "last_updated_at": "2026-12-09T00:38:14.085+08:00",
       "license_status": "同上"
     },
     {
@@ -512,7 +512,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-08T16:16:17.400+08:00",
+      "last_updated_at": "2026-12-09T00:38:14.085+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -666,6 +666,22 @@
       "asOf": "2026-12-07T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
+    },
+    {
+      "name": "0050",
+      "date": "2026-12-09",
+      "equityTwd": 94220.85,
+      "asOf": "2026-12-08T13:30:00+08:00",
+      "provider": "臺灣證券交易所 STOCK_DAY",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+    },
+    {
+      "name": "VT",
+      "date": "2026-12-09",
+      "equityTwd": 99600.49,
+      "asOf": "2026-12-07T16:00:00-05:00",
+      "provider": "Yahoo Finance 日線",
+      "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
   ],
   "drawdownSnapshots": [
@@ -700,6 +716,10 @@
     {
       "date": "2026-12-08",
       "drawdownPct": -1.1818680496683789
+    },
+    {
+      "date": "2026-12-09",
+      "drawdownPct": -1.1818680496683789
     }
   ],
   "cashRatioSnapshots": [
@@ -733,6 +753,10 @@
     },
     {
       "date": "2026-12-08",
+      "cashPct": 86.1778
+    },
+    {
+      "date": "2026-12-09",
       "cashPct": 86.17783609204683
     }
   ],
@@ -775,12 +799,17 @@
     {
       "date": "2026-12-08",
       "equityTwd": 99080,
-      "asOf": "2026-12-08T16:16:17.400+08:00"
+      "asOf": "2026-12-08T23:59:59+08:00"
+    },
+    {
+      "date": "2026-12-09",
+      "equityTwd": 99080,
+      "asOf": "2026-12-09T00:38:14.085+08:00"
     }
   ],
   "periodReturns": {
-    "day": -0.05295942299447709,
-    "week": -0.92,
+    "day": 0,
+    "week": -0.9001800360072014,
     "month": null
   },
   "ledgerVersion": "events:11",
@@ -788,7 +817,7 @@
     "排程缺漏：尚未收到 2026-12-08 12:50 TW 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）"
   ],
   "scheduleCheck": {
-    "checkedAt": "2026-12-08T16:16:17.400+08:00",
+    "checkedAt": "2026-12-09T00:38:14.085+08:00",
     "expected": 10,
     "recorded": 7,
     "missing": [
