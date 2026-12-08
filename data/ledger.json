@@ -478,6 +478,32 @@
       "decision_at": "2026-12-09T03:04:00.000+08:00",
       "order_created_at": "2026-12-09T03:04:00.000+08:00",
       "estimated_cost_twd": 11777.238094760934
+    },
+    {
+      "id": "Q-CLOSE-US-VTI-2026-12-08",
+      "type": "QUOTE",
+      "kind": "CLOSE",
+      "at": "2026-12-09T05:25:22.814+08:00",
+      "market": "US",
+      "symbol": "VTI",
+      "currency": "USD",
+      "trading_date": "2026-12-08",
+      "timestamp": "2026-12-08T16:00:00-05:00",
+      "observed_at": "2026-12-09T05:25:22.814+08:00",
+      "price": 357.76001,
+      "volume": 2990738,
+      "provider": "Yahoo Finance 日線",
+      "source_url": "https://finance.yahoo.com/quote/VTI/history"
+    },
+    {
+      "id": "O-202612090300-US-1-EXPIRED",
+      "type": "ORDER_STATUS",
+      "at": "2026-12-09T05:25:22.815+08:00",
+      "order_id": "O-202612090300-US-1",
+      "status": "EXPIRED",
+      "reasons": [
+        "收盤價 357.76001 未達限價 356，委託失效"
+      ]
     }
   ]
 }
