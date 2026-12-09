@@ -26,9 +26,9 @@
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
-  "lastRunAt": "2026-12-09T03:04:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-10T02:55:13.050+08:00",
-  "nextReviewAt": "2026-12-10T03:00:00+08:00",
+  "lastRunAt": "2026-12-10T03:01:00.000+08:00",
+  "lastDataUpdateAt": "2026-12-10T03:01:41.851+08:00",
+  "nextReviewAt": "2026-12-10T12:50:00+08:00",
   "holdings": [
     {
       "market": "TW",
@@ -499,6 +499,53 @@
         "ordersTotal": 1,
         "ordersClosed": 1
       }
+    },
+    {
+      "id": "D-202612100300-US",
+      "time": "2026-12-10T03:01:00.000+08:00",
+      "recordedAt": "2026-12-10T03:01:41.851+08:00",
+      "slot": "2026-12-10 03:00",
+      "source": "ChatGPT App",
+      "chatgptLink": null,
+      "title": "美股盤中檢查",
+      "action": "no_trade",
+      "symbols": [],
+      "market": "US",
+      "summary": "HOLD：維持現有0050持倉及現金，不新增委託。聯準會利率決議與記者會構成短期事件風險，等待政策及價格重新定錨。",
+      "details": [
+        "正式帳本現金85385元，0050持有150股，市值13567.5元，合計98952.5元，累計損益-1047.5元。",
+        "VTI前次356美元限價買入1股已EXPIRED，並未成交；帳本無PENDING委託。",
+        "美股核心配置仍未建立，但不因目標權重強制追價；本次等待政策訊息及更新報價。"
+      ],
+      "observations": [
+        "03:01查閱GitHub main正式帳本：https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/portfolio.json；0050最近正式估值90.45元，12月9日13:30。",
+        "行情快照2026-12-10 02:38:19，failed為空：https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/market-snapshot.json。",
+        "美股12月9日盤中：VTI 357.59美元(-0.05%)，台北02:38:18；QQQM 268.51美元(+0.37%)，02:38:10；IEMG 71.635美元(+0.41%)，02:38:14；IAU 70.975美元(+0.40%)，02:37:58。Yahoo Finance延遲未保證，非清算價。",
+        "SPX 7249.58(-0.10%)、NDX 26779.666(+0.33%)，02:38左右；VIX 21.63、US10Y 4.973%，02:23左右；USDTWD 33.034，02:38:21。來源：https://finance.yahoo.com/。",
+        "台股已收盤；0050快照90.45元，時間14:30與帳本13:30不同，採帳本正式估值，不視為盤中報價。",
+        "12月9日美東09:33 Schwab報導市場預期升息25基點，並關注Broadcom盤後財報；本次未核實實際利率決議：https://www.schwab.com/learn/story/stock-market-update-open。",
+        "同名inbox查詢404且同次正式帳本讀取成功；Library歷史未見本slot。"
+      ],
+      "risks": [
+        "高殖利率及政策路徑可能壓抑股票估值，美元升值增加台幣買入成本。",
+        "高現金比例可能錯過政策公布後的反彈。",
+        "快照距決策約23分鐘，不能當作即時報價；VIX及殖利率資料更舊。"
+      ],
+      "nextSteps": [
+        "核實FOMC決議、記者會及最新美股官方收盤價。",
+        "檢查VTI及IAU分批配置機會、匯率與現金風控。",
+        "核對網站是否接收本次決策及更新帳本。"
+      ],
+      "confidence": 0.78,
+      "orders": [],
+      "pipeline": {
+        "decisionGenerated": "2026-12-10T03:01:00.000+08:00",
+        "githubFile": "inbox/2026-12-10_0300_US.json",
+        "portfolioIngested": "2026-12-10T03:01:41.851+08:00",
+        "orderSettled": "NO_ORDERS",
+        "ordersTotal": 0,
+        "ordersClosed": 0
+      }
     }
   ],
   "rules": {
@@ -564,7 +611,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-10T02:55:13.050+08:00",
+      "last_updated_at": "2026-12-10T03:01:41.851+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -573,7 +620,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-10T02:55:13.050+08:00",
+      "last_updated_at": "2026-12-10T03:01:41.851+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -582,7 +629,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-10T02:55:13.050+08:00",
+      "last_updated_at": "2026-12-10T03:01:41.851+08:00",
       "license_status": "同上"
     },
     {
@@ -591,7 +638,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-10T02:55:13.050+08:00",
+      "last_updated_at": "2026-12-10T03:01:41.851+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -912,7 +959,7 @@
     {
       "date": "2026-12-10",
       "equityTwd": 98952.5,
-      "asOf": "2026-12-10T02:55:13.050+08:00"
+      "asOf": "2026-12-10T03:01:41.851+08:00"
     }
   ],
   "periodReturns": {
@@ -920,12 +967,10 @@
     "week": -1.3090310676706727,
     "month": null
   },
-  "ledgerVersion": "events:15",
-  "lastRunNotes": [
-    "排程缺漏：尚未收到 2026-12-09 12:50 TW 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）"
-  ],
+  "ledgerVersion": "events:16",
+  "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-10T02:55:13.050+08:00",
+    "checkedAt": "2026-12-10T03:01:41.851+08:00",
     "expected": 12,
     "recorded": 8,
     "missing": [
@@ -951,7 +996,7 @@
         "slot": "2026-12-09 12:50",
         "market": "TW",
         "id": "D-202612091250-TW",
-        "status": "awaiting"
+        "status": "missed"
       }
     ]
   }
