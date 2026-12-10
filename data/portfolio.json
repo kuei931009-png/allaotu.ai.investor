@@ -9,7 +9,7 @@
   "equityTwd": 99050,
   "cumulativePnlTwd": -950,
   "returnPct": -0.95,
-  "todayChangeTwd": 97.5,
+  "todayChangeTwd": 0,
   "maxDrawdownPct": -1.3090310676706727,
   "realizedPnlTwd": 0,
   "unrealizedPnlTwd": -950,
@@ -26,8 +26,8 @@
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
-  "lastRunAt": "2026-12-10T03:01:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-10T17:55:37.465+08:00",
+  "lastRunAt": "2026-12-11T02:55:00.000+08:00",
+  "lastDataUpdateAt": "2026-12-11T02:56:06.563+08:00",
   "nextReviewAt": "2026-12-11T03:00:00+08:00",
   "holdings": [
     {
@@ -546,6 +546,49 @@
         "ordersTotal": 0,
         "ordersClosed": 0
       }
+    },
+    {
+      "id": "D-202612110300-US",
+      "time": "2026-12-11T03:00:00+08:00",
+      "recordedAt": "2026-12-11T02:56:06.563+08:00",
+      "slot": "2026-12-11 03:00",
+      "source": "ChatGPT App",
+      "chatgptLink": null,
+      "title": "美股盤中檢查",
+      "action": "no_trade",
+      "symbols": [],
+      "market": "US",
+      "summary": "HOLD：維持0050及現金，不新增委託。美股與黃金同步急跌，等待風險重新定價。",
+      "details": [
+        "正式帳本現金85385元，0050持有150股、市值13665元，總資產99050元，累計損益-950元；無PENDING委託，VTI前次限價單已EXPIRED。",
+        "聯準會升息後，AI基建融資疑慮及進一步緊縮預期使股票承壓；黃金亦同步下跌，暫不強制建立目標配置。"
+      ],
+      "observations": [
+        "台北02:55讀取GitHub正式帳本：https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/portfolio.json；0050正式估值91.10元，12月10日13:30。",
+        "快照2026-12-11 02:38:17，failed=[]：https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/market-snapshot.json。",
+        "美股12月10日盤中，台北02:38:09 VTI 348.545美元(-2.63%)、QQQM 261.39美元(-2.89%)；02:37:30 IEMG 69.865美元(-3.11%)；02:38:14 IAU 69.81美元(-3.46%)。Yahoo Finance延遲未保證，非清算價。",
+        "SPX 7067.09(-2.63%)、NDX 26073.19(-2.90%)、USDTWD 33.046，均為02:38:17；VIX 25.5、US10Y 4.915%為02:23:16，較舊。台股已收盤，0050快照時間14:30與正式帳本13:30不同，採正式帳本。",
+        "Reuters 12月10日12:28美東時間報導AI融資疑慮與升息預期：https://www.marketscreener.com/news/wall-st-tumbles-as-renewed-ai-fears-jolt-tech-shares-rate-hike-bets-build-ce7850d8db8df224",
+        "同名inbox查詢404且正式帳本讀取成功，Library歷史無本slot；決策生效門檻為03:00。"
+      ],
+      "risks": [
+        "緊縮與AI估值調整可能延續；美元升值提高台幣建倉成本。",
+        "高現金可能錯過急跌後反彈；快照已落後約17分鐘，VIX與殖利率更舊。"
+      ],
+      "nextSteps": [
+        "核對美股官方收盤及VIX變化，重新評估VTI與IAU分批配置。",
+        "確認網站接收本次決策及正式帳本更新。"
+      ],
+      "confidence": 0.78,
+      "orders": [],
+      "pipeline": {
+        "decisionGenerated": "2026-12-11T02:55:00.000+08:00",
+        "githubFile": "inbox/2026-12-11_0300_US.json",
+        "portfolioIngested": "2026-12-11T02:56:06.563+08:00",
+        "orderSettled": "NO_ORDERS",
+        "ordersTotal": 0,
+        "ordersClosed": 0
+      }
     }
   ],
   "rules": {
@@ -611,7 +654,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-10T17:55:37.465+08:00",
+      "last_updated_at": "2026-12-11T02:56:06.563+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -620,7 +663,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-10T17:55:37.465+08:00",
+      "last_updated_at": "2026-12-11T02:56:06.563+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -629,7 +672,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-10T17:55:37.465+08:00",
+      "last_updated_at": "2026-12-11T02:56:06.563+08:00",
       "license_status": "同上"
     },
     {
@@ -638,7 +681,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-10T17:55:37.465+08:00",
+      "last_updated_at": "2026-12-11T02:56:06.563+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -824,6 +867,22 @@
       "asOf": "2026-12-09T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
+    },
+    {
+      "name": "0050",
+      "date": "2026-12-11",
+      "equityTwd": 94014.45,
+      "asOf": "2026-12-10T13:30:00+08:00",
+      "provider": "臺灣證券交易所 STOCK_DAY",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+    },
+    {
+      "name": "VT",
+      "date": "2026-12-11",
+      "equityTwd": 100213.08,
+      "asOf": "2026-12-09T16:00:00-05:00",
+      "provider": "Yahoo Finance 日線",
+      "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
   ],
   "drawdownSnapshots": [
@@ -866,6 +925,10 @@
     {
       "date": "2026-12-10",
       "drawdownPct": -1.2117887597865655
+    },
+    {
+      "date": "2026-12-11",
+      "drawdownPct": -1.2117887597865655
     }
   ],
   "cashRatioSnapshots": [
@@ -907,6 +970,10 @@
     },
     {
       "date": "2026-12-10",
+      "cashPct": 86.2039
+    },
+    {
+      "date": "2026-12-11",
       "cashPct": 86.20393740535083
     }
   ],
@@ -959,20 +1026,23 @@
     {
       "date": "2026-12-10",
       "equityTwd": 99050,
-      "asOf": "2026-12-10T17:55:37.465+08:00"
+      "asOf": "2026-12-10T23:59:59+08:00"
+    },
+    {
+      "date": "2026-12-11",
+      "equityTwd": 99050,
+      "asOf": "2026-12-11T02:56:06.563+08:00"
     }
   ],
   "periodReturns": {
-    "day": 0.09853212399888836,
-    "week": -1.2117887597865655,
+    "day": 0,
+    "week": -0.7962341629525765,
     "month": null
   },
-  "ledgerVersion": "events:16",
-  "lastRunNotes": [
-    "排程缺漏：尚未收到 2026-12-10 12:50 TW 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）"
-  ],
+  "ledgerVersion": "events:17",
+  "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-10T17:55:37.465+08:00",
+    "checkedAt": "2026-12-11T02:56:06.563+08:00",
     "expected": 14,
     "recorded": 9,
     "missing": [
@@ -1004,7 +1074,7 @@
         "slot": "2026-12-10 12:50",
         "market": "TW",
         "id": "D-202612101250-TW",
-        "status": "awaiting"
+        "status": "missed"
       }
     ]
   }
