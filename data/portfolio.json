@@ -4,30 +4,35 @@
   "createdAt": "2026-12-01",
   "currency": "TWD",
   "startingCapitalTwd": 100000,
-  "cashTwd": 85385,
-  "investedTwd": 12922.5,
-  "equityTwd": 98307.5,
-  "cumulativePnlTwd": -1692.5,
-  "returnPct": -1.6925,
-  "todayChangeTwd": 0,
-  "maxDrawdownPct": -1.952326335211689,
+  "cashTwd": 79631.149891,
+  "investedTwd": 18670.596067,
+  "equityTwd": 98301.745958,
+  "cumulativePnlTwd": -1698.2540420000005,
+  "returnPct": -1.6982540420000005,
+  "todayChangeTwd": -5.7540420000004815,
+  "maxDrawdownPct": -1.958065169301352,
   "realizedPnlTwd": 0,
   "unrealizedPnlTwd": -1692.5,
   "totalFeesTwd": 20,
-  "totalFxCostTwd": 0,
+  "totalFxCostTwd": 5.75,
   "marketPnlTwd": {},
   "currencyExposure": [
     {
       "currency": "TWD",
-      "valueTwd": 98307.5,
-      "pct": 100
+      "valueTwd": 92553.32,
+      "pct": 94.15226463988132
+    },
+    {
+      "currency": "USD",
+      "valueTwd": 5748.425958012997,
+      "pct": 5.847735360131901
     }
   ],
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2026-12-12T03:05:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-12T03:25:21.360+08:00",
+  "lastDataUpdateAt": "2026-12-12T05:25:22.466+08:00",
   "nextReviewAt": "2026-12-14T12:50:00+08:00",
   "holdings": [
     {
@@ -48,7 +53,27 @@
       "avgCost": 97.43333333333334,
       "quoteStale": false,
       "returnPct": -11.580567909681834,
-      "weightPct": 13.144978765607913
+      "weightPct": 13.145748200160366
+    },
+    {
+      "market": "US",
+      "symbol": "VTI",
+      "currency": "USD",
+      "quantity": 0.5,
+      "costBasisTwd": 5748.096067,
+      "costBasisNative": 174.190003,
+      "name": "Vanguard Total Stock Market ETF",
+      "assetClass": "ETF",
+      "marketValueTwd": 5748.096067,
+      "unrealizedPnlTwd": 0,
+      "lastPrice": 348.380005,
+      "quoteTimestamp": "2026-12-11T16:00:00-05:00",
+      "quoteProvider": "Yahoo Finance 日線",
+      "quoteSourceUrl": "https://finance.yahoo.com/quote/VTI/history",
+      "avgCost": 348.380006,
+      "quoteStale": false,
+      "returnPct": 0,
+      "weightPct": 5.84739976994499
     }
   ],
   "trades": [
@@ -98,6 +123,55 @@
       "taxesTwd": 0,
       "fxCostTwd": 0,
       "amount": 14595
+    },
+    {
+      "id": "F-O-202612120300-US-1",
+      "type": "FILL",
+      "at": "2026-12-12T05:25:22.468+08:00",
+      "decision_id": "D-202612120300-US",
+      "market": "US",
+      "symbol": "VTI",
+      "name": "Vanguard Total Stock Market ETF",
+      "assetClass": "ETF",
+      "exchange": null,
+      "currency": "USD",
+      "side": "buy",
+      "status": "FILLED_SIMULATED",
+      "planned_quantity": 0.5,
+      "order_type": "LIMIT",
+      "limit_price": 350,
+      "reason": "小額分散台股集中風險，限價低於快照參考價，不追逐反彈。",
+      "chatgpt_price": 350.52,
+      "chatgpt_amount_twd": null,
+      "scheduled_at": null,
+      "started_at": null,
+      "quote_timestamp": "2026-12-10T16:00:00-05:00",
+      "reference_price": 347.48999,
+      "reference_source_url": "https://finance.yahoo.com/quote/VTI/history",
+      "decision_at": "2026-12-12T03:05:00.000+08:00",
+      "order_created_at": "2026-12-12T03:05:00.000+08:00",
+      "estimated_cost_twd": 5739.144675013745,
+      "order_id": "O-202612120300-US-1",
+      "evidence_id": "Q-CLOSE-US-VTI-2026-12-11",
+      "quantity": 0.5,
+      "price": 348.380005,
+      "filled_at": "2026-12-11T16:00:00-05:00",
+      "fx_rate_twd": 32.999001,
+      "fees_twd": 0,
+      "taxes_twd": 0,
+      "fx_cost_twd": 0,
+      "fx_event_id": "FX-O-202612120300-US-1",
+      "cash_after_currency": 0.009997,
+      "position_after_quantity": 0.5,
+      "filled_quantity": 0.5,
+      "fill_price": 348.380005,
+      "fill_quote_timestamp": "2026-12-11T16:00:00-05:00",
+      "provider": "Yahoo Finance 日線",
+      "source_url": "https://finance.yahoo.com/quote/VTI/history",
+      "feesTwd": 0,
+      "taxesTwd": 0,
+      "fxCostTwd": 0,
+      "amount": 174.1900025
     }
   ],
   "orders": [
@@ -129,35 +203,6 @@
       "order_created_at": "2026-12-09T03:04:00.000+08:00",
       "estimated_cost_twd": 11777.238094760934,
       "remaining_quantity": 1
-    },
-    {
-      "id": "O-202612120300-US-1",
-      "type": "ORDER",
-      "at": "2026-12-12T03:05:36.332+08:00",
-      "decision_id": "D-202612120300-US",
-      "market": "US",
-      "symbol": "VTI",
-      "name": "Vanguard Total Stock Market ETF",
-      "assetClass": "ETF",
-      "exchange": null,
-      "currency": "USD",
-      "side": "buy",
-      "status": "PENDING",
-      "planned_quantity": 0.5,
-      "order_type": "LIMIT",
-      "limit_price": 350,
-      "reason": "小額分散台股集中風險，限價低於快照參考價，不追逐反彈。",
-      "chatgpt_price": 350.52,
-      "chatgpt_amount_twd": null,
-      "scheduled_at": null,
-      "started_at": null,
-      "quote_timestamp": "2026-12-10T16:00:00-05:00",
-      "reference_price": 347.48999,
-      "reference_source_url": "https://finance.yahoo.com/quote/VTI/history",
-      "decision_at": "2026-12-12T03:05:00.000+08:00",
-      "order_created_at": "2026-12-12T03:05:00.000+08:00",
-      "estimated_cost_twd": 5739.144675013745,
-      "remaining_quantity": 0.5
     }
   ],
   "journal": [
@@ -703,9 +748,9 @@
         "decisionGenerated": "2026-12-12T03:05:00.000+08:00",
         "githubFile": "inbox/2026-12-12_0300_US.json",
         "portfolioIngested": "2026-12-12T03:05:36.331+08:00",
-        "orderSettled": "PENDING",
+        "orderSettled": "SETTLED",
         "ordersTotal": 1,
-        "ordersClosed": 0
+        "ordersClosed": 1
       }
     }
   ],
@@ -772,7 +817,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-12T03:25:21.360+08:00",
+      "last_updated_at": "2026-12-12T05:25:22.466+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -781,7 +826,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-12T03:25:21.360+08:00",
+      "last_updated_at": "2026-12-12T05:25:22.466+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -790,7 +835,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-12T03:25:21.360+08:00",
+      "last_updated_at": "2026-12-12T05:25:22.466+08:00",
       "license_status": "同上"
     },
     {
@@ -799,7 +844,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-12T03:25:21.360+08:00",
+      "last_updated_at": "2026-12-12T05:25:22.466+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -816,8 +861,8 @@
     },
     {
       "name": "VT",
-      "returnPct": -2.7833,
-      "asOf": "2026-12-10T16:00:00-05:00",
+      "returnPct": -2.7101,
+      "asOf": "2026-12-11T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history",
       "base_date": "2026-11-27",
@@ -1013,8 +1058,8 @@
     {
       "name": "VT",
       "date": "2026-12-12",
-      "equityTwd": 97216.68,
-      "asOf": "2026-12-10T16:00:00-05:00",
+      "equityTwd": 97289.92,
+      "asOf": "2026-12-11T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
@@ -1066,7 +1111,7 @@
     },
     {
       "date": "2026-12-12",
-      "drawdownPct": -1.952326335211689
+      "drawdownPct": -1.958065169301352
     }
   ],
   "cashRatioSnapshots": [
@@ -1116,7 +1161,7 @@
     },
     {
       "date": "2026-12-12",
-      "cashPct": 86.85502123439208
+      "cashPct": 81.00685202989463
     }
   ],
   "snapshots": [
@@ -1177,19 +1222,19 @@
     },
     {
       "date": "2026-12-12",
-      "equityTwd": 98307.5,
-      "asOf": "2026-12-12T03:25:21.360+08:00"
+      "equityTwd": 98301.745958,
+      "asOf": "2026-12-12T05:25:22.466+08:00"
     }
   ],
   "periodReturns": {
-    "day": 0,
-    "week": -1.5398868245780961,
+    "day": -0.005853105815935185,
+    "week": -1.545649799188743,
     "month": null
   },
-  "ledgerVersion": "events:20",
+  "ledgerVersion": "events:23",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-12T03:25:21.360+08:00",
+    "checkedAt": "2026-12-12T05:25:22.466+08:00",
     "expected": 17,
     "recorded": 12,
     "missing": [
