@@ -13,13 +13,13 @@ node scripts/validate-data.mjs
 node --test test/core.test.mjs
 ```
 
-不要直接以 `file://` 開啟，因為瀏覽器需要透過 HTTP 讀取 JSON。此工作區檢查時，8765 的 IPv4 與 IPv6 被兩個不同專案佔用；若沿用 8765，請先確認實際伺服器的工作目錄，避免看到另一個網站。
+不要直接以 `file://` 開啟，因為瀏覽器需要透過 HTTP 讀取 JSON。本機預覽預設讀取 GitHub Pages 已發布的正式 `portfolio.json`，在分頁顯示時每 60 秒重讀；要檢查本機資料，開啟 `http://127.0.0.1:8766/?data=local`。本機伺服器不會自動執行 `git pull`，程式碼與 CSS 修改也需要重新整理頁面。此工作區的 8765 Port 由另一個專案佔用，請使用 8766。
 
 ## 頁面與資料狀態
 
 網站共六個分頁：`#overview`（總覽）、`#portfolio`（投資組合：持股＋交易紀錄）、`#journal`（AI 決策日誌，單筆用 `#journal/<id>`）、`#performance`（績效分析）、`#search`（股價查詢）、`#about`（關於 ORBIT：起源、實驗規則、資料與排程）。分頁內段落可用 `#portfolio/trades`、`#about/rules`、`#about/data` 直接跳到；舊網址 `#holdings`、`#trades`、`#rules`、`#data` 會自動導向新位置。手機底部列放總覽、組合、日誌、績效、查詢，「關於 ORBIT」在頂部次導覽。
 
-目前 `portfolio.json` 只有 2026/12/01 的 **一筆起始快照**，現金 NT$100,000，沒有持倉、交易或 AI 決策。沒有市場價格或同期基準時，頁面顯示空狀態，不畫虛假的歷史曲線。收盤價與匯率已接上證交所與 Yahoo Finance（見「行情來源」）；決策由使用者的 ChatGPT App 產生，登錄到 `inbox/` 後由 GitHub Actions 自動處理並發布（見「自動化與部署」）。使用者可手動重新讀取資料，網站在前景每 60 秒檢查一次 JSON。
+若 `portfolio.json` 只有一筆起始快照，頁面顯示空狀態，不畫虛假的歷史曲線。收盤價與匯率已接上證交所與 Yahoo Finance（見「行情來源」）；決策由使用者的 ChatGPT App 產生，登錄到 `inbox/` 後由 GitHub Actions 自動處理並發布（見「自動化與部署」）。使用者可手動重新讀取資料，網站在前景每 60 秒檢查一次 JSON。
 
 ## 發布資料格式
 

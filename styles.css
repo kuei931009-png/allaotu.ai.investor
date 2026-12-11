@@ -820,6 +820,13 @@ body[data-page="about"] .mobile-subnav{display:none}
       "hero hero pos"
       "ai   ai   ai"}
 }
+@media (min-width:1280px) and (max-width:1439px){
+  .hero-head{flex-wrap:wrap}
+  .range-seg{flex-shrink:0;margin-left:auto}
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi:nth-child(odd){border-left:0;padding-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--line)}
+}
 @media (min-width:900px) and (max-width:1279px){
   .ov-grid{grid-template-areas:
       "hero   hero"
