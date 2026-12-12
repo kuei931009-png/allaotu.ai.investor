@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T09:42:32.622Z",
-  "generatedAtTaipei": "2026-12-12 17:42:32",
+  "generatedAt": "2026-12-12T09:55:05.879Z",
+  "generatedAtTaipei": "2026-12-12 17:55:05",
   "purpose": "供 ChatGPT 決策參考的行情快照。不是成交價：模擬成交一律以決策時間（slot 與 generatedAt 較晚者）之後的第一個官方收盤價結算。",
   "sessionLegend": {
     "intraday": "盤中最新成交價（尚未收盤）",
@@ -25,7 +25,7 @@
       "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
       "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
       "lastClose": {
-        "date": "2026-12-10",
+        "date": null,
         "price": 91.1
       }
     },
@@ -130,7 +130,7 @@
       "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
       "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
       "lastClose": {
-        "date": "2026-12-10",
+        "date": null,
         "price": 205.65
       }
     },
@@ -193,7 +193,7 @@
       "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
       "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
       "lastClose": {
-        "date": "2026-12-10",
+        "date": null,
         "price": 38.88
       }
     },
