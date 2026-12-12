@@ -4,15 +4,15 @@
   "createdAt": "2026-12-01",
   "currency": "TWD",
   "startingCapitalTwd": 100000,
-  "cashTwd": 79631.149891,
-  "investedTwd": 18670.596067,
-  "equityTwd": 98301.745958,
-  "cumulativePnlTwd": -1698.2540420000005,
-  "returnPct": -1.6982540420000005,
-  "todayChangeTwd": -5.7540420000004815,
-  "maxDrawdownPct": -1.958065169301352,
+  "cashTwd": 79631.150267,
+  "investedTwd": 18677.145088,
+  "equityTwd": 98308.295355,
+  "cumulativePnlTwd": -1691.7046450000053,
+  "returnPct": -1.6917046450000053,
+  "todayChangeTwd": 0.7953549999947427,
+  "maxDrawdownPct": -1.952326335211689,
   "realizedPnlTwd": 0,
-  "unrealizedPnlTwd": -1692.5,
+  "unrealizedPnlTwd": -1685.950979,
   "totalFeesTwd": 20,
   "totalFxCostTwd": 5.75,
   "marketPnlTwd": {},
@@ -20,19 +20,19 @@
     {
       "currency": "TWD",
       "valueTwd": 92553.32,
-      "pct": 94.15226463988132
+      "pct": 94.14599212180593
     },
     {
       "currency": "USD",
-      "valueTwd": 5748.425958012997,
-      "pct": 5.847735360131901
+      "valueTwd": 5754.9753548702065,
+      "pct": 5.854007878062048
     }
   ],
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2026-12-12T03:05:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-12T05:56:05.036+08:00",
+  "lastDataUpdateAt": "2026-12-12T08:24:58.154+08:00",
   "nextReviewAt": "2026-12-14T12:50:00+08:00",
   "holdings": [
     {
@@ -53,7 +53,7 @@
       "avgCost": 97.43333333333334,
       "quoteStale": false,
       "returnPct": -11.580567909681834,
-      "weightPct": 13.145748200160366
+      "weightPct": 13.144872417262148
     },
     {
       "market": "US",
@@ -64,16 +64,16 @@
       "costBasisNative": 174.190003,
       "name": "Vanguard Total Stock Market ETF",
       "assetClass": "ETF",
-      "marketValueTwd": 5748.096067,
-      "unrealizedPnlTwd": 0,
+      "marketValueTwd": 5754.645088,
+      "unrealizedPnlTwd": 6.549021,
       "lastPrice": 348.380005,
       "quoteTimestamp": "2026-12-11T16:00:00-05:00",
       "quoteProvider": "Yahoo Finance 日線",
       "quoteSourceUrl": "https://finance.yahoo.com/quote/VTI/history",
       "avgCost": 348.380006,
       "quoteStale": false,
-      "returnPct": 0,
-      "weightPct": 5.84739976994499
+      "returnPct": 0.11393374299358243,
+      "weightPct": 5.853671927907473
     }
   ],
   "trades": [
@@ -817,7 +817,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-12T05:56:05.036+08:00",
+      "last_updated_at": "2026-12-12T08:24:58.154+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -826,7 +826,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-12T05:56:05.036+08:00",
+      "last_updated_at": "2026-12-12T08:24:58.154+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -835,7 +835,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-12T05:56:05.036+08:00",
+      "last_updated_at": "2026-12-12T08:24:58.154+08:00",
       "license_status": "同上"
     },
     {
@@ -844,7 +844,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-12T05:56:05.036+08:00",
+      "last_updated_at": "2026-12-12T08:24:58.154+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -1111,7 +1111,7 @@
     },
     {
       "date": "2026-12-12",
-      "drawdownPct": -1.958065169301352
+      "drawdownPct": -1.951533082331826
     }
   ],
   "cashRatioSnapshots": [
@@ -1161,7 +1161,7 @@
     },
     {
       "date": "2026-12-12",
-      "cashPct": 81.00685202989463
+      "cashPct": 81.0014556548304
     }
   ],
   "snapshots": [
@@ -1222,19 +1222,19 @@
     },
     {
       "date": "2026-12-12",
-      "equityTwd": 98301.745958,
-      "asOf": "2026-12-12T05:56:05.036+08:00"
+      "equityTwd": 98308.295355,
+      "asOf": "2026-12-12T08:24:58.154+08:00"
     }
   ],
   "periodReturns": {
-    "day": -0.005853105815935185,
-    "week": -1.545649799188743,
+    "day": 0.0008090481397601838,
+    "week": -1.5390902348640445,
     "month": null
   },
   "ledgerVersion": "events:23",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-12T05:56:05.036+08:00",
+    "checkedAt": "2026-12-12T08:24:58.154+08:00",
     "expected": 17,
     "recorded": 12,
     "missing": [
