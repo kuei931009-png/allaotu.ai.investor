@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T20:57:58.811Z",
-  "generatedAtTaipei": "2026-12-15 04:57:58",
+  "generatedAt": "2026-12-14T21:31:23.132Z",
+  "generatedAtTaipei": "2026-12-15 05:31:23",
   "purpose": "供 ChatGPT 決策參考的行情快照。不是成交價：模擬成交一律以決策時間（slot 與 generatedAt 較晚者）之後的第一個官方收盤價結算。",
   "sessionLegend": {
     "intraday": "盤中最新成交價（尚未收盤）",
@@ -35,19 +35,19 @@
       "group": "核心",
       "unit": null,
       "currency": "USD",
-      "price": 345.125,
+      "price": 344.55,
       "previousClose": 348.38,
-      "changePct": -0.93,
-      "priceTime": "2026-12-14T20:57:43.000Z",
-      "priceTimeLocal": "2026-12-14 15:57:43 America/New_York",
-      "priceTimeTaipei": "2026-12-15 04:57:43",
-      "session": "intraday",
+      "changePct": -1.1,
+      "priceTime": "2026-12-14T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-14 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-15 05:00:00",
+      "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/VTI/history",
       "lastClose": {
-        "date": "2026-12-11",
-        "price": 348.380005
+        "date": "2026-12-14",
+        "price": 344.549988
       }
     },
     {
@@ -56,19 +56,19 @@
       "group": "核心",
       "unit": null,
       "currency": "USD",
-      "price": 260.62,
+      "price": 260.22,
       "previousClose": 263.72,
-      "changePct": -1.18,
-      "priceTime": "2026-12-14T20:57:58.000Z",
-      "priceTimeLocal": "2026-12-14 15:57:58 America/New_York",
-      "priceTimeTaipei": "2026-12-15 04:57:58",
-      "session": "intraday",
+      "changePct": -1.33,
+      "priceTime": "2026-12-14T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-14 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-15 05:00:00",
+      "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/QQQM/history",
       "lastClose": {
-        "date": "2026-12-11",
-        "price": 263.720001
+        "date": "2026-12-14",
+        "price": 260.220001
       }
     },
     {
@@ -77,19 +77,19 @@
       "group": "核心",
       "unit": null,
       "currency": "USD",
-      "price": 69.075,
+      "price": 69.02,
       "previousClose": 70.04,
-      "changePct": -1.38,
-      "priceTime": "2026-12-14T20:57:44.000Z",
-      "priceTimeLocal": "2026-12-14 15:57:44 America/New_York",
-      "priceTimeTaipei": "2026-12-15 04:57:44",
-      "session": "intraday",
+      "changePct": -1.46,
+      "priceTime": "2026-12-14T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-14 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-15 05:00:00",
+      "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/IEMG/history",
       "lastClose": {
-        "date": "2026-12-11",
-        "price": 70.040001
+        "date": "2026-12-14",
+        "price": 69.019997
       }
     },
     {
@@ -98,19 +98,19 @@
       "group": "核心",
       "unit": null,
       "currency": "USD",
-      "price": 68.785,
+      "price": 68.77,
       "previousClose": 69.88,
-      "changePct": -1.57,
-      "priceTime": "2026-12-14T20:57:43.000Z",
-      "priceTimeLocal": "2026-12-14 15:57:43 America/New_York",
-      "priceTimeTaipei": "2026-12-15 04:57:43",
-      "session": "intraday",
+      "changePct": -1.59,
+      "priceTime": "2026-12-14T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-14 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-15 05:00:00",
+      "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/IAU/history",
       "lastClose": {
-        "date": "2026-12-11",
-        "price": 69.879997
+        "date": "2026-12-14",
+        "price": 68.769997
       }
     },
     {
@@ -140,19 +140,19 @@
       "group": "觀察",
       "unit": null,
       "currency": "USD",
-      "price": 144.84,
+      "price": 144.65,
       "previousClose": 146.11,
-      "changePct": -0.87,
-      "priceTime": "2026-12-14T20:57:41.000Z",
-      "priceTimeLocal": "2026-12-14 15:57:41 America/New_York",
-      "priceTimeTaipei": "2026-12-15 04:57:41",
-      "session": "intraday",
+      "changePct": -1,
+      "priceTime": "2026-12-14T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-14 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-15 05:00:00",
+      "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/VT/history",
       "lastClose": {
-        "date": "2026-12-11",
-        "price": 146.110001
+        "date": "2026-12-14",
+        "price": 144.649994
       }
     },
     {
@@ -164,16 +164,16 @@
       "price": 335.36,
       "previousClose": 340.79,
       "changePct": -1.59,
-      "priceTime": "2026-12-14T20:57:45.000Z",
-      "priceTimeLocal": "2026-12-14 15:57:45 America/New_York",
-      "priceTimeTaipei": "2026-12-15 04:57:45",
-      "session": "intraday",
+      "priceTime": "2026-12-14T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-14 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-15 05:00:00",
+      "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/GLD/history",
       "lastClose": {
-        "date": "2026-12-11",
-        "price": 340.790009
+        "date": "2026-12-14",
+        "price": 335.359985
       }
     },
     {
@@ -224,19 +224,19 @@
       "group": "指標",
       "unit": null,
       "currency": "USD",
-      "price": 6996.37,
+      "price": 6984.58,
       "previousClose": 7066.1699,
-      "changePct": -0.99,
-      "priceTime": "2026-12-14T20:57:54.000Z",
-      "priceTimeLocal": "2026-12-14 15:57:54 America/New_York",
-      "priceTimeTaipei": "2026-12-15 04:57:54",
-      "session": "intraday",
+      "changePct": -1.15,
+      "priceTime": "2026-12-14T21:20:01.000Z",
+      "priceTimeLocal": "2026-12-14 16:20:01 America/New_York",
+      "priceTimeTaipei": "2026-12-15 05:20:01",
+      "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EGSPC/history",
       "lastClose": {
-        "date": "2026-12-11",
-        "price": 7066.169922
+        "date": "2026-12-14",
+        "price": 6984.580078
       }
     },
     {
@@ -245,19 +245,19 @@
       "group": "指標",
       "unit": null,
       "currency": "USD",
-      "price": 25994.156,
+      "price": 25951.63,
       "previousClose": 26312.8496,
-      "changePct": -1.21,
-      "priceTime": "2026-12-14T20:57:56.000Z",
-      "priceTimeLocal": "2026-12-14 15:57:56 America/New_York",
-      "priceTimeTaipei": "2026-12-15 04:57:56",
-      "session": "intraday",
+      "changePct": -1.37,
+      "priceTime": "2026-12-14T21:31:21.000Z",
+      "priceTimeLocal": "2026-12-14 16:31:21 America/New_York",
+      "priceTimeTaipei": "2026-12-15 05:31:21",
+      "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/%5ENDX/history",
       "lastClose": {
-        "date": "2026-12-11",
-        "price": 26312.849609
+        "date": "2026-12-14",
+        "price": 25951.630859
       }
     },
     {
@@ -266,12 +266,12 @@
       "group": "指標",
       "unit": null,
       "currency": "USD",
-      "price": 24.23,
+      "price": 24.61,
       "previousClose": 23.25,
-      "changePct": 4.22,
-      "priceTime": "2026-12-14T20:42:46.000Z",
-      "priceTimeLocal": "2026-12-14 14:42:46 America/Chicago",
-      "priceTimeTaipei": "2026-12-15 04:42:46",
+      "changePct": 5.85,
+      "priceTime": "2026-12-14T21:15:01.000Z",
+      "priceTimeLocal": "2026-12-14 15:15:01 America/Chicago",
+      "priceTimeTaipei": "2026-12-15 05:15:01",
       "session": "intraday",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
@@ -308,12 +308,12 @@
       "group": "匯率",
       "unit": null,
       "currency": "TWD",
-      "price": 33.059,
+      "price": 33.064,
       "previousClose": 33.0366,
-      "changePct": 0.07,
-      "priceTime": "2026-12-14T20:56:38.000Z",
-      "priceTimeLocal": "2026-12-14 20:56:38 Europe/London",
-      "priceTimeTaipei": "2026-12-15 04:56:38",
+      "changePct": 0.08,
+      "priceTime": "2026-12-14T21:31:22.000Z",
+      "priceTimeLocal": "2026-12-14 21:31:22 Europe/London",
+      "priceTimeTaipei": "2026-12-15 05:31:22",
       "session": "intraday",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
