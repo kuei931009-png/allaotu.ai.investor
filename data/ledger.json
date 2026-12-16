@@ -1059,6 +1059,32 @@
       "decision_at": "2026-12-17T03:02:00.000+08:00",
       "order_created_at": "2026-12-17T03:02:00.000+08:00",
       "estimated_cost_twd": 4603.816261044
+    },
+    {
+      "id": "Q-CLOSE-US-IAU-2026-12-16",
+      "type": "QUOTE",
+      "kind": "CLOSE",
+      "at": "2026-12-17T05:25:26.698+08:00",
+      "market": "US",
+      "symbol": "IAU",
+      "currency": "USD",
+      "trading_date": "2026-12-16",
+      "timestamp": "2026-12-16T16:00:00-05:00",
+      "observed_at": "2026-12-17T05:25:26.698+08:00",
+      "price": 68.730003,
+      "volume": 5207437,
+      "provider": "Yahoo Finance 日線",
+      "source_url": "https://finance.yahoo.com/quote/IAU/history"
+    },
+    {
+      "id": "O-202612170300-US-1-EXPIRED",
+      "type": "ORDER_STATUS",
+      "at": "2026-12-17T05:25:26.699+08:00",
+      "order_id": "O-202612170300-US-1",
+      "status": "EXPIRED",
+      "reasons": [
+        "收盤價 68.730003 未達限價 67.5，委託失效"
+      ]
     }
   ]
 }
