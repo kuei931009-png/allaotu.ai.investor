@@ -32,8 +32,8 @@
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2026-12-18T02:57:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-18T02:58:05.609+08:00",
-  "nextReviewAt": "2026-12-18T03:00:00+08:00",
+  "lastDataUpdateAt": "2026-12-18T03:25:23.005+08:00",
+  "nextReviewAt": "2026-12-18T12:50:00+08:00",
   "holdings": [
     {
       "market": "TW",
@@ -1198,7 +1198,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-18T02:58:05.609+08:00",
+      "last_updated_at": "2026-12-18T03:25:23.005+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1207,7 +1207,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-18T02:58:05.609+08:00",
+      "last_updated_at": "2026-12-18T03:25:23.005+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1216,7 +1216,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-18T02:58:05.609+08:00",
+      "last_updated_at": "2026-12-18T03:25:23.005+08:00",
       "license_status": "同上"
     },
     {
@@ -1225,7 +1225,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-18T02:58:05.609+08:00",
+      "last_updated_at": "2026-12-18T03:25:23.005+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -1778,7 +1778,7 @@
     {
       "date": "2026-12-18",
       "equityTwd": 98814.542677,
-      "asOf": "2026-12-18T02:58:05.609+08:00"
+      "asOf": "2026-12-18T03:25:23.005+08:00"
     }
   ],
   "periodReturns": {
@@ -1789,9 +1789,9 @@
   "ledgerVersion": "events:36",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-18T02:58:05.609+08:00",
-    "expected": 24,
-    "recorded": 18,
+    "checkedAt": "2026-12-18T03:25:23.005+08:00",
+    "expected": 25,
+    "recorded": 19,
     "missing": [
       {
         "slot": "2026-12-04 03:00",
