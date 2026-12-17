@@ -5,14 +5,14 @@
   "currency": "TWD",
   "startingCapitalTwd": 100000,
   "cashTwd": 79631.15094,
-  "investedTwd": 18665.891737,
-  "equityTwd": 98297.042677,
-  "cumulativePnlTwd": -1702.957322999995,
-  "returnPct": -1.702957322999995,
-  "todayChangeTwd": 67.31267700000899,
+  "investedTwd": 18606.966843,
+  "equityTwd": 98238.117783,
+  "cumulativePnlTwd": -1761.8822170000058,
+  "returnPct": -1.7618822170000057,
+  "todayChangeTwd": 8.387782999998308,
   "maxDrawdownPct": -2.185338852042093,
   "realizedPnlTwd": 0,
-  "unrealizedPnlTwd": -1697.20433,
+  "unrealizedPnlTwd": -1756.129224,
   "totalFeesTwd": 20,
   "totalFxCostTwd": 5.75,
   "marketPnlTwd": {},
@@ -20,19 +20,19 @@
     {
       "currency": "TWD",
       "valueTwd": 92605.82,
-      "pct": 94.21017914475705
+      "pct": 94.26668801264975
     },
     {
       "currency": "USD",
-      "valueTwd": 5691.222676698297,
-      "pct": 5.789820854936011
+      "valueTwd": 5632.297782698297,
+      "pct": 5.733311987043139
     }
   ],
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2026-12-17T03:02:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-17T08:58:28.473+08:00",
+  "lastDataUpdateAt": "2026-12-17T09:53:36.597+08:00",
   "nextReviewAt": "2026-12-17T12:50:00+08:00",
   "holdings": [
     {
@@ -53,7 +53,7 @@
       "avgCost": 97.43333333333334,
       "quoteStale": false,
       "returnPct": -11.22134793020869,
-      "weightPct": 13.199786734821016
+      "weightPct": 13.20770419142264
     },
     {
       "market": "US",
@@ -64,16 +64,16 @@
       "costBasisNative": 174.190003,
       "name": "Vanguard Total Stock Market ETF",
       "assetClass": "ETF",
-      "marketValueTwd": 5690.891737,
-      "unrealizedPnlTwd": -57.20433,
-      "lastPrice": 343.820007,
-      "quoteTimestamp": "2026-12-16T16:00:00-05:00",
+      "marketValueTwd": 5631.966843,
+      "unrealizedPnlTwd": -116.129224,
+      "lastPrice": 340.26001,
+      "quoteTimestamp": "2026-12-15T16:00:00-05:00",
       "quoteProvider": "Yahoo Finance 日線",
       "quoteSourceUrl": "https://finance.yahoo.com/quote/VTI/history",
       "avgCost": 348.380006,
-      "quoteStale": false,
-      "returnPct": -0.9951874382965143,
-      "weightPct": 5.789484181838547
+      "quoteStale": true,
+      "returnPct": -2.0203076400671436,
+      "weightPct": 5.732975112003424
     }
   ],
   "trades": [
@@ -1107,7 +1107,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-17T08:58:28.473+08:00",
+      "last_updated_at": "2026-12-17T09:53:36.597+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1116,7 +1116,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-17T08:58:28.473+08:00",
+      "last_updated_at": "2026-12-17T09:53:36.597+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1125,7 +1125,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-17T08:58:28.473+08:00",
+      "last_updated_at": "2026-12-17T09:53:36.597+08:00",
       "license_status": "同上"
     },
     {
@@ -1134,7 +1134,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-17T08:58:28.473+08:00",
+      "last_updated_at": "2026-12-17T09:53:36.597+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -1151,8 +1151,8 @@
     },
     {
       "name": "VT",
-      "returnPct": -4.0218,
-      "asOf": "2026-12-16T16:00:00-05:00",
+      "returnPct": -4.8409,
+      "asOf": "2026-12-15T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history",
       "base_date": "2026-11-27",
@@ -1428,8 +1428,8 @@
     {
       "name": "VT",
       "date": "2026-12-17",
-      "equityTwd": 95978.16,
-      "asOf": "2026-12-16T16:00:00-05:00",
+      "equityTwd": 95159.15,
+      "asOf": "2026-12-15T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
@@ -1501,7 +1501,7 @@
     },
     {
       "date": "2026-12-17",
-      "drawdownPct": -1.9627560195481923
+      "drawdownPct": -2.021525175285499
     }
   ],
   "cashRatioSnapshots": [
@@ -1571,7 +1571,7 @@
     },
     {
       "date": "2026-12-17",
-      "cashPct": 81.01072908334044
+      "cashPct": 81.05932069657395
     }
   ],
   "snapshots": [
@@ -1657,19 +1657,19 @@
     },
     {
       "date": "2026-12-17",
-      "equityTwd": 98297.042677,
-      "asOf": "2026-12-17T08:58:28.473+08:00"
+      "equityTwd": 98238.117783,
+      "asOf": "2026-12-17T09:53:36.597+08:00"
     }
   ],
   "periodReturns": {
-    "day": 0.06852576811522233,
-    "week": -0.7601790237253863,
+    "day": 0.0085389453885278,
+    "week": -0.8196690731953618,
     "month": null
   },
   "ledgerVersion": "events:34",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-17T08:58:28.473+08:00",
+    "checkedAt": "2026-12-17T09:53:36.597+08:00",
     "expected": 23,
     "recorded": 17,
     "missing": [
