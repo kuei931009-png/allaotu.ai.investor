@@ -5,35 +5,35 @@
   "currency": "TWD",
   "startingCapitalTwd": 100000,
   "cashTwd": 79631.150571,
-  "investedTwd": 19357.097814,
-  "equityTwd": 98988.248385,
-  "cumulativePnlTwd": -1011.751615000001,
-  "returnPct": -1.011751615000001,
-  "todayChangeTwd": 173.70838500000536,
+  "investedTwd": 19364.597814,
+  "equityTwd": 98995.748385,
+  "cumulativePnlTwd": -1004.251615000001,
+  "returnPct": -1.004251615000001,
+  "todayChangeTwd": 181.20838500000536,
   "maxDrawdownPct": -2.185338852042093,
   "realizedPnlTwd": 0,
-  "unrealizedPnlTwd": -1005.998253,
+  "unrealizedPnlTwd": -998.498253,
   "totalFeesTwd": 20,
   "totalFxCostTwd": 5.75,
   "marketPnlTwd": {},
   "currencyExposure": [
     {
       "currency": "TWD",
-      "valueTwd": 93123.32,
-      "pct": 94.0751266128185
+      "valueTwd": 93130.82,
+      "pct": 94.07557548614011
     },
     {
       "currency": "USD",
       "valueTwd": 5864.928384808997,
-      "pct": 5.924873386988559
+      "pct": 5.9244245136669536
     }
   ],
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2026-12-18T12:48:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-18T12:48:39.963+08:00",
-  "nextReviewAt": "2026-12-18T12:50:00+08:00",
+  "lastDataUpdateAt": "2026-12-18T15:16:20.374+08:00",
+  "nextReviewAt": "2026-12-19T03:00:00+08:00",
   "holdings": [
     {
       "market": "TW",
@@ -44,16 +44,16 @@
       "costBasisNative": 14615,
       "name": "元大台灣50",
       "assetClass": "ETF",
-      "marketValueTwd": 13492.5,
-      "unrealizedPnlTwd": -1122.5,
-      "lastPrice": 89.95,
-      "quoteTimestamp": "2026-12-17T13:30:00+08:00",
+      "marketValueTwd": 13500,
+      "unrealizedPnlTwd": -1115,
+      "lastPrice": 90,
+      "quoteTimestamp": "2026-12-18T13:30:00+08:00",
       "quoteProvider": "臺灣證券交易所 STOCK_DAY",
       "quoteSourceUrl": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json",
       "avgCost": 97.43333333333334,
       "quoteStale": false,
-      "returnPct": -7.680465275401985,
-      "weightPct": 13.630405851331906
+      "returnPct": -7.62914813547725,
+      "weightPct": 13.636949283415431
     },
     {
       "market": "US",
@@ -73,7 +73,7 @@
       "avgCost": 348.380006,
       "quoteStale": false,
       "returnPct": 2.026788446853562,
-      "weightPct": 5.9245394374396065
+      "weightPct": 5.924090589418296
     }
   ],
   "trades": [
@@ -1244,7 +1244,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-18T12:48:39.963+08:00",
+      "last_updated_at": "2026-12-18T15:16:20.374+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1253,7 +1253,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-18T12:48:39.963+08:00",
+      "last_updated_at": "2026-12-18T15:16:20.374+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1262,7 +1262,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-18T12:48:39.963+08:00",
+      "last_updated_at": "2026-12-18T15:16:20.374+08:00",
       "license_status": "同上"
     },
     {
@@ -1271,15 +1271,15 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-18T12:48:39.963+08:00",
+      "last_updated_at": "2026-12-18T15:16:20.374+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
   "benchmarks": [
     {
       "name": "0050",
-      "returnPct": -7.1723,
-      "asOf": "2026-12-17T13:30:00+08:00",
+      "returnPct": -7.1207,
+      "asOf": "2026-12-18T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json",
       "base_date": "2026-11-30",
@@ -1573,8 +1573,8 @@
     {
       "name": "0050",
       "date": "2026-12-18",
-      "equityTwd": 92827.66,
-      "asOf": "2026-12-17T13:30:00+08:00",
+      "equityTwd": 92879.26,
+      "asOf": "2026-12-18T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
     },
@@ -1658,7 +1658,7 @@
     },
     {
       "date": "2026-12-18",
-      "drawdownPct": -1.273377165511396
+      "drawdownPct": -1.2658969879818491
     }
   ],
   "cashRatioSnapshots": [
@@ -1732,7 +1732,7 @@
     },
     {
       "date": "2026-12-18",
-      "cashPct": 80.4450547112285
+      "cashPct": 80.43896012716628
     }
   ],
   "snapshots": [
@@ -1823,21 +1823,21 @@
     },
     {
       "date": "2026-12-18",
-      "equityTwd": 98988.248385,
-      "asOf": "2026-12-18T12:48:39.963+08:00"
+      "equityTwd": 98995.748385,
+      "asOf": "2026-12-18T15:16:20.374+08:00"
     }
   ],
   "periodReturns": {
-    "day": 0.1757923327882773,
-    "week": 0.6924684128881305,
+    "day": 0.18338230891932036,
+    "week": 0.7000975357933006,
     "month": null
   },
   "ledgerVersion": "events:37",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-18T12:48:39.963+08:00",
-    "expected": 25,
-    "recorded": 19,
+    "checkedAt": "2026-12-18T15:16:20.374+08:00",
+    "expected": 26,
+    "recorded": 20,
     "missing": [
       {
         "slot": "2026-12-04 03:00",
