@@ -31,8 +31,8 @@
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
-  "lastRunAt": "2026-12-18T02:57:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-18T08:56:43.754+08:00",
+  "lastRunAt": "2026-12-18T12:48:00.000+08:00",
+  "lastDataUpdateAt": "2026-12-18T12:48:39.963+08:00",
   "nextReviewAt": "2026-12-18T12:50:00+08:00",
   "holdings": [
     {
@@ -1133,6 +1133,52 @@
         "ordersTotal": 0,
         "ordersClosed": 0
       }
+    },
+    {
+      "id": "D-202612181250-TW",
+      "time": "2026-12-18T12:50:00+08:00",
+      "recordedAt": "2026-12-18T12:48:39.963+08:00",
+      "slot": "2026-12-18 12:50",
+      "source": "ChatGPT App",
+      "chatgptLink": null,
+      "title": "台股收盤前檢查",
+      "action": "no_trade",
+      "symbols": [],
+      "market": "TW",
+      "summary": "台股延續反彈，但0050盤中漲幅落後大盤，美光盤後回落且利率風險仍高。本次維持持倉，不新增委託。",
+      "details": [
+        "正式帳本確認0050持有150股、VTI持有0.5股，現金79631.15元，無待成交委託；兩筆IAU限價單均已失效。",
+        "美股反彈改善風險情緒，但台股昨日已大漲3.80%，今日0050延遲報價持平，暫不追逐反彈或攤平。",
+        "維持現金約80.45%，接受短期踏空風險，等待更明確的價格與資金流向訊號。"
+      ],
+      "observations": [
+        "台北12月18日12:48讀取GitHub正式帳本，最後更新08:56:43；總資產98988.25元，累計報酬-1.0118%，最大回撤-2.1853%，已實現損益0元，未實現損益-1006.00元。0050估值89.95元為12月17日收盤，VTI 354.71美元為12月17日美東收盤。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/portfolio.json",
+        "快照12月18日12:38:20，failed=[]；0050 89.95元(0%)於12:18:21，006208 202.20元(+0.02%)於12:18:17，00635U 37.57元(-0.24%)於12:17:04，均為延遲不保證盤中報價；TAIEX 38473.21(+0.54%)於12:38:15，USD/TWD 33.116於12:38:22。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/market-snapshot.json",
+        "VTI 354.71美元(+3.17%)、QQQM 274.84美元(+4.50%)、IEMG 70.14美元(+3.01%)、IAU 69.57美元(+1.22%)均為台北12月18日05:00的已收盤報價，非新一輪美股盤中價；US10Y 4.971%於03:59:55，VIX 20.38於05:15:01。快照不作清算依據。",
+        "Reuters 12月17日美東盤後報導S&P 500漲3.19%、Nasdaq漲4.14%、費半漲8.7%，美光財報後盤後跌約5%。https://www.reuters.com/business/wall-st-futures-rise-chips-extend-rally-micron-results-awaited-2026-12-17/",
+        "中央社12月17日17:03報導台股收38267.23點、漲3.80%。https://focustaiwan.tw/business/202612170015",
+        "依12:47啟動時間推定12:50 TW有效時段；正式帳本可讀且同名檔查詢404，Library歷史18筆無本次slot。生效門檻12:50。"
+      ],
+      "risks": [
+        "高現金配置可能錯過持續反彈。",
+        "半導體集中、出口政策與高殖利率仍可能引發回撤。",
+        "台股ETF報價距決策約30分鐘，不能視為即時或官方收盤價。"
+      ],
+      "nextSteps": [
+        "核對本次決策入帳與台股官方收盤價。",
+        "下次美股時段重新評估IAU及VTI分批配置，追蹤美光財報後市場反應。",
+        "更新0050與VT基準比較，核對匯率及現金配置。"
+      ],
+      "confidence": 0.76,
+      "orders": [],
+      "pipeline": {
+        "decisionGenerated": "2026-12-18T12:48:00.000+08:00",
+        "githubFile": "inbox/2026-12-18_1250_TW.json",
+        "portfolioIngested": "2026-12-18T12:48:39.963+08:00",
+        "orderSettled": "NO_ORDERS",
+        "ordersTotal": 0,
+        "ordersClosed": 0
+      }
     }
   ],
   "rules": {
@@ -1198,7 +1244,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-18T08:56:43.754+08:00",
+      "last_updated_at": "2026-12-18T12:48:39.963+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1207,7 +1253,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-18T08:56:43.754+08:00",
+      "last_updated_at": "2026-12-18T12:48:39.963+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1216,7 +1262,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-18T08:56:43.754+08:00",
+      "last_updated_at": "2026-12-18T12:48:39.963+08:00",
       "license_status": "同上"
     },
     {
@@ -1225,7 +1271,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-18T08:56:43.754+08:00",
+      "last_updated_at": "2026-12-18T12:48:39.963+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -1778,7 +1824,7 @@
     {
       "date": "2026-12-18",
       "equityTwd": 98988.248385,
-      "asOf": "2026-12-18T08:56:43.754+08:00"
+      "asOf": "2026-12-18T12:48:39.963+08:00"
     }
   ],
   "periodReturns": {
@@ -1786,10 +1832,10 @@
     "week": 0.6924684128881305,
     "month": null
   },
-  "ledgerVersion": "events:36",
+  "ledgerVersion": "events:37",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-18T08:56:43.754+08:00",
+    "checkedAt": "2026-12-18T12:48:39.963+08:00",
     "expected": 25,
     "recorded": 19,
     "missing": [
