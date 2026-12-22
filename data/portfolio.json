@@ -5,14 +5,14 @@
   "currency": "TWD",
   "startingCapitalTwd": 100000,
   "cashTwd": 75128.510099,
-  "investedTwd": 24463.094655,
-  "equityTwd": 99591.604754,
-  "cumulativePnlTwd": -408.39524600000004,
-  "returnPct": -0.40839524600000005,
-  "todayChangeTwd": 33.46475400000054,
+  "investedTwd": 24461.60505,
+  "equityTwd": 99590.115149,
+  "cumulativePnlTwd": -409.88485099999525,
+  "returnPct": -0.4098848509999953,
+  "todayChangeTwd": 31.97514900000533,
   "maxDrawdownPct": -2.185338852042093,
   "realizedPnlTwd": 0,
-  "unrealizedPnlTwd": -398.141723,
+  "unrealizedPnlTwd": -399.631328,
   "totalFeesTwd": 20,
   "totalFxCostTwd": 10.25,
   "marketPnlTwd": {},
@@ -20,19 +20,19 @@
     {
       "currency": "TWD",
       "valueTwd": 89101.01,
-      "pct": 89.46638646910782
+      "pct": 89.46772464987423
     },
     {
       "currency": "USD",
-      "valueTwd": 10490.594754311405,
-      "pct": 10.533613531204859
+      "valueTwd": 10489.105149311406,
+      "pct": 10.53227535043846
     }
   ],
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2026-12-22T03:01:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-22T09:40:11.171+08:00",
+  "lastDataUpdateAt": "2026-12-22T10:50:20.520+08:00",
   "nextReviewAt": "2026-12-22T12:50:00+08:00",
   "holdings": [
     {
@@ -53,7 +53,7 @@
       "avgCost": 97.43333333333334,
       "quoteStale": false,
       "returnPct": -4.396168320218953,
-      "weightPct": 14.029797024069751
+      "weightPct": 14.030006872765725
     },
     {
       "market": "US",
@@ -64,16 +64,16 @@
       "costBasisNative": 174.190003,
       "name": "Vanguard Total Stock Market ETF",
       "assetClass": "ETF",
-      "marketValueTwd": 5955.373781,
-      "unrealizedPnlTwd": 207.277714,
-      "lastPrice": 359.799988,
-      "quoteTimestamp": "2026-12-18T16:00:00-05:00",
+      "marketValueTwd": 5990.298557,
+      "unrealizedPnlTwd": 242.20249,
+      "lastPrice": 361.910004,
+      "quoteTimestamp": "2026-12-21T16:00:00-05:00",
       "quoteProvider": "Yahoo Finance 日線",
       "quoteSourceUrl": "https://finance.yahoo.com/quote/VTI/history",
       "avgCost": 348.380006,
-      "quoteStale": true,
-      "returnPct": 3.606023830916603,
-      "weightPct": 5.979794979416483
+      "quoteStale": false,
+      "returnPct": 4.213612423607394,
+      "weightPct": 6.014952937887179
     },
     {
       "market": "US",
@@ -84,16 +84,16 @@
       "costBasisNative": 135.899994,
       "name": "iShares Gold Trust",
       "assetClass": "黃金 ETF",
-      "marketValueTwd": 4535.220874,
-      "unrealizedPnlTwd": 37.080563,
-      "lastPrice": 68.5,
-      "quoteTimestamp": "2026-12-18T16:00:00-05:00",
+      "marketValueTwd": 4498.806493,
+      "unrealizedPnlTwd": 0.666182,
+      "lastPrice": 67.949997,
+      "quoteTimestamp": "2026-12-21T16:00:00-05:00",
       "quoteProvider": "Yahoo Finance 日線",
       "quoteSourceUrl": "https://finance.yahoo.com/quote/IAU/history",
       "avgCost": 67.949997,
-      "quoteStale": true,
-      "returnPct": 0.824353186789686,
-      "weightPct": 4.553818452069724
+      "quoteStale": false,
+      "returnPct": 0.014810164955745863,
+      "weightPct": 4.517322312831137
     }
   ],
   "trades": [
@@ -1484,7 +1484,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-22T09:40:11.171+08:00",
+      "last_updated_at": "2026-12-22T10:50:20.520+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1493,7 +1493,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-22T09:40:11.171+08:00",
+      "last_updated_at": "2026-12-22T10:50:20.520+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1502,7 +1502,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-22T09:40:11.171+08:00",
+      "last_updated_at": "2026-12-22T10:50:20.520+08:00",
       "license_status": "同上"
     },
     {
@@ -1511,7 +1511,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-22T09:40:11.171+08:00",
+      "last_updated_at": "2026-12-22T10:50:20.520+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -1528,8 +1528,8 @@
     },
     {
       "name": "VT",
-      "returnPct": -1.2918,
-      "asOf": "2026-12-18T16:00:00-05:00",
+      "returnPct": -0.586,
+      "asOf": "2026-12-21T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history",
       "base_date": "2026-11-27",
@@ -1885,8 +1885,8 @@
     {
       "name": "VT",
       "date": "2026-12-22",
-      "equityTwd": 98708.22,
-      "asOf": "2026-12-18T16:00:00-05:00",
+      "equityTwd": 99414.04,
+      "asOf": "2026-12-21T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
@@ -1978,7 +1978,7 @@
     },
     {
       "date": "2026-12-22",
-      "drawdownPct": -0.6716154650177031
+      "drawdownPct": -0.6731011329975517
     }
   ],
   "cashRatioSnapshots": [
@@ -2068,7 +2068,7 @@
     },
     {
       "date": "2026-12-22",
-      "cashPct": 75.43658954444405
+      "cashPct": 75.43771787651596
     }
   ],
   "snapshots": [
@@ -2179,19 +2179,19 @@
     },
     {
       "date": "2026-12-22",
-      "equityTwd": 99591.604754,
-      "asOf": "2026-12-22T09:40:11.171+08:00"
+      "equityTwd": 99590.115149,
+      "asOf": "2026-12-22T10:50:20.520+08:00"
     }
   ],
   "periodReturns": {
-    "day": 0.03361327762852996,
-    "week": 1.5475424330660192,
+    "day": 0.03211706144771822,
+    "week": 1.5460235728436222,
     "month": null
   },
   "ledgerVersion": "events:47",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-22T09:40:11.171+08:00",
+    "checkedAt": "2026-12-22T10:50:20.520+08:00",
     "expected": 29,
     "recorded": 23,
     "missing": [
