@@ -5,35 +5,35 @@
   "currency": "TWD",
   "startingCapitalTwd": 100000,
   "cashTwd": 66403.510099,
-  "investedTwd": 32175.58859,
-  "equityTwd": 98579.098689,
-  "cumulativePnlTwd": -1420.9013109999942,
-  "returnPct": -1.4209013109999942,
-  "todayChangeTwd": 19.57868900000176,
+  "investedTwd": 32796.04412,
+  "equityTwd": 99199.554219,
+  "cumulativePnlTwd": -800.4457810000022,
+  "returnPct": -0.8004457810000022,
+  "todayChangeTwd": 640.0342189999938,
   "maxDrawdownPct": -2.185338852042093,
   "realizedPnlTwd": 0,
-  "unrealizedPnlTwd": -1410.647788,
+  "unrealizedPnlTwd": -790.192258,
   "totalFeesTwd": 40,
   "totalFxCostTwd": 10.25,
   "marketPnlTwd": {},
   "currencyExposure": [
     {
       "currency": "TWD",
-      "valueTwd": 88166.01,
-      "pct": 89.43681893273188
+      "valueTwd": 88716.01,
+      "pct": 89.43186357888688
     },
     {
       "currency": "USD",
-      "valueTwd": 10413.0886892337,
-      "pct": 10.563181067505184
+      "valueTwd": 10483.5442192337,
+      "pct": 10.56813642134871
     }
   ],
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2026-12-23T12:53:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-24T09:46:10.803+08:00",
-  "nextReviewAt": "2026-12-24T12:50:00+08:00",
+  "lastDataUpdateAt": "2026-12-24T15:16:20.671+08:00",
+  "nextReviewAt": "2026-12-25T03:00:00+08:00",
   "holdings": [
     {
       "market": "TW",
@@ -44,16 +44,16 @@
       "costBasisNative": 23340,
       "name": "元大台灣50",
       "assetClass": "ETF",
-      "marketValueTwd": 21762.5,
-      "unrealizedPnlTwd": -1577.5,
-      "lastPrice": 87.05,
-      "quoteTimestamp": "2026-12-23T13:30:00+08:00",
+      "marketValueTwd": 22312.5,
+      "unrealizedPnlTwd": -1027.5,
+      "lastPrice": 89.25,
+      "quoteTimestamp": "2026-12-24T13:30:00+08:00",
       "quoteProvider": "臺灣證券交易所 STOCK_DAY",
       "quoteSourceUrl": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json",
       "avgCost": 93.36,
       "quoteStale": false,
-      "returnPct": -6.758783204798629,
-      "weightPct": 22.07618074157578
+      "returnPct": -4.402313624678663,
+      "weightPct": 22.49254059221006
     },
     {
       "market": "US",
@@ -64,16 +64,16 @@
       "costBasisNative": 174.190003,
       "name": "Vanguard Total Stock Market ETF",
       "assetClass": "ETF",
-      "marketValueTwd": 5939.633196,
-      "unrealizedPnlTwd": 191.537129,
-      "lastPrice": 359.130005,
-      "quoteTimestamp": "2026-12-22T16:00:00-05:00",
+      "marketValueTwd": 5988.918936,
+      "unrealizedPnlTwd": 240.822869,
+      "lastPrice": 362.109985,
+      "quoteTimestamp": "2026-12-23T16:00:00-05:00",
       "quoteProvider": "Yahoo Finance 日線",
       "quoteSourceUrl": "https://finance.yahoo.com/quote/VTI/history",
       "avgCost": 348.380006,
-      "quoteStale": true,
-      "returnPct": 3.332183853008662,
-      "weightPct": 6.025245995338742
+      "quoteStale": false,
+      "returnPct": 4.189611067611963,
+      "weightPct": 6.037243799280021
     },
     {
       "market": "US",
@@ -84,16 +84,16 @@
       "costBasisNative": 135.899994,
       "name": "iShares Gold Trust",
       "assetClass": "黃金 ETF",
-      "marketValueTwd": 4473.455394,
-      "unrealizedPnlTwd": -24.684917,
-      "lastPrice": 67.620003,
-      "quoteTimestamp": "2026-12-22T16:00:00-05:00",
+      "marketValueTwd": 4494.625184,
+      "unrealizedPnlTwd": -3.515127,
+      "lastPrice": 67.940002,
+      "quoteTimestamp": "2026-12-23T16:00:00-05:00",
       "quoteProvider": "Yahoo Finance 日線",
       "quoteSourceUrl": "https://finance.yahoo.com/quote/IAU/history",
       "avgCost": 67.949997,
-      "quoteStale": true,
-      "returnPct": -0.5487805024586304,
-      "weightPct": 4.537934971502405
+      "quoteStale": false,
+      "returnPct": -0.07814622837362176,
+      "weightPct": 4.530892522034269
     }
   ],
   "trades": [
@@ -1702,7 +1702,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-24T09:46:10.803+08:00",
+      "last_updated_at": "2026-12-24T15:16:20.671+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1711,7 +1711,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-24T09:46:10.803+08:00",
+      "last_updated_at": "2026-12-24T15:16:20.671+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1720,7 +1720,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-24T09:46:10.803+08:00",
+      "last_updated_at": "2026-12-24T15:16:20.671+08:00",
       "license_status": "同上"
     },
     {
@@ -1729,15 +1729,15 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-24T09:46:10.803+08:00",
+      "last_updated_at": "2026-12-24T15:16:20.671+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
   "benchmarks": [
     {
       "name": "0050",
-      "returnPct": -10.1651,
-      "asOf": "2026-12-23T13:30:00+08:00",
+      "returnPct": -7.8947,
+      "asOf": "2026-12-24T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json",
       "base_date": "2026-11-30",
@@ -1746,8 +1746,8 @@
     },
     {
       "name": "VT",
-      "returnPct": -0.9189,
-      "asOf": "2026-12-22T16:00:00-05:00",
+      "returnPct": -0.1931,
+      "asOf": "2026-12-23T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history",
       "base_date": "2026-11-27",
@@ -2127,16 +2127,16 @@
     {
       "name": "0050",
       "date": "2026-12-24",
-      "equityTwd": 89834.88,
-      "asOf": "2026-12-23T13:30:00+08:00",
+      "equityTwd": 92105.26,
+      "asOf": "2026-12-24T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
     },
     {
       "name": "VT",
       "date": "2026-12-24",
-      "equityTwd": 99081.11,
-      "asOf": "2026-12-22T16:00:00-05:00",
+      "equityTwd": 99806.9,
+      "asOf": "2026-12-23T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
@@ -2236,7 +2236,7 @@
     },
     {
       "date": "2026-12-24",
-      "drawdownPct": -1.681445480476731
+      "drawdownPct": -1.062629811998207
     }
   ],
   "cashRatioSnapshots": [
@@ -2334,7 +2334,7 @@
     },
     {
       "date": "2026-12-24",
-      "cashPct": 67.36063829158307
+      "cashPct": 66.93932308647567
     }
   ],
   "snapshots": [
@@ -2455,22 +2455,23 @@
     },
     {
       "date": "2026-12-24",
-      "equityTwd": 98579.098689,
-      "asOf": "2026-12-24T09:46:10.803+08:00"
+      "equityTwd": 99199.554219,
+      "asOf": "2026-12-24T15:16:20.671+08:00"
     }
   ],
   "periodReturns": {
-    "day": 0.019864838018693435,
-    "week": -0.23826585743351916,
+    "day": 0.6493885309100468,
+    "week": 0.3896331643096292,
     "month": null
   },
   "ledgerVersion": "events:56",
   "lastRunNotes": [
-    "排程缺漏：尚未收到 2026-12-24 03:00 US 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）"
+    "排程缺漏：尚未收到 2026-12-24 03:00 US 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）",
+    "排程缺漏：尚未收到 2026-12-24 12:50 TW 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）"
   ],
   "scheduleCheck": {
-    "checkedAt": "2026-12-24T09:46:10.803+08:00",
-    "expected": 33,
+    "checkedAt": "2026-12-24T15:16:20.671+08:00",
+    "expected": 34,
     "recorded": 26,
     "missing": [
       {
@@ -2513,6 +2514,12 @@
         "slot": "2026-12-24 03:00",
         "market": "US",
         "id": "D-202612240300-US",
+        "status": "awaiting"
+      },
+      {
+        "slot": "2026-12-24 12:50",
+        "market": "TW",
+        "id": "D-202612241250-TW",
         "status": "awaiting"
       }
     ]
