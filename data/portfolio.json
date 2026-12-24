@@ -9,7 +9,7 @@
   "equityTwd": 99199.554219,
   "cumulativePnlTwd": -800.4457810000022,
   "returnPct": -0.8004457810000022,
-  "todayChangeTwd": 640.0342189999938,
+  "todayChangeTwd": 0.004218999994918704,
   "maxDrawdownPct": -2.185338852042093,
   "realizedPnlTwd": 0,
   "unrealizedPnlTwd": -790.192258,
@@ -31,9 +31,9 @@
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
-  "lastRunAt": "2026-12-23T12:53:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-24T23:54:45.333+08:00",
-  "nextReviewAt": "2026-12-25T03:00:00+08:00",
+  "lastRunAt": "2026-12-25T03:04:00.000+08:00",
+  "lastDataUpdateAt": "2026-12-25T03:04:26.465+08:00",
+  "nextReviewAt": "2026-12-25T12:50:00+08:00",
   "holdings": [
     {
       "market": "TW",
@@ -1637,6 +1637,51 @@
         "ordersTotal": 1,
         "ordersClosed": 1
       }
+    },
+    {
+      "id": "D-202612250300-US",
+      "time": "2026-12-25T03:04:00.000+08:00",
+      "recordedAt": "2026-12-25T03:04:26.465+08:00",
+      "slot": "2026-12-25 03:00",
+      "source": "ChatGPT App",
+      "chatgptLink": null,
+      "title": "美股盤中檢查",
+      "action": "no_trade",
+      "symbols": [],
+      "market": "US",
+      "summary": "美股平安夜已提前收盤，節後才有下一個有效收盤價。本次維持持倉與現金，不新增委託。",
+      "details": [
+        "正式帳本總資產99199.55元、現金66403.51元（66.94%），0050持有250股、VTI持有0.5股、IAU持有2股，無待成交委託。",
+        "12月23日0050限價87.50元買進100股已以87.05元成交，手續費20元；VTI限價359美元委託已失效。",
+        "美股反彈但假期流動性偏低，且下一有效收盤跨越長週末，不追價。"
+      ],
+      "observations": [
+        "03:03至03:04讀取GitHub正式帳本，更新時間12月24日23:54:45；報酬-0.8004%、最大回撤-2.1853%、已實現0元、未實現-790.19元；0050基準-7.8947%、VT基準-0.1931%，原幣價格報酬且日期不同。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/portfolio.json",
+        "快照12月25日02:38:21，failed=[]；VTI 364.72、QQQM 280.38、IEMG 69.57、IAU 68.215、VT 150.92、GLD 332.60美元，報價時間均02:00；標示intraday但實際已提前收盤，不視為即時或已驗證清算價。0050 89.25、006208 200.95、00635U 37.25元為前日資料。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/market-snapshot.json",
+        "SPX 7430.93（02:20:01）、NDX 28003.512（02:38:21）、VIX 14.82（02:15）、US10Y 5.028%（02:23:14）、USDTWD 32.982（02:33:52）；Yahoo延遲不保證。",
+        "Nasdaq官方日曆確認12月24日美東13:00提前收盤（台北25日02:00），25日休市。https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+        "Reuters 12月24日收盤報導美中貿易休戰延長，S&P 500上漲0.71%、Nasdaq上漲0.63%。https://www.reuters.com/world/china/us-stock-futures-edge-higher-us-china-trade-truce-lifts-sentiment-2026-12-24/",
+        "帳本列12月24日兩個slot缺漏；本次同名檔404且正式帳本可讀，Library歷史最後一筆為12月23日12:50，不補寫舊決策。"
+      ],
+      "risks": [
+        "假期後跳空、晶片出口政策及高殖利率風險。",
+        "現金比重偏高，持續反彈可能落後基準。",
+        "快照交易時段標記與提前收盤日曆不一致。"
+      ],
+      "nextSteps": [
+        "核對本次決策是否被網站接收，保留歷史缺漏。",
+        "下次有效檢查重新核對持倉估值、休市日曆及節後行情。"
+      ],
+      "confidence": 0.86,
+      "orders": [],
+      "pipeline": {
+        "decisionGenerated": "2026-12-25T03:04:00.000+08:00",
+        "githubFile": "inbox/2026-12-25_0300_US.json",
+        "portfolioIngested": "2026-12-25T03:04:26.465+08:00",
+        "orderSettled": "NO_ORDERS",
+        "ordersTotal": 0,
+        "ordersClosed": 0
+      }
     }
   ],
   "rules": {
@@ -1702,7 +1747,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-24T23:54:45.333+08:00",
+      "last_updated_at": "2026-12-25T03:04:26.465+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1711,7 +1756,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-24T23:54:45.333+08:00",
+      "last_updated_at": "2026-12-25T03:04:26.465+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1720,7 +1765,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-24T23:54:45.333+08:00",
+      "last_updated_at": "2026-12-25T03:04:26.465+08:00",
       "license_status": "同上"
     },
     {
@@ -1729,7 +1774,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-24T23:54:45.333+08:00",
+      "last_updated_at": "2026-12-25T03:04:26.465+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -2139,6 +2184,22 @@
       "asOf": "2026-12-23T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
+    },
+    {
+      "name": "0050",
+      "date": "2026-12-25",
+      "equityTwd": 92105.26,
+      "asOf": "2026-12-24T13:30:00+08:00",
+      "provider": "臺灣證券交易所 STOCK_DAY",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+    },
+    {
+      "name": "VT",
+      "date": "2026-12-25",
+      "equityTwd": 99806.9,
+      "asOf": "2026-12-23T16:00:00-05:00",
+      "provider": "Yahoo Finance 日線",
+      "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
   ],
   "drawdownSnapshots": [
@@ -2236,6 +2297,10 @@
     },
     {
       "date": "2026-12-24",
+      "drawdownPct": -1.0626340198474016
+    },
+    {
+      "date": "2026-12-25",
       "drawdownPct": -1.062629811998207
     }
   ],
@@ -2334,6 +2399,10 @@
     },
     {
       "date": "2026-12-24",
+      "cashPct": 66.9393
+    },
+    {
+      "date": "2026-12-25",
       "cashPct": 66.93932308647567
     }
   ],
@@ -2455,22 +2524,24 @@
     },
     {
       "date": "2026-12-24",
+      "equityTwd": 99199.55,
+      "asOf": "2026-12-24T23:59:59+08:00"
+    },
+    {
+      "date": "2026-12-25",
       "equityTwd": 99199.554219,
-      "asOf": "2026-12-24T23:54:45.333+08:00"
+      "asOf": "2026-12-25T03:04:26.465+08:00"
     }
   ],
   "periodReturns": {
-    "day": 0.6493885309100468,
-    "week": 0.3896331643096292,
+    "day": 0.0000042530434814661,
+    "week": 0.2058716854006337,
     "month": null
   },
-  "ledgerVersion": "events:56",
-  "lastRunNotes": [
-    "排程缺漏：尚未收到 2026-12-24 03:00 US 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）",
-    "排程缺漏：尚未收到 2026-12-24 12:50 TW 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）"
-  ],
+  "ledgerVersion": "events:57",
+  "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-24T23:54:45.333+08:00",
+    "checkedAt": "2026-12-25T03:04:26.465+08:00",
     "expected": 34,
     "recorded": 26,
     "missing": [
@@ -2514,13 +2585,13 @@
         "slot": "2026-12-24 03:00",
         "market": "US",
         "id": "D-202612240300-US",
-        "status": "awaiting"
+        "status": "missed"
       },
       {
         "slot": "2026-12-24 12:50",
         "market": "TW",
         "id": "D-202612241250-TW",
-        "status": "awaiting"
+        "status": "missed"
       }
     ]
   }
