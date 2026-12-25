@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T23:14:05.088Z",
-  "generatedAtTaipei": "2026-12-25 07:14:05",
+  "generatedAt": "2026-12-25T04:22:24.617Z",
+  "generatedAtTaipei": "2026-12-25 12:22:24",
   "purpose": "供 ChatGPT 決策參考的行情快照。不是成交價：模擬成交一律以決策時間（slot 與 generatedAt 較晚者）之後的第一個官方收盤價結算。",
   "sessionLegend": {
     "intraday": "盤中最新成交價（尚未收盤）",
@@ -214,7 +214,7 @@
       "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
       "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
       "lastClose": {
-        "date": "2026-12-23",
+        "date": null,
         "price": 37271.13
       }
     },
@@ -227,9 +227,9 @@
       "price": 7430.93,
       "previousClose": 7378.4399,
       "changePct": 0.71,
-      "priceTime": "2026-12-24T18:41:06.000Z",
-      "priceTimeLocal": "2026-12-24 13:41:06 America/New_York",
-      "priceTimeTaipei": "2026-12-25 02:41:06",
+      "priceTime": "2026-12-24T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-24 16:00:00 America/New_York",
+      "priceTimeTaipei": "2026-12-25 05:00:00",
       "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
@@ -308,19 +308,19 @@
       "group": "匯率",
       "unit": null,
       "currency": "TWD",
-      "price": 32.996,
-      "previousClose": 33.0779,
-      "changePct": -0.25,
-      "priceTime": "2026-12-24T23:12:30.000Z",
-      "priceTimeLocal": "2026-12-24 23:12:30 Europe/London",
-      "priceTimeTaipei": "2026-12-25 07:12:30",
+      "price": 32.983,
+      "previousClose": 33.0537,
+      "changePct": -0.21,
+      "priceTime": "2026-12-25T04:20:45.000Z",
+      "priceTimeLocal": "2026-12-25 04:20:45 Europe/London",
+      "priceTimeTaipei": "2026-12-25 12:20:45",
       "session": "intraday",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/TWD%3DX/history",
       "lastClose": {
-        "date": "2026-12-23",
-        "price": 33.0779
+        "date": "2026-12-24",
+        "price": 33.053699
       }
     }
   ]
