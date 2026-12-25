@@ -9,7 +9,7 @@
   "equityTwd": 99250.223854,
   "cumulativePnlTwd": -749.7761460000038,
   "returnPct": -0.7497761460000038,
-  "todayChangeTwd": 50.6738539999933,
+  "todayChangeTwd": 0.0038539999950444326,
   "maxDrawdownPct": -2.185338852042093,
   "realizedPnlTwd": 0,
   "unrealizedPnlTwd": -739.522623,
@@ -32,8 +32,8 @@
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2026-12-25T03:04:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-25T23:57:20.256+08:00",
-  "nextReviewAt": "2026-12-26T03:00:00+08:00",
+  "lastDataUpdateAt": "2026-12-26T03:25:28.058+08:00",
+  "nextReviewAt": "2026-12-28T12:50:00+08:00",
   "holdings": [
     {
       "market": "TW",
@@ -1747,7 +1747,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-25T23:57:20.256+08:00",
+      "last_updated_at": "2026-12-26T03:25:28.058+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1756,7 +1756,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-25T23:57:20.256+08:00",
+      "last_updated_at": "2026-12-26T03:25:28.058+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1765,7 +1765,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-25T23:57:20.256+08:00",
+      "last_updated_at": "2026-12-26T03:25:28.058+08:00",
       "license_status": "同上"
     },
     {
@@ -1774,7 +1774,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-25T23:57:20.256+08:00",
+      "last_updated_at": "2026-12-26T03:25:28.058+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -2200,6 +2200,22 @@
       "asOf": "2026-12-24T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
+    },
+    {
+      "name": "0050",
+      "date": "2026-12-26",
+      "equityTwd": 92105.26,
+      "asOf": "2026-12-24T13:30:00+08:00",
+      "provider": "臺灣證券交易所 STOCK_DAY",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+    },
+    {
+      "name": "VT",
+      "date": "2026-12-26",
+      "equityTwd": 100492.75,
+      "asOf": "2026-12-24T16:00:00-05:00",
+      "provider": "Yahoo Finance 日線",
+      "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
   ],
   "drawdownSnapshots": [
@@ -2301,6 +2317,10 @@
     },
     {
       "date": "2026-12-25",
+      "drawdownPct": -1.0120979404577857
+    },
+    {
+      "date": "2026-12-26",
       "drawdownPct": -1.0120940966438974
     }
   ],
@@ -2403,6 +2423,10 @@
     },
     {
       "date": "2026-12-25",
+      "cashPct": 66.9051
+    },
+    {
+      "date": "2026-12-26",
       "cashPct": 66.90514894624472
     }
   ],
@@ -2529,22 +2553,28 @@
     },
     {
       "date": "2026-12-25",
+      "equityTwd": 99250.22,
+      "asOf": "2026-12-25T23:59:59+08:00"
+    },
+    {
+      "date": "2026-12-26",
       "equityTwd": 99250.223854,
-      "asOf": "2026-12-25T23:57:20.256+08:00"
+      "asOf": "2026-12-26T03:25:28.058+08:00"
     }
   ],
   "periodReturns": {
-    "day": 0.05108274583906207,
-    "week": 0.25705533217334703,
+    "day": 0.00000388311481329153,
+    "week": 0.16610263000773554,
     "month": null
   },
   "ledgerVersion": "events:57",
   "lastRunNotes": [
-    "排程缺漏：尚未收到 2026-12-25 12:50 TW 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）"
+    "排程缺漏：尚未收到 2026-12-25 12:50 TW 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）",
+    "排程缺漏：尚未收到 2026-12-26 03:00 US 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）"
   ],
   "scheduleCheck": {
-    "checkedAt": "2026-12-25T23:57:20.256+08:00",
-    "expected": 36,
+    "checkedAt": "2026-12-26T03:25:28.058+08:00",
+    "expected": 37,
     "recorded": 27,
     "missing": [
       {
@@ -2599,6 +2629,12 @@
         "slot": "2026-12-25 12:50",
         "market": "TW",
         "id": "D-202612251250-TW",
+        "status": "awaiting"
+      },
+      {
+        "slot": "2026-12-26 03:00",
+        "market": "US",
+        "id": "D-202612260300-US",
         "status": "awaiting"
       }
     ]
