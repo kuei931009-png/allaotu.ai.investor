@@ -1,0 +1,13 @@
+{
+  "slot": "2026-12-31 03:00",
+  "generatedAt": "2026-12-31 03:05",
+  "market": "US",
+  "title": "美股盤中檢查",
+  "summary": "美股盤中回落，以小額限價增持VTI，保留充足現金。",
+  "details": ["正式帳本總資產99672.13元、現金66403.51元，0050持有250股、VTI持有0.5股、IAU持有2股；成交4筆、失效5筆、待成交0筆。","VTI權重6.02%，以0.5股、359美元限價分批增加廣泛市場曝險；按匯率33.06及0.1%換匯成本估計支出5939.89元，現金及單檔權重符合風控。"],
+  "observations": ["03:04讀取GitHub正式帳本，更新於12/31 00:29:04；累計報酬-0.3279%、最大回撤-2.1853%、已實現0元、未實現-317.61元；前次台股決策已接收。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/portfolio.json","快照12/31 02:38:22，failed=[]；VTI 359.68美元（02:38:17）、QQQM 275.482（02:38:15）、IEMG 68.70（02:38:21）、IAU 66.095（02:38:19），均為盤中延遲參考；VT 149.035、GLD 322.28。SPX 7330.38、NDX 27518.834均跌0.85%；VIX 16.88及US10Y 5.062%為02:23報價，USDTWD 33.06為02:38:24報價。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/market-snapshot.json","台股已收盤：0050 91.50、006208 205.90、00635U 36.34、TAIEX 39075.91；快照ETF時間標示14:30，正式0050帳本收盤時間13:30，以帳本為準。","12/30美東11:32 Yahoo報導美股下跌，AI疑慮與聯準會政策為主要風險；未使用尚未核實的會議紀要內容。https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html","帳本已記錄29/42時段，缺漏13個；同名檔404且正式帳本可讀，Library查無本次slot。"],
+  "risks": ["高殖利率及科技股估值壓力可能延續。","限價可能不成交；美元升值提高台幣建倉成本。","快照非即時保證，正式清算須等待05:00官方收盤。"],
+  "nextSteps": ["核對網站接收及VTI限價委託清算結果。","更新聯準會紀要、基準績效與一月回顧。"],
+  "confidence": 0.76,
+  "orders": [{"market":"US","symbol":"VTI","name":"Vanguard Total Stock Market ETF","assetClass":"ETF","side":"buy","quantity":0.5,"orderType":"LIMIT","price":359.68,"limitPrice":359,"reason":"利用廣泛市場回落小額分批配置，不追價。"}]
+}
