@@ -31,9 +31,9 @@
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
-  "lastRunAt": "2026-12-30T12:47:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-31T00:29:04.839+08:00",
-  "nextReviewAt": "2026-12-31T03:00:00+08:00",
+  "lastRunAt": "2026-12-31T03:05:00.000+08:00",
+  "lastDataUpdateAt": "2026-12-31T03:05:32.080+08:00",
+  "nextReviewAt": "2026-12-31T12:50:00+08:00",
   "holdings": [
     {
       "market": "TW",
@@ -434,6 +434,35 @@
       "decision_at": "2026-12-23T03:00:00+08:00",
       "order_created_at": "2026-12-23T03:00:00+08:00",
       "estimated_cost_twd": 5996.288855674722,
+      "remaining_quantity": 0.5
+    },
+    {
+      "id": "O-202612310300-US-1",
+      "type": "ORDER",
+      "at": "2026-12-31T03:05:32.081+08:00",
+      "decision_id": "D-202612310300-US",
+      "market": "US",
+      "symbol": "VTI",
+      "name": "Vanguard Total Stock Market ETF",
+      "assetClass": "ETF",
+      "exchange": null,
+      "currency": "USD",
+      "side": "buy",
+      "status": "PENDING",
+      "planned_quantity": 0.5,
+      "order_type": "LIMIT",
+      "limit_price": 359,
+      "reason": "利用廣泛市場回落小額分批配置，不追價。",
+      "chatgpt_price": 359.68,
+      "chatgpt_amount_twd": null,
+      "scheduled_at": null,
+      "started_at": null,
+      "quote_timestamp": "2026-12-29T16:00:00-05:00",
+      "reference_price": 362.76001,
+      "reference_source_url": "https://finance.yahoo.com/quote/VTI/history",
+      "decision_at": "2026-12-31T03:05:00.000+08:00",
+      "order_created_at": "2026-12-31T03:05:00.000+08:00",
+      "estimated_cost_twd": 6002.546299673419,
       "remaining_quantity": 0.5
     }
   ],
@@ -1769,6 +1798,53 @@
         "ordersTotal": 0,
         "ordersClosed": 0
       }
+    },
+    {
+      "id": "D-202612310300-US",
+      "time": "2026-12-31T03:05:00.000+08:00",
+      "recordedAt": "2026-12-31T03:05:32.080+08:00",
+      "slot": "2026-12-31 03:00",
+      "source": "ChatGPT App",
+      "chatgptLink": null,
+      "title": "美股盤中檢查",
+      "action": "buy",
+      "symbols": [
+        "VTI"
+      ],
+      "market": "US",
+      "summary": "美股盤中回落，以小額限價增持VTI，保留充足現金。",
+      "details": [
+        "正式帳本總資產99672.13元、現金66403.51元，0050持有250股、VTI持有0.5股、IAU持有2股；成交4筆、失效5筆、待成交0筆。",
+        "VTI權重6.02%，以0.5股、359美元限價分批增加廣泛市場曝險；按匯率33.06及0.1%換匯成本估計支出5939.89元，現金及單檔權重符合風控。"
+      ],
+      "observations": [
+        "03:04讀取GitHub正式帳本，更新於12/31 00:29:04；累計報酬-0.3279%、最大回撤-2.1853%、已實現0元、未實現-317.61元；前次台股決策已接收。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/portfolio.json",
+        "快照12/31 02:38:22，failed=[]；VTI 359.68美元（02:38:17）、QQQM 275.482（02:38:15）、IEMG 68.70（02:38:21）、IAU 66.095（02:38:19），均為盤中延遲參考；VT 149.035、GLD 322.28。SPX 7330.38、NDX 27518.834均跌0.85%；VIX 16.88及US10Y 5.062%為02:23報價，USDTWD 33.06為02:38:24報價。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/market-snapshot.json",
+        "台股已收盤：0050 91.50、006208 205.90、00635U 36.34、TAIEX 39075.91；快照ETF時間標示14:30，正式0050帳本收盤時間13:30，以帳本為準。",
+        "12/30美東11:32 Yahoo報導美股下跌，AI疑慮與聯準會政策為主要風險；未使用尚未核實的會議紀要內容。https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html",
+        "帳本已記錄29/42時段，缺漏13個；同名檔404且正式帳本可讀，Library查無本次slot。"
+      ],
+      "risks": [
+        "高殖利率及科技股估值壓力可能延續。",
+        "限價可能不成交；美元升值提高台幣建倉成本。",
+        "快照非即時保證，正式清算須等待05:00官方收盤。"
+      ],
+      "nextSteps": [
+        "核對網站接收及VTI限價委託清算結果。",
+        "更新聯準會紀要、基準績效與一月回顧。"
+      ],
+      "confidence": 0.76,
+      "orders": [
+        "O-202612310300-US-1"
+      ],
+      "pipeline": {
+        "decisionGenerated": "2026-12-31T03:05:00.000+08:00",
+        "githubFile": "inbox/2026-12-31_0300_US.json",
+        "portfolioIngested": "2026-12-31T03:05:32.080+08:00",
+        "orderSettled": "PENDING",
+        "ordersTotal": 1,
+        "ordersClosed": 0
+      }
     }
   ],
   "rules": {
@@ -1834,7 +1910,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-31T00:29:04.839+08:00",
+      "last_updated_at": "2026-12-31T03:05:32.080+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1843,7 +1919,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-31T00:29:04.839+08:00",
+      "last_updated_at": "2026-12-31T03:05:32.080+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1852,7 +1928,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-31T00:29:04.839+08:00",
+      "last_updated_at": "2026-12-31T03:05:32.080+08:00",
       "license_status": "同上"
     },
     {
@@ -1861,7 +1937,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-31T00:29:04.839+08:00",
+      "last_updated_at": "2026-12-31T03:05:32.080+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -2791,7 +2867,7 @@
     {
       "date": "2026-12-31",
       "equityTwd": 99672.132816,
-      "asOf": "2026-12-31T00:29:04.839+08:00"
+      "asOf": "2026-12-31T03:05:32.080+08:00"
     }
   ],
   "periodReturns": {
@@ -2799,10 +2875,10 @@
     "week": 0.4763961288130789,
     "month": null
   },
-  "ledgerVersion": "events:59",
+  "ledgerVersion": "events:61",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-31T00:29:04.839+08:00",
+    "checkedAt": "2026-12-31T03:05:32.080+08:00",
     "expected": 42,
     "recorded": 29,
     "missing": [
