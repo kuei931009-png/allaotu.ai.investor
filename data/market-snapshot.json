@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T23:42:43.651Z",
-  "generatedAtTaipei": "2026-12-31 07:42:43",
+  "generatedAt": "2026-12-30T23:59:48.613Z",
+  "generatedAtTaipei": "2026-12-31 07:59:48",
   "purpose": "供 ChatGPT 決策參考的行情快照。不是成交價：模擬成交一律以決策時間（slot 與 generatedAt 較晚者）之後的第一個官方收盤價結算。",
   "sessionLegend": {
     "intraday": "盤中最新成交價（尚未收盤）",
@@ -314,13 +314,13 @@
       "priceTime": "2026-12-30T23:38:36.000Z",
       "priceTimeLocal": "2026-12-30 23:38:36 Europe/London",
       "priceTimeTaipei": "2026-12-31 07:38:36",
-      "session": "intraday",
+      "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/TWD%3DX/history",
       "lastClose": {
-        "date": "2026-12-29",
-        "price": 33.060699
+        "date": "2026-12-30",
+        "price": 33.066002
       }
     }
   ]
