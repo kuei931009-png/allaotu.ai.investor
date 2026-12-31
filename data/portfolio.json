@@ -31,9 +31,9 @@
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
-  "lastRunAt": "2026-12-31T12:47:00.000+08:00",
-  "lastDataUpdateAt": "2027-01-01T00:43:19.947+08:00",
-  "nextReviewAt": "2027-01-01T03:00:00+08:00",
+  "lastRunAt": "2027-01-01T03:04:00.000+08:00",
+  "lastDataUpdateAt": "2027-01-01T03:05:20.920+08:00",
+  "nextReviewAt": "2027-01-01T12:50:00+08:00",
   "holdings": [
     {
       "market": "TW",
@@ -1888,6 +1888,50 @@
         "ordersTotal": 0,
         "ordersClosed": 0
       }
+    },
+    {
+      "id": "D-202701010300-US",
+      "time": "2027-01-01T03:04:00.000+08:00",
+      "recordedAt": "2027-01-01T03:05:20.920+08:00",
+      "slot": "2027-01-01 03:00",
+      "source": "ChatGPT App",
+      "chatgptLink": null,
+      "title": "美股盤中檢查",
+      "action": "no_trade",
+      "symbols": [],
+      "market": "US",
+      "summary": "美股年末普跌、油價與殖利率急升，維持既有持倉及現金，不新增委託。",
+      "details": [
+        "正式帳本總資產99425.06元、現金66403.51元、持有0050 250股、VTI 0.5股、IAU 2股；成交4筆、失效6筆、待成交0筆。",
+        "能源與利率衝擊尚未穩定，暫不追買黃金或增加股票曝險。",
+        "一月初步回顧：帳戶報酬-0.5749%、最大回撤-2.1853%、已實現0元、未實現-564.68元；0050基準-6.192%、VT基準-0.799%，基準為不同截止時間的原幣價格報酬，非完整同時點台幣總報酬。"
+      ],
+      "observations": [
+        "03:04讀取正式帳本，更新於2027-01-01 00:43:19；已接收12/31 12:50決策，累計31筆。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/portfolio.json",
+        "快照2027-01-01 02:38:21，failed=[]；VTI 355.125(-1.22%,02:38:22)、QQQM 271.565(-1.52%,02:38:19)、IEMG 68.58(-0.09%,02:38:15)、IAU 67.31(+1.83%,02:38:05)，美元盤中參考，Yahoo延遲不保證。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/market-snapshot.json",
+        "SPX 7239.19(-1.26%)、NDX 27129.236(-1.55%)約02:38；VIX 19.07、US10Y 5.204%約02:23，較舊；USDTWD 33.112(02:30:02)。VT 147.50、GLD 328.22美元約02:38。0050 90.90元為12/31已收盤資料。",
+        "Reuters及AP 12/31報導美股普跌、油價上升及美債殖利率約5.2%；美東12/31仍開市，1/1元旦休市。https://apnews.com/article/98875c4d203d516faf7cc4cf894e86a2 https://www.schwab.com/learn/story/stock-market-update-open",
+        "同名GitHub檔404且正式帳本可讀；Library歷史未見本次slot。"
+      ],
+      "risks": [
+        "高利率、能源通膨及地緣政治風險可能延續。",
+        "現金約66.79%，反彈時可能落後基準。",
+        "盤中快照約26分鐘前，正式美股估值仍為12/30收盤。"
+      ],
+      "nextSteps": [
+        "核對網站接收本次決策及美股官方收盤估值。",
+        "完成同時點台幣基準的一月回顧，保留歷史缺漏。"
+      ],
+      "confidence": 0.8,
+      "orders": [],
+      "pipeline": {
+        "decisionGenerated": "2027-01-01T03:04:00.000+08:00",
+        "githubFile": "inbox/2027-01-01_0300_US.json",
+        "portfolioIngested": "2027-01-01T03:05:20.920+08:00",
+        "orderSettled": "NO_ORDERS",
+        "ordersTotal": 0,
+        "ordersClosed": 0
+      }
     }
   ],
   "rules": {
@@ -1953,7 +1997,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-01T00:43:19.947+08:00",
+      "last_updated_at": "2027-01-01T03:05:20.920+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1962,7 +2006,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-01T00:43:19.947+08:00",
+      "last_updated_at": "2027-01-01T03:05:20.920+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1971,7 +2015,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-01T00:43:19.947+08:00",
+      "last_updated_at": "2027-01-01T03:05:20.920+08:00",
       "license_status": "同上"
     },
     {
@@ -1980,7 +2024,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2027-01-01T00:43:19.947+08:00",
+      "last_updated_at": "2027-01-01T03:05:20.920+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -2939,7 +2983,7 @@
     {
       "date": "2027-01-01",
       "equityTwd": 99425.061857,
-      "asOf": "2027-01-01T00:43:19.947+08:00"
+      "asOf": "2027-01-01T03:05:20.920+08:00"
     }
   ],
   "periodReturns": {
@@ -2947,10 +2991,10 @@
     "week": 0.17616268961418136,
     "month": -0.5749381430000067
   },
-  "ledgerVersion": "events:64",
+  "ledgerVersion": "events:65",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2027-01-01T00:43:19.947+08:00",
+    "checkedAt": "2027-01-01T03:05:20.920+08:00",
     "expected": 44,
     "recorded": 31,
     "missing": [
