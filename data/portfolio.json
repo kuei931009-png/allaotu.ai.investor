@@ -5,14 +5,14 @@
   "currency": "TWD",
   "startingCapitalTwd": 100000,
   "cashTwd": 66403.510099,
-  "investedTwd": 33251.426759,
-  "equityTwd": 99654.936858,
-  "cumulativePnlTwd": -345.06314199999906,
-  "returnPct": -0.34506314199999905,
-  "todayChangeTwd": -17.193142000003718,
+  "investedTwd": 33171.551758,
+  "equityTwd": 99575.061857,
+  "cumulativePnlTwd": -424.9381430000067,
+  "returnPct": -0.42493814300000665,
+  "todayChangeTwd": -97.06814300001133,
   "maxDrawdownPct": -2.185338852042093,
   "realizedPnlTwd": 0,
-  "unrealizedPnlTwd": -334.809619,
+  "unrealizedPnlTwd": -414.68462,
   "totalFeesTwd": 40,
   "totalFxCostTwd": 10.25,
   "marketPnlTwd": {},
@@ -20,19 +20,19 @@
     {
       "currency": "TWD",
       "valueTwd": 89278.51,
-      "pct": 89.58764393901976
+      "pct": 89.65950744596383
     },
     {
       "currency": "USD",
-      "valueTwd": 10376.426858018003,
-      "pct": 10.412356060998311
+      "valueTwd": 10296.551857018003,
+      "pct": 10.340492554054254
     }
   ],
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
-  "lastRunAt": "2026-12-31T03:05:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-31T09:53:51.354+08:00",
+  "lastRunAt": "2026-12-31T12:47:00.000+08:00",
+  "lastDataUpdateAt": "2026-12-31T12:48:12.599+08:00",
   "nextReviewAt": "2026-12-31T12:50:00+08:00",
   "holdings": [
     {
@@ -53,7 +53,7 @@
       "avgCost": 93.36,
       "quoteStale": false,
       "returnPct": -1.9922879177377892,
-      "weightPct": 22.954206506191433
+      "weightPct": 22.972619422371885
     },
     {
       "market": "US",
@@ -64,16 +64,16 @@
       "costBasisNative": 174.190003,
       "name": "Vanguard Total Stock Market ETF",
       "assetClass": "ETF",
-      "marketValueTwd": 5986.628626,
-      "unrealizedPnlTwd": 238.532559,
-      "lastPrice": 362.76001,
-      "quoteTimestamp": "2026-12-29T16:00:00-05:00",
+      "marketValueTwd": 5933.158558,
+      "unrealizedPnlTwd": 185.062491,
+      "lastPrice": 359.519989,
+      "quoteTimestamp": "2026-12-30T16:00:00-05:00",
       "quoteProvider": "Yahoo Finance 日線",
       "quoteSourceUrl": "https://finance.yahoo.com/quote/VTI/history",
       "avgCost": 348.380006,
-      "quoteStale": true,
-      "returnPct": 4.149766396031947,
-      "weightPct": 6.007357803588244
+      "quoteStale": false,
+      "returnPct": 3.2195441558892792,
+      "weightPct": 5.958478405487335
     },
     {
       "market": "US",
@@ -84,16 +84,16 @@
       "costBasisNative": 135.899994,
       "name": "iShares Gold Trust",
       "assetClass": "黃金 ETF",
-      "marketValueTwd": 4389.798133,
-      "unrealizedPnlTwd": -108.342178,
-      "lastPrice": 66.5,
-      "quoteTimestamp": "2026-12-29T16:00:00-05:00",
+      "marketValueTwd": 4363.3932,
+      "unrealizedPnlTwd": -134.747111,
+      "lastPrice": 66.099998,
+      "quoteTimestamp": "2026-12-30T16:00:00-05:00",
       "quoteProvider": "Yahoo Finance 日線",
       "quoteSourceUrl": "https://finance.yahoo.com/quote/IAU/history",
       "avgCost": 67.949997,
-      "quoteStale": true,
-      "returnPct": -2.408599343489888,
-      "weightPct": 4.4049981580492075
+      "quoteStale": false,
+      "returnPct": -2.995618226280803,
+      "weightPct": 4.382014049126358
     }
   ],
   "trades": [
@@ -1845,6 +1845,49 @@
         "ordersTotal": 1,
         "ordersClosed": 1
       }
+    },
+    {
+      "id": "D-202612311250-TW",
+      "time": "2026-12-31T12:50:00+08:00",
+      "recordedAt": "2026-12-31T12:48:12.599+08:00",
+      "slot": "2026-12-31 12:50",
+      "source": "ChatGPT App",
+      "chatgptLink": null,
+      "title": "台股收盤前檢查",
+      "action": "no_trade",
+      "symbols": [],
+      "market": "TW",
+      "summary": "台股封關日跌幅收斂，0050配置已接近研究目標，維持持倉及現金，不新增委託。",
+      "details": [
+        "正式帳本總資產99654.94元、現金66403.51元，0050持有250股、VTI 0.5股、IAU 2股；成交4筆、失效6筆、待成交0筆。凌晨VTI限價359美元委託已失效。",
+        "0050帳本權重22.95%，接近25%研究目標；優先保留資金供未來跨市場分散配置，不因封關日反彈追價。"
+      ],
+      "observations": [
+        "12:47讀取GitHub正式帳本，更新於09:53:51；累計報酬-0.3451%、最大回撤-2.1853%、已實現0元、未實現-334.81元。美股持倉估值仍為12月29日收盤且標示過期。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/portfolio.json",
+        "快照12:38:21，failed=[]；0050 91.20元(-0.33%，12:18:16)、006208 205.20元(12:16:48)、00635U 36.49元(12:18:05)，Yahoo延遲不保證；TAIEX 38948.12(-0.33%，12:38:20)，證交所盤中資料。https://github.com/kuei931009-png/allaotu.ai.investor/blob/main/data/market-snapshot.json",
+        "VTI 359.52、QQQM 275.75、IEMG 68.64、IAU 66.10、VT 148.98、GLD 322.23美元，均為台北05:00已收盤參考；SPX 7331.44(-0.84%)、NDX 27555.184(-0.72%，06:15:59)、VIX 16.82(05:15:01)、US10Y 5.056%(03:59:54)、USDTWD 33.064(12:38:22)。非當前美股盤中行情。",
+        "中央社12月31日09:20報導Fed紀要偏鷹及台股早盤跌逾500點；優分析11:02報導跌幅收斂至149點，明日元旦休市。https://www.cna.com.tw/news/afe/202612310029.aspx https://uanalyze.com.tw/articles/7629365894",
+        "帳本已登錄30/43時段，缺漏13次；同名檔404且正式帳本可讀，Library歷史未見本次slot。提前生成，生效門檻12:50。"
+      ],
+      "risks": [
+        "高利率、科技股估值及連假跳空風險。",
+        "現金比重66.63%，快速反彈時可能落後基準。",
+        "台股ETF報價約延遲30分鐘，美股帳本估值過期，不能視為最新清算價。"
+      ],
+      "nextSteps": [
+        "核對網站接收本次決策及美股估值更新。",
+        "進行一月回顧，核對0050與VT基準及歷史缺漏。"
+      ],
+      "confidence": 0.79,
+      "orders": [],
+      "pipeline": {
+        "decisionGenerated": "2026-12-31T12:47:00.000+08:00",
+        "githubFile": "inbox/2026-12-31_1250_TW.json",
+        "portfolioIngested": "2026-12-31T12:48:12.599+08:00",
+        "orderSettled": "NO_ORDERS",
+        "ordersTotal": 0,
+        "ordersClosed": 0
+      }
     }
   ],
   "rules": {
@@ -1910,7 +1953,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-31T09:53:51.354+08:00",
+      "last_updated_at": "2026-12-31T12:48:12.599+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1919,7 +1962,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-31T09:53:51.354+08:00",
+      "last_updated_at": "2026-12-31T12:48:12.599+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1928,7 +1971,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-31T09:53:51.354+08:00",
+      "last_updated_at": "2026-12-31T12:48:12.599+08:00",
       "license_status": "同上"
     },
     {
@@ -1937,7 +1980,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-31T09:53:51.354+08:00",
+      "last_updated_at": "2026-12-31T12:48:12.599+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -1954,8 +1997,8 @@
     },
     {
       "name": "VT",
-      "returnPct": -0.0799,
-      "asOf": "2026-12-29T16:00:00-05:00",
+      "returnPct": -0.799,
+      "asOf": "2026-12-30T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history",
       "base_date": "2026-11-27",
@@ -2455,8 +2498,8 @@
     {
       "name": "VT",
       "date": "2026-12-31",
-      "equityTwd": 99920.1,
-      "asOf": "2026-12-29T16:00:00-05:00",
+      "equityTwd": 99200.96,
+      "asOf": "2026-12-30T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
@@ -2584,7 +2627,7 @@
     },
     {
       "date": "2026-12-31",
-      "drawdownPct": -0.6084507475190735
+      "drawdownPct": -0.6881146392061105
     }
   ],
   "cashRatioSnapshots": [
@@ -2710,7 +2753,7 @@
     },
     {
       "date": "2026-12-31",
-      "cashPct": 66.63343753217113
+      "cashPct": 66.68688812301444
     }
   ],
   "snapshots": [
@@ -2866,19 +2909,19 @@
     },
     {
       "date": "2026-12-31",
-      "equityTwd": 99654.936858,
-      "asOf": "2026-12-31T09:53:51.354+08:00"
+      "equityTwd": 99575.061857,
+      "asOf": "2026-12-31T12:48:12.599+08:00"
     }
   ],
   "periodReturns": {
-    "day": -0.017249698586760127,
-    "week": 0.4590614150971431,
+    "day": -0.09738744722322211,
+    "week": 0.3785418956033474,
     "month": null
   },
-  "ledgerVersion": "events:63",
+  "ledgerVersion": "events:64",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-31T09:53:51.354+08:00",
+    "checkedAt": "2026-12-31T12:48:12.599+08:00",
     "expected": 43,
     "recorded": 30,
     "missing": [
