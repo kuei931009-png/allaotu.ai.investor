@@ -9,7 +9,7 @@
   "equityTwd": 99425.061857,
   "cumulativePnlTwd": -574.9381430000067,
   "returnPct": -0.5749381430000067,
-  "todayChangeTwd": -247.06814300001133,
+  "todayChangeTwd": 0.0018569999956525862,
   "maxDrawdownPct": -2.185338852042093,
   "realizedPnlTwd": 0,
   "unrealizedPnlTwd": -564.68462,
@@ -32,7 +32,7 @@
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2026-12-31T12:47:00.000+08:00",
-  "lastDataUpdateAt": "2026-12-31T23:13:42.021+08:00",
+  "lastDataUpdateAt": "2027-01-01T00:43:19.947+08:00",
   "nextReviewAt": "2027-01-01T03:00:00+08:00",
   "holdings": [
     {
@@ -1953,7 +1953,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-31T23:13:42.021+08:00",
+      "last_updated_at": "2027-01-01T00:43:19.947+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -1962,7 +1962,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-31T23:13:42.021+08:00",
+      "last_updated_at": "2027-01-01T00:43:19.947+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -1971,7 +1971,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2026-12-31T23:13:42.021+08:00",
+      "last_updated_at": "2027-01-01T00:43:19.947+08:00",
       "license_status": "同上"
     },
     {
@@ -1980,7 +1980,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2026-12-31T23:13:42.021+08:00",
+      "last_updated_at": "2027-01-01T00:43:19.947+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -2502,6 +2502,22 @@
       "asOf": "2026-12-30T16:00:00-05:00",
       "provider": "Yahoo Finance 日線",
       "source_url": "https://finance.yahoo.com/quote/VT/history"
+    },
+    {
+      "name": "0050",
+      "date": "2027-01-01",
+      "equityTwd": 93808.05,
+      "asOf": "2026-12-31T13:30:00+08:00",
+      "provider": "臺灣證券交易所 STOCK_DAY",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+    },
+    {
+      "name": "VT",
+      "date": "2027-01-01",
+      "equityTwd": 99200.96,
+      "asOf": "2026-12-30T16:00:00-05:00",
+      "provider": "Yahoo Finance 日線",
+      "source_url": "https://finance.yahoo.com/quote/VT/history"
     }
   ],
   "drawdownSnapshots": [
@@ -2627,6 +2643,10 @@
     },
     {
       "date": "2026-12-31",
+      "drawdownPct": -0.8377200418889965
+    },
+    {
+      "date": "2027-01-01",
       "drawdownPct": -0.8377181897970445
     }
   ],
@@ -2753,6 +2773,10 @@
     },
     {
       "date": "2026-12-31",
+      "cashPct": 66.7875
+    },
+    {
+      "date": "2027-01-01",
       "cashPct": 66.78749689339509
     }
   ],
@@ -2909,19 +2933,24 @@
     },
     {
       "date": "2026-12-31",
+      "equityTwd": 99425.06,
+      "asOf": "2026-12-31T23:59:59+08:00"
+    },
+    {
+      "date": "2027-01-01",
       "equityTwd": 99425.061857,
-      "asOf": "2026-12-31T23:13:42.021+08:00"
+      "asOf": "2027-01-01T00:43:19.947+08:00"
     }
   ],
   "periodReturns": {
-    "day": -0.24788087000850823,
-    "week": 0.22733153224988462,
-    "month": null
+    "day": 0.0000018677383706407482,
+    "week": 0.17616268961418136,
+    "month": -0.5749381430000067
   },
   "ledgerVersion": "events:64",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2026-12-31T23:13:42.021+08:00",
+    "checkedAt": "2027-01-01T00:43:19.947+08:00",
     "expected": 44,
     "recorded": 31,
     "missing": [
