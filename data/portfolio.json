@@ -5,14 +5,14 @@
   "currency": "TWD",
   "startingCapitalTwd": 100000,
   "cashTwd": 66403.510099,
-  "investedTwd": 33033.92957,
-  "equityTwd": 99437.439669,
-  "cumulativePnlTwd": -562.5603310000006,
-  "returnPct": -0.5625603310000006,
-  "todayChangeTwd": 12.37966900000174,
+  "investedTwd": 33052.918914,
+  "equityTwd": 99456.429013,
+  "cumulativePnlTwd": -543.5709869999991,
+  "returnPct": -0.5435709869999992,
+  "todayChangeTwd": 31.36901300000318,
   "maxDrawdownPct": -2.185338852042093,
   "realizedPnlTwd": 0,
-  "unrealizedPnlTwd": -552.306808,
+  "unrealizedPnlTwd": -533.317464,
   "totalFeesTwd": 40,
   "totalFxCostTwd": 10.25,
   "marketPnlTwd": {},
@@ -20,19 +20,19 @@
     {
       "currency": "TWD",
       "valueTwd": 89128.51,
-      "pct": 89.63274828543896
+      "pct": 89.61563458944416
     },
     {
       "currency": "USD",
-      "valueTwd": 10308.929669018002,
-      "pct": 10.36725171457914
+      "valueTwd": 10327.919013200397,
+      "pct": 10.384365410757336
     }
   ],
   "receivablesTwd": 0,
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2027-01-01T03:04:00.000+08:00",
-  "lastDataUpdateAt": "2027-01-01T05:25:25.173+08:00",
+  "lastDataUpdateAt": "2027-01-01T08:49:45.745+08:00",
   "nextReviewAt": "2027-01-01T12:50:00+08:00",
   "holdings": [
     {
@@ -49,11 +49,11 @@
       "lastPrice": 90.9,
       "quoteTimestamp": "2026-12-31T13:30:00+08:00",
       "quoteProvider": "臺灣證券交易所 STOCK_DAY",
-      "quoteSourceUrl": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json",
+      "quoteSourceUrl": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json",
       "avgCost": 93.36,
       "quoteStale": false,
       "returnPct": -2.634961439588689,
-      "weightPct": 22.853565091423615
+      "weightPct": 22.849201630826304
     },
     {
       "market": "US",
@@ -64,16 +64,16 @@
       "costBasisNative": 174.190003,
       "name": "Vanguard Total Stock Market ETF",
       "assetClass": "ETF",
-      "marketValueTwd": 5881.504596,
-      "unrealizedPnlTwd": 133.408529,
+      "marketValueTwd": 5892.338496,
+      "unrealizedPnlTwd": 144.242429,
       "lastPrice": 356.390015,
       "quoteTimestamp": "2026-12-31T16:00:00-05:00",
       "quoteProvider": "Yahoo Finance 日線",
       "quoteSourceUrl": "https://finance.yahoo.com/quote/VTI/history",
       "avgCost": 348.380006,
       "quoteStale": false,
-      "returnPct": 2.320916829589932,
-      "weightPct": 5.914778795168014
+      "returnPct": 2.5093948903898857,
+      "weightPct": 5.924542590635151
     },
     {
       "market": "US",
@@ -84,16 +84,16 @@
       "costBasisNative": 135.899994,
       "name": "iShares Gold Trust",
       "assetClass": "黃金 ETF",
-      "marketValueTwd": 4427.424974,
-      "unrealizedPnlTwd": -70.715337,
+      "marketValueTwd": 4435.580418,
+      "unrealizedPnlTwd": -62.559893,
       "lastPrice": 67.07,
       "quoteTimestamp": "2026-12-31T16:00:00-05:00",
       "quoteProvider": "Yahoo Finance 日線",
       "quoteSourceUrl": "https://finance.yahoo.com/quote/IAU/history",
       "avgCost": 67.949997,
       "quoteStale": false,
-      "returnPct": -1.5721016266893415,
-      "weightPct": 4.452472819832937
+      "returnPct": -1.3907946100972572,
+      "weightPct": 4.459822720379617
     }
   ],
   "trades": [
@@ -1997,7 +1997,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-01T05:25:25.173+08:00",
+      "last_updated_at": "2027-01-01T08:49:45.745+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -2006,7 +2006,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-01T05:25:25.173+08:00",
+      "last_updated_at": "2027-01-01T08:49:45.745+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -2015,7 +2015,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-01T05:25:25.173+08:00",
+      "last_updated_at": "2027-01-01T08:49:45.745+08:00",
       "license_status": "同上"
     },
     {
@@ -2024,7 +2024,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2027-01-01T05:25:25.173+08:00",
+      "last_updated_at": "2027-01-01T08:49:45.745+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -2034,9 +2034,9 @@
       "returnPct": -6.192,
       "asOf": "2026-12-31T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json",
       "base_date": "2026-11-30",
-      "base_price": 96.9,
+      "base_price": 96.900002,
       "note": "實驗開始前最後收盤買入持有，原幣價格報酬"
     },
     {
@@ -2057,7 +2057,7 @@
       "equityTwd": 101031.99,
       "asOf": "2026-12-01T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2070,10 +2070,10 @@
     {
       "name": "0050",
       "date": "2026-12-02",
-      "equityTwd": 100412.8,
+      "equityTwd": 100412.79,
       "asOf": "2026-12-02T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2089,7 +2089,7 @@
       "equityTwd": 102373.58,
       "asOf": "2026-12-03T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2105,7 +2105,7 @@
       "equityTwd": 99484,
       "asOf": "2026-12-04T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2121,7 +2121,7 @@
       "equityTwd": 99484,
       "asOf": "2026-12-04T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2137,7 +2137,7 @@
       "equityTwd": 99484,
       "asOf": "2026-12-04T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2153,7 +2153,7 @@
       "equityTwd": 94582.04,
       "asOf": "2026-12-07T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2166,10 +2166,10 @@
     {
       "name": "0050",
       "date": "2026-12-08",
-      "equityTwd": 94220.85,
+      "equityTwd": 94220.84,
       "asOf": "2026-12-08T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2185,7 +2185,7 @@
       "equityTwd": 93343.65,
       "asOf": "2026-12-09T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2201,7 +2201,7 @@
       "equityTwd": 94014.45,
       "asOf": "2026-12-10T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2217,7 +2217,7 @@
       "equityTwd": 88906.09,
       "asOf": "2026-12-11T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2233,7 +2233,7 @@
       "equityTwd": 88906.09,
       "asOf": "2026-12-11T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2249,7 +2249,7 @@
       "equityTwd": 88906.09,
       "asOf": "2026-12-11T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2265,7 +2265,7 @@
       "equityTwd": 89834.88,
       "asOf": "2026-12-14T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2281,7 +2281,7 @@
       "equityTwd": 87719.3,
       "asOf": "2026-12-15T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2294,10 +2294,10 @@
     {
       "name": "0050",
       "date": "2026-12-16",
-      "equityTwd": 89267.29,
+      "equityTwd": 89267.28,
       "asOf": "2026-12-16T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2313,7 +2313,7 @@
       "equityTwd": 92827.66,
       "asOf": "2026-12-17T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2329,7 +2329,7 @@
       "equityTwd": 92879.26,
       "asOf": "2026-12-18T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2345,7 +2345,7 @@
       "equityTwd": 92879.26,
       "asOf": "2026-12-18T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2361,7 +2361,7 @@
       "equityTwd": 92879.26,
       "asOf": "2026-12-18T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2377,7 +2377,7 @@
       "equityTwd": 96130.03,
       "asOf": "2026-12-21T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2393,7 +2393,7 @@
       "equityTwd": 93343.65,
       "asOf": "2026-12-22T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2409,7 +2409,7 @@
       "equityTwd": 89834.88,
       "asOf": "2026-12-23T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2425,7 +2425,7 @@
       "equityTwd": 92105.26,
       "asOf": "2026-12-24T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2441,7 +2441,7 @@
       "equityTwd": 92105.26,
       "asOf": "2026-12-24T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2457,7 +2457,7 @@
       "equityTwd": 92105.26,
       "asOf": "2026-12-24T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2473,7 +2473,7 @@
       "equityTwd": 92105.26,
       "asOf": "2026-12-24T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2486,10 +2486,10 @@
     {
       "name": "0050",
       "date": "2026-12-28",
-      "equityTwd": 91692.47,
+      "equityTwd": 91692.46,
       "asOf": "2026-12-28T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2505,7 +2505,7 @@
       "equityTwd": 93704.85,
       "asOf": "2026-12-29T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2521,7 +2521,7 @@
       "equityTwd": 94427.24,
       "asOf": "2026-12-30T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2537,7 +2537,7 @@
       "equityTwd": 93808.05,
       "asOf": "2026-12-31T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2553,7 +2553,7 @@
       "equityTwd": 93808.05,
       "asOf": "2026-12-31T13:30:00+08:00",
       "provider": "臺灣證券交易所 STOCK_DAY",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=0050&response=json"
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json"
     },
     {
       "name": "VT",
@@ -2691,7 +2691,7 @@
     },
     {
       "date": "2027-01-01",
-      "drawdownPct": -0.8253730923053914
+      "drawdownPct": -0.8064339370667722
     }
   ],
   "cashRatioSnapshots": [
@@ -2821,7 +2821,7 @@
     },
     {
       "date": "2027-01-01",
-      "cashPct": 66.77918329357544
+      "cashPct": 66.76643305815894
     }
   ],
   "snapshots": [
@@ -2982,19 +2982,19 @@
     },
     {
       "date": "2027-01-01",
-      "equityTwd": 99437.439669,
-      "asOf": "2027-01-01T05:25:25.173+08:00"
+      "equityTwd": 99456.429013,
+      "asOf": "2027-01-01T08:49:45.745+08:00"
     }
   ],
   "periodReturns": {
-    "day": 0.01245125625270102,
-    "week": 0.1886340090732275,
-    "month": -0.5625603310000006
+    "day": 0.03155040892105389,
+    "week": 0.20776680696526384,
+    "month": -0.5435709869999992
   },
   "ledgerVersion": "events:65",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2027-01-01T05:25:25.173+08:00",
+    "checkedAt": "2027-01-01T08:49:45.745+08:00",
     "expected": 45,
     "recorded": 32,
     "missing": [
