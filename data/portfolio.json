@@ -32,8 +32,8 @@
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2027-01-01T12:46:00.000+08:00",
-  "lastDataUpdateAt": "2027-01-01T12:46:49.206+08:00",
-  "nextReviewAt": "2027-01-01T12:50:00+08:00",
+  "lastDataUpdateAt": "2027-01-01T15:16:19.637+08:00",
+  "nextReviewAt": "2027-01-02T03:00:00+08:00",
   "holdings": [
     {
       "market": "TW",
@@ -51,7 +51,7 @@
       "quoteProvider": "臺灣證券交易所 STOCK_DAY",
       "quoteSourceUrl": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20270101&stockNo=0050&response=json",
       "avgCost": 93.36,
-      "quoteStale": false,
+      "quoteStale": true,
       "returnPct": -2.634961439588689,
       "weightPct": 22.849201630826304
     },
@@ -2042,7 +2042,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-01T12:46:49.206+08:00",
+      "last_updated_at": "2027-01-01T15:16:19.637+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -2051,7 +2051,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-01T12:46:49.206+08:00",
+      "last_updated_at": "2027-01-01T15:16:19.637+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -2060,7 +2060,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-01T12:46:49.206+08:00",
+      "last_updated_at": "2027-01-01T15:16:19.637+08:00",
       "license_status": "同上"
     },
     {
@@ -2069,7 +2069,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2027-01-01T12:46:49.206+08:00",
+      "last_updated_at": "2027-01-01T15:16:19.637+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -3028,7 +3028,7 @@
     {
       "date": "2027-01-01",
       "equityTwd": 99456.429013,
-      "asOf": "2027-01-01T12:46:49.206+08:00"
+      "asOf": "2027-01-01T15:16:19.637+08:00"
     }
   ],
   "periodReturns": {
@@ -3039,9 +3039,9 @@
   "ledgerVersion": "events:66",
   "lastRunNotes": [],
   "scheduleCheck": {
-    "checkedAt": "2027-01-01T12:46:49.206+08:00",
-    "expected": 45,
-    "recorded": 32,
+    "checkedAt": "2027-01-01T15:16:19.637+08:00",
+    "expected": 46,
+    "recorded": 33,
     "missing": [
       {
         "slot": "2026-12-04 03:00",
