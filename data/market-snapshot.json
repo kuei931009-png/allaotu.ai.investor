@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T23:52:51.694Z",
-  "generatedAtTaipei": "2027-01-01 07:52:51",
+  "generatedAt": "2027-01-01T04:22:41.239Z",
+  "generatedAtTaipei": "2027-01-01 12:22:41",
   "purpose": "供 ChatGPT 決策參考的行情快照。不是成交價：模擬成交一律以決策時間（slot 與 generatedAt 較晚者）之後的第一個官方收盤價結算。",
   "sessionLegend": {
     "intraday": "盤中最新成交價（尚未收盤）",
@@ -214,7 +214,7 @@
       "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
       "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
       "lastClose": {
-        "date": "2026-12-30",
+        "date": null,
         "price": 39075.91
       }
     },
@@ -227,9 +227,9 @@
       "price": 7265.61,
       "previousClose": 7331.4399,
       "changePct": -0.9,
-      "priceTime": "2026-12-31T21:30:26.000Z",
-      "priceTimeLocal": "2026-12-31 16:30:26 America/New_York",
-      "priceTimeTaipei": "2027-01-01 05:30:26",
+      "priceTime": "2026-12-31T21:00:00.000Z",
+      "priceTimeLocal": "2026-12-31 16:00:00 America/New_York",
+      "priceTimeTaipei": "2027-01-01 05:00:00",
       "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
@@ -269,9 +269,9 @@
       "price": 17.69,
       "previousClose": 16.82,
       "changePct": 5.17,
-      "priceTime": "2026-12-31T21:15:01.000Z",
-      "priceTimeLocal": "2026-12-31 15:15:01 America/Chicago",
-      "priceTimeTaipei": "2027-01-01 05:15:01",
+      "priceTime": "2026-12-31T21:15:00.000Z",
+      "priceTimeLocal": "2026-12-31 15:15:00 America/Chicago",
+      "priceTimeTaipei": "2027-01-01 05:15:00",
       "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
@@ -314,13 +314,13 @@
       "priceTime": "2026-12-31T23:18:56.000Z",
       "priceTimeLocal": "2026-12-31 23:18:56 Europe/London",
       "priceTimeTaipei": "2027-01-01 07:18:56",
-      "session": "intraday",
+      "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/quote/TWD%3DX/history",
       "lastClose": {
-        "date": "2026-12-30",
-        "price": 33.006001
+        "date": "2026-12-31",
+        "price": 33.066799
       }
     }
   ]
