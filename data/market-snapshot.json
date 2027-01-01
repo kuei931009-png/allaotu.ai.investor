@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T04:38:33.158Z",
-  "generatedAtTaipei": "2027-01-01 12:38:33",
+  "generatedAt": "2027-01-01T12:52:17.303Z",
+  "generatedAtTaipei": "2027-01-01 20:52:17",
   "purpose": "供 ChatGPT 決策參考的行情快照。不是成交價：模擬成交一律以決策時間（slot 與 generatedAt 較晚者）之後的第一個官方收盤價結算。",
   "sessionLegend": {
     "intraday": "盤中最新成交價（尚未收盤）",
@@ -25,7 +25,7 @@
       "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
       "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
       "lastClose": {
-        "date": "2026-12-30",
+        "date": null,
         "price": 91.5
       }
     },
@@ -130,7 +130,7 @@
       "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
       "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
       "lastClose": {
-        "date": "2026-12-30",
+        "date": null,
         "price": 205.9
       }
     },
@@ -193,7 +193,7 @@
       "source": "臺灣證券交易所 基本市況報導（mis.twse.com.tw）",
       "sourceUrl": "https://mis.twse.com.tw/stock/index.jsp",
       "lastClose": {
-        "date": "2026-12-30",
+        "date": null,
         "price": 36.34
       }
     },
@@ -227,9 +227,9 @@
       "price": 7265.61,
       "previousClose": 7331.4399,
       "changePct": -0.9,
-      "priceTime": "2026-12-31T21:00:00.000Z",
-      "priceTimeLocal": "2026-12-31 16:00:00 America/New_York",
-      "priceTimeTaipei": "2027-01-01 05:00:00",
+      "priceTime": "2026-12-31T21:30:26.000Z",
+      "priceTimeLocal": "2026-12-31 16:30:26 America/New_York",
+      "priceTimeTaipei": "2027-01-01 05:30:26",
       "session": "closed",
       "delay": "Yahoo Finance 公開報價，延遲時間未保證（美股通常即時至 15 分鐘）",
       "source": "Yahoo Finance",
@@ -257,7 +257,7 @@
       "sourceUrl": "https://finance.yahoo.com/quote/%5ENDX/history",
       "lastClose": {
         "date": "2026-12-31",
-        "price": 27264.361328
+        "price": 27264.359375
       }
     },
     {
