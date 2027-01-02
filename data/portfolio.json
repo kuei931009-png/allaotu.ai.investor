@@ -32,7 +32,7 @@
   "payablesTwd": 0,
   "status": "active",
   "lastRunAt": "2027-01-01T12:46:00.000+08:00",
-  "lastDataUpdateAt": "2027-01-02T05:25:23.619+08:00",
+  "lastDataUpdateAt": "2027-01-02T08:50:01.094+08:00",
   "nextReviewAt": "2027-01-04T12:50:00+08:00",
   "holdings": [
     {
@@ -2042,7 +2042,7 @@
       "url": "https://www.twse.com.tw/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-02T05:25:23.619+08:00",
+      "last_updated_at": "2027-01-02T08:50:01.094+08:00",
       "license_status": "官方公開資料；僅用於非商業研究展示"
     },
     {
@@ -2051,7 +2051,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-02T05:25:23.619+08:00",
+      "last_updated_at": "2027-01-02T08:50:01.094+08:00",
       "license_status": "公開網站資料；非授權即時行情，僅取收盤價"
     },
     {
@@ -2060,7 +2060,7 @@
       "url": "https://finance.yahoo.com/",
       "status": "connected",
       "delay_status": "close",
-      "last_updated_at": "2027-01-02T05:25:23.619+08:00",
+      "last_updated_at": "2027-01-02T08:50:01.094+08:00",
       "license_status": "同上"
     },
     {
@@ -2069,7 +2069,7 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/",
       "status": "connected",
       "delay_status": "reference",
-      "last_updated_at": "2027-01-02T05:25:23.619+08:00",
+      "last_updated_at": "2027-01-02T08:50:01.094+08:00",
       "license_status": "參考匯率，非銀行牌告；另計 0.1% 換匯成本"
     }
   ],
@@ -3057,7 +3057,7 @@
     {
       "date": "2027-01-02",
       "equityTwd": 99456.429013,
-      "asOf": "2027-01-02T05:25:23.619+08:00"
+      "asOf": "2027-01-02T08:50:01.094+08:00"
     }
   ],
   "periodReturns": {
@@ -3070,7 +3070,7 @@
     "排程缺漏：尚未收到 2027-01-02 03:00 US 的 ChatGPT 決策（應於時段後 15 分鐘內寫入 inbox/）"
   ],
   "scheduleCheck": {
-    "checkedAt": "2027-01-02T05:25:23.619+08:00",
+    "checkedAt": "2027-01-02T08:50:01.094+08:00",
     "expected": 47,
     "recorded": 33,
     "missing": [
